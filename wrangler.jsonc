@@ -7,7 +7,7 @@
 	"d1_databases": [
 		{
 			"binding": "DB",
-			"database_name": "my-emdash-site","database_id": "7c0c9dd0-80f5-4b1e-81b8-0051969a3bb8",
+			"database_name": "my-emdash-site-db","database_id": "6825358b-106b-42fb-ad5f-16180d6accc0",
 		},
 	],
 	"r2_buckets": [
