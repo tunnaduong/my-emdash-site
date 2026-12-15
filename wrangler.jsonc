@@ -1,32 +1,40 @@
 {
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "my-emdash-site",
-	"main": "./src/worker.ts",
-	"compatibility_date": "2026-02-24",
-	"compatibility_flags": ["nodejs_compat"],
-	"d1_databases": [
-		{
-			"binding": "DB",
-			"database_name": "my-emdash-site-db","database_id": "6825358b-106b-42fb-ad5f-16180d6accc0",
-		},
-	],
-	"r2_buckets": [
-		{
-			"binding": "MEDIA",
-			"bucket_name": "my-emdash-media","preview_bucket_name": "my-emdash-media",
-		},
-	],
-	// Co-editing rooms, one Durable Object per entry being edited
-	"durable_objects": {
-		"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
-	},
-	"exports": {
-		"EmDashRoom": { "type": "durable-object", "storage": "sqlite" },
-	},
-	// Sandboxed plugins require Worker Loader, available on Workers paid plans. Uncomment to enable:
-	// "worker_loaders": [{ "binding": "LOADER" }],
-	// General maintenance cron trigger
-	"triggers": {
-		"crons": ["* * * * *"],
-	},
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-emdash-site",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-02-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "my-emdash-site-db",
+      "database_id": "6825358b-106b-42fb-ad5f-16180d6accc0",
+    },
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "my-emdash-media",
+      "preview_bucket_name": "my-emdash-media",
+    },
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "SESSION",
+      "id": "fa56da2819794337a5a0f9baf1fd77eb",
+    },
+  ],
+  // Co-editing rooms, one Durable Object per entry being edited
+  "durable_objects": {
+    "bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
+  },
+  "exports": {
+    "EmDashRoom": { "type": "durable-object", "storage": "sqlite" },
+  },
+  // Sandboxed plugins require Worker Loader, available on Workers paid plans. Uncomment to enable:
+  // "worker_loaders": [{ "binding": "LOADER" }],
+  // General maintenance cron trigger
+  "triggers": {
+    "crons": ["* * * * *"],
+  },
 }
