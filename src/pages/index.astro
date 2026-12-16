@@ -6,6 +6,7 @@ import {
 } from "emdash";
 import Base from "../layouts/Base.astro";
 import PostCard from "../components/PostCard.astro";
+import NewsletterForm from "../components/NewsletterForm.astro";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 
 // Limit to what we render (1 featured + 6 grid). The DB does the slicing
@@ -167,6 +168,11 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 			</>
 		)
 	}
+	<section class="band section" aria-label="Đăng ký nhận bài viết mới">
+		<div class="frame">
+			<NewsletterForm />
+		</div>
+	</section>
 </Base>
 
 <style>

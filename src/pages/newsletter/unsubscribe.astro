@@ -1,0 +1,117 @@
+---
+import Base from "../../layouts/Base.astro";
+
+const token = Astro.url.searchParams.get("token") ?? "";
+---
+
+<Base title="Huỷ đăng ký nhận tin" description="Huỷ đăng ký nhận thông báo bài viết mới qua email.">
+	<section class="band section">
+		<div class="frame">
+			<div class="unsubscribe-card">
+				<span class="eyebrow">Bản tin</span>
+				<h1 class="unsubscribe-title">Huỷ đăng ký nhận tin qua email</h1>
+				{token ? (
+					<>
+						<p class="unsubscribe-desc" data-unsubscribe-message>
+							Nhấn nút bên dưới để xác nhận huỷ đăng ký nhận thông báo bài viết mới.
+						</p>
+						<div class="unsubscribe-actions">
+							<button type="button" class="btn" data-unsubscribe-btn data-token={token}>
+								Xác nhận huỷ đăng ký
+							</button>
+							<a href="/" class="btn btn--ghost">Về trang chủ</a>
+						</div>
+					</>
+				) : (
+					<>
+						<p class="unsubscribe-desc">
+							Liên kết huỷ đăng ký không hợp lệ hoặc đã hết hạn.
+						</p>
+						<div class="unsubscribe-actions">
+							<a href="/" class="btn">Về trang chủ</a>
+						</div>
+					</>
+				)}
+			</div>
+		</div>
+	</section>
+</Base>
+
+<script>
+	function initUnsubscribe() {
+		const btn = document.querySelector<HTMLButtonElement>("[data-unsubscribe-btn]");
+		const msg = document.querySelector<HTMLElement>("[data-unsubscribe-message]");
+		if (!btn || !msg || btn.dataset.bound === "1") return;
+		btn.dataset.bound = "1";
+
+		btn.addEventListener("click", async () => {
+			const token = btn.dataset.token ?? "";
+			btn.disabled = true;
+			btn.textContent = "Đang xử lý...";
+
+			try {
+				const res = await fetch("/api/newsletter/unsubscribe", {
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({ token }),
+				});
+				const data = (await res.json().catch(() => ({}))) as {
+					ok?: boolean;
+					message?: string;
+					error?: string;
+				};
+
+				if (res.ok && data.ok) {
+					msg.textContent = data.message ?? "Bạn đã huỷ đăng ký thành công.";
+					btn.remove();
+				} else {
+					msg.textContent = data.error ?? "Không thể huỷ đăng ký, vui lòng thử lại.";
+					btn.disabled = false;
+					btn.textContent = "Xác nhận huỷ đăng ký";
+				}
+			} catch {
+				msg.textContent = "Không thể kết nối máy chủ, vui lòng thử lại.";
+				btn.disabled = false;
+				btn.textContent = "Xác nhận huỷ đăng ký";
+			}
+		});
+	}
+
+	initUnsubscribe();
+	document.addEventListener("astro:page-load", initUnsubscribe);
+</script>
+
+<style>
+	.unsubscribe-card {
+		max-width: 560px;
+		margin: var(--space-8) auto;
+		padding: var(--space-6);
+		background: var(--color-surface);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-xl);
+		box-shadow: var(--shadow-card);
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+	}
+
+	.unsubscribe-title {
+		margin: 0;
+		font-size: var(--font-size-2xl);
+		font-weight: var(--font-weight-heading);
+		letter-spacing: -0.02em;
+	}
+
+	.unsubscribe-desc {
+		margin: 0;
+		color: var(--color-text-secondary);
+		line-height: 1.6;
+	}
+
+	.unsubscribe-actions {
+		display: flex;
+		gap: var(--space-3);
+		margin-top: var(--space-2);
+		flex-wrap: wrap;
+	}
+</style>
