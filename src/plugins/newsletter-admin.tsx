@@ -1,0 +1,321 @@
+import React, { useEffect, useState } from "react";
+import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
+import StarterKit from "@tiptap/starter-kit";
+import { renderMail, envelope } from "./newsletter-mail";
+import "./newsletter.css";
+
+const base = "/_emdash/admin/plugins/blog-newsletter/";
+type Audience = {
+	ready: boolean;
+	rows: { email: string; status: string; created_at: string }[];
+};
+async function api<T>(route: string, body: object = {}) {
+	const res = await fetch("/_emdash/api/plugins/blog-newsletter/" + route, {
+		method: "POST",
+		headers: { "X-EmDash-Request": "1", "Content-Type": "application/json" },
+		body: JSON.stringify(body),
+	});
+	const json = (await res.json()) as { data?: T; error?: { message?: string } };
+	if (!res.ok || !json.data)
+		throw Error(json.error?.message || "Không thể kết nối EmDash.");
+	return json.data;
+}
+function Page({ compose = false }) {
+	const [data, set] = useState<Audience>();
+	const [error, fail] = useState("");
+	const [query, search] = useState("");
+	const [filter, select] = useState("all");
+	useEffect(() => {
+		api<Audience>("audience")
+			.then(set)
+			.catch((e) => fail(e.message));
+	}, []);
+	if (!data) return <p role="status">{error || "Đang tải danh sách…"}</p>;
+	const { rows, ready } = data;
+	const active = rows.filter((r) => r.status === "active").length;
+	const list = rows.filter(
+		(r) =>
+			(filter === "all" || r.status === filter) &&
+			r.email.toLowerCase().includes(query.trim().toLowerCase()),
+	);
+	return (
+		<section className="nl">
+			<header>
+				<div>
+					<small>GÁC NHỎ CỦA TÙNG　 /　 BẢN TIN</small>
+					<h1>{compose ? "Soạn bản tin" : "Người đăng ký"}</h1>
+				</div>
+				<a
+					className="primary"
+					href={base + (compose ? "subscribers" : "compose")}
+				>
+					{compose ? "← Danh sách" : "+ Soạn bản tin"}
+				</a>
+			</header>
+			{!ready && (
+				<p role="alert">
+					Chưa kết nối dịch vụ email. Kiểm tra cấu hình Cloudflare Email.
+				</p>
+			)}
+			{compose ? (
+				<Compose count={active} ready={ready} />
+			) : (
+				<>
+					<div className="metrics">
+						{[
+							["all", "Tổng đăng ký", rows.length],
+							["active", "Đang nhận tin", active],
+							["unsubscribed", "Đã hủy", rows.length - active],
+						].map(([id, label, n]) => (
+							<button
+								key={id}
+								aria-pressed={filter === id}
+								onClick={() => select(String(id))}
+							>
+								{label}
+								<strong>{n}</strong>
+							</button>
+						))}
+					</div>
+					<div className="panel">
+						<header>
+							<b>Danh sách · {list.length}</b>
+							<input
+								type="search"
+								placeholder="Tìm theo email…"
+								aria-label="Tìm theo email"
+								value={query}
+								onChange={(e) => search(e.target.value)}
+							/>
+						</header>
+						<div style={{ overflowX: "auto" }}>
+							<table>
+								<thead>
+									<tr>
+										<th>Email</th>
+										<th>Trạng thái</th>
+										<th>Đăng ký (giờ Việt Nam)</th>
+									</tr>
+								</thead>
+								<tbody>
+									{list.map((r) => (
+										<tr key={r.email}>
+											<td>
+												<span className="avatar">
+													{r.email[0].toUpperCase()}
+												</span>
+												{r.email}
+											</td>
+											<td>
+												{r.status === "active" ? (
+													<span className="badge">● Đang nhận tin</span>
+												) : (
+													"Đã hủy"
+												)}
+											</td>
+											<td>
+												{new Date(
+													r.created_at.replace(" ", "T") + "Z",
+												).toLocaleString("vi-VN", {
+													timeZone: "Asia/Ho_Chi_Minh",
+													dateStyle: "medium",
+													timeStyle: "short",
+												})}
+											</td>
+										</tr>
+									))}
+								</tbody>
+							</table>
+						</div>
+						{!list.length && <p>Không có người đăng ký phù hợp.</p>}
+					</div>
+				</>
+			)}
+		</section>
+	);
+}
+function Compose({ count, ready }: { count: number; ready: boolean }) {
+	const [subject, title] = useState("");
+	const [busy, lock] = useState(false);
+	const [message, report] = useState("");
+	const [preview, show] = useState("");
+	const [id, reset] = useState(() => crypto.randomUUID());
+	const [done, finish] = useState(false);
+	const editor = useEditor({
+		extensions: [
+			StarterKit.configure({
+				heading: { levels: [2] },
+				link: { openOnClick: false },
+			}),
+		],
+		editorProps: { attributes: { "aria-label": "Nội dung thư" } },
+	});
+	const current = useEditorState({
+		editor,
+		selector: ({ editor: e }) => e?.state,
+	});
+	if (!editor || !current) return null;
+	const commands: [string, string, () => void][] = [
+		[
+			"H2",
+			"heading",
+			() => editor.chain().focus().toggleHeading({ level: 2 }).run(),
+		],
+		["Đậm", "bold", () => editor.chain().focus().toggleBold().run()],
+		["Nghiêng", "italic", () => editor.chain().focus().toggleItalic().run()],
+		[
+			"Gạch chân",
+			"underline",
+			() => editor.chain().focus().toggleUnderline().run(),
+		],
+		[
+			"• Danh sách",
+			"bulletList",
+			() => editor.chain().focus().toggleBulletList().run(),
+		],
+		[
+			"1. Thứ tự",
+			"orderedList",
+			() => editor.chain().focus().toggleOrderedList().run(),
+		],
+		[
+			"❝ Trích dẫn",
+			"blockquote",
+			() => editor.chain().focus().toggleBlockquote().run(),
+		],
+		[
+			"Liên kết",
+			"link",
+			() => {
+				const href = prompt(
+					"Địa chỉ liên kết",
+					editor.getAttributes("link").href || "https://",
+				);
+				if (href === null) return;
+				const chain = editor.chain().focus().extendMarkRange("link");
+				if (!href) chain.unsetLink().run();
+				else chain.setLink({ href }).run();
+			},
+		],
+		["↶", "undo", () => editor.chain().focus().undo().run()],
+		["↷", "redo", () => editor.chain().focus().redo().run()],
+	];
+	async function send() {
+		if (
+			!editor ||
+			busy ||
+			!confirm("Gửi “" + subject + "” tới " + count + " người đang nhận tin?")
+		)
+			return;
+		lock(true);
+		try {
+			const result = await api<{
+				sent: number;
+				failed: number;
+				pending: number;
+			}>("broadcast", { subject, id, doc: editor.getJSON() });
+			report(
+				"Đã gửi thêm " +
+					result.sent +
+					" thư · " +
+					result.failed +
+					" lỗi · " +
+					result.pending +
+					" đang xử lý.",
+			);
+			finish(!result.failed && !result.pending);
+		} catch (e) {
+			report(e instanceof Error ? e.message : "Chưa xác nhận được kết quả.");
+		} finally {
+			lock(false);
+		}
+	}
+	return (
+		<div className="panel">
+			<header>
+				<b>Tới · {count} người đang nhận tin</b>
+				<span>Gác nhỏ của Tùng.</span>
+			</header>
+			<input
+				className="subject"
+				aria-label="Tiêu đề thư"
+				placeholder="Tiêu đề thư"
+				maxLength={180}
+				disabled={!!preview}
+				value={subject}
+				onChange={(e) => title(e.target.value)}
+			/>
+			{preview ? (
+				<iframe title="Xem trước bản tin" sandbox="" srcDoc={preview} />
+			) : (
+				<>
+					<div className="toolbar">
+						{commands.map(([label, type, run]) => (
+							<button
+								key={type}
+								aria-pressed={editor.isActive(type)}
+								onClick={run}
+							>
+								{label}
+							</button>
+						))}
+					</div>
+					<EditorContent editor={editor} />
+				</>
+			)}
+			<footer>
+				<span role="status">
+					{message || "Liên kết hủy đăng ký được thêm tự động."}
+				</span>
+				{done ? (
+					<a className="primary" href={base + "compose"}>
+						Soạn thư mới
+					</a>
+				) : preview ? (
+					<>
+						<button
+							disabled={busy}
+							onClick={() => {
+								show("");
+								report("");
+								reset(crypto.randomUUID());
+							}}
+						>
+							Sửa thành thư mới
+						</button>
+						<button
+							className="primary"
+							disabled={!count || !ready || busy}
+							onClick={send}
+						>
+							{busy
+								? "Đang gửi…"
+								: message
+									? "Thử lại người chưa nhận"
+									: "Gửi bản tin"}
+						</button>
+					</>
+				) : (
+					<button
+						className="primary"
+						disabled={!subject.trim() || editor.isEmpty}
+						onClick={() => {
+							try {
+								show(envelope(renderMail(editor.getJSON()), "preview").html);
+								report("");
+							} catch (e) {
+								report(String(e));
+							}
+						}}
+					>
+						Xem trước →
+					</button>
+				)}
+			</footer>
+		</div>
+	);
+}
+export const pages = {
+	"/subscribers": Page,
+	"/compose": () => <Page compose />,
+};

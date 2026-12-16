@@ -6,7 +6,12 @@ export function newsletterPlugin(): PluginDescriptor {
 		id: "blog-newsletter",
 		version: "0.1.0",
 		format: "native",
-		entrypoint: fileURLToPath(new URL("./newsletter-runtime.ts", import.meta.url)),
+		adminEntry: fileURLToPath(
+			new URL("./newsletter-admin.tsx", import.meta.url),
+		),
+		entrypoint: fileURLToPath(
+			new URL("./newsletter-runtime.ts", import.meta.url),
+		),
 		capabilities: ["content:read", "email:send"],
 	};
 }
