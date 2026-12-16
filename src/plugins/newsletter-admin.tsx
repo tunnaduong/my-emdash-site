@@ -58,7 +58,10 @@ function Page({ compose = false }) {
 				</p>
 			)}
 			{compose ? (
-				<Compose count={active} ready={ready} />
+				<>
+					<Published count={active} ready={ready} />
+					<Compose count={active} ready={ready} />
+				</>
 			) : (
 				<>
 					<div className="metrics">
@@ -132,6 +135,118 @@ function Page({ compose = false }) {
 				</>
 			)}
 		</section>
+	);
+}
+type Post = { id: string; title: string; slug: string };
+function Published({ count, ready }: { count: number; ready: boolean }) {
+	const [items, set] = useState<Post[]>([]);
+	const [cursor, more] = useState<string>();
+	const [id, select] = useState("");
+	const [busy, lock] = useState(false);
+	const [message, report] = useState("");
+	const post = items.find((p) => p.id === id);
+	async function load(cursor?: string) {
+		lock(true);
+		try {
+			const data = await api<{ items: Post[]; cursor?: string }>("published", {
+				cursor,
+			});
+			set((old) => (cursor ? [...old, ...data.items] : data.items));
+			more(data.cursor);
+			report("");
+		} catch {
+			report("Không tải được danh sách bài viết.");
+		} finally {
+			lock(false);
+		}
+	}
+	useEffect(() => {
+		void load();
+	}, []);
+	async function send() {
+		if (
+			!post ||
+			!confirm(
+				"Gửi “" +
+					post.title +
+					"” cho tối đa " +
+					count +
+					" người đang nhận tin? Bài gửi bằng phiên bản cũ có thể thiếu lịch sử và được gửi lại.",
+			)
+		)
+			return;
+		lock(true);
+		try {
+			const r = await api<{ sent: number; failed: number; pending: number }>(
+				"sendpost",
+				{ id },
+			);
+			report(
+				"Đã gửi thêm " +
+					r.sent +
+					" thư · " +
+					r.failed +
+					" lỗi · " +
+					r.pending +
+					" đang xử lý. Người đã có lịch sử gửi thành công được bỏ qua.",
+			);
+		} catch {
+			report("Không xác nhận được kết quả. Bạn có thể thử lại.");
+		} finally {
+			lock(false);
+		}
+	}
+	return (
+		<details className="panel" style={{ padding: 20 }}>
+			<summary style={{ cursor: "pointer", fontWeight: 650 }}>
+				Gửi bài đã đăng
+			</summary>
+			<p>
+				Gửi tiêu đề, mô tả và liên kết bài viết. Các thư gửi từ phiên bản cũ có
+				thể chưa có lịch sử.
+			</p>
+			<header>
+				<select
+					aria-label="Chọn bài viết"
+					style={{ maxWidth: "100%", flex: 1, padding: 10 }}
+					disabled={busy}
+					value={id}
+					onChange={(e) => {
+						select(e.target.value);
+						report("");
+					}}
+				>
+					<option value="">Chọn bài viết…</option>
+					{items.map((p) => (
+						<option key={p.id} value={p.id}>
+							{p.title}
+						</option>
+					))}
+				</select>
+				{cursor && (
+					<button disabled={busy} onClick={() => load(cursor)}>
+						Tải thêm
+					</button>
+				)}
+				{post && (
+					<a
+						href={"/posts/" + encodeURIComponent(post.slug)}
+						target="_blank"
+						rel="noopener"
+					>
+						Xem bài ↗
+					</a>
+				)}
+				<button
+					className="primary"
+					disabled={!ready || !count || !post || busy}
+					onClick={send}
+				>
+					{busy ? "Đang xử lý…" : "Gửi bài này"}
+				</button>
+			</header>
+			<span role="status">{message}</span>
+		</details>
 	);
 }
 function Compose({ count, ready }: { count: number; ready: boolean }) {

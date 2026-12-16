@@ -83,6 +83,35 @@ async function deliver(
 	return { sent, failed, pending };
 }
 
+async function sendPost(
+	ctx: PluginContext,
+	content: { id?: unknown; slug?: unknown; data?: unknown },
+	manual: boolean,
+) {
+	const key = "sent:" + content.id;
+	if (!manual && (await ctx.kv.get(key))) return;
+	const data = content.data as Record<string, unknown>;
+	const title = String(data?.title || "Bài viết mới").replace(/[\r\n]/g, " ");
+	const excerpt = String(data?.excerpt || "");
+	const url = new URL(
+		"/posts/" + encodeURIComponent(String(content.slug)),
+		site,
+	).href;
+	const result = await deliver(ctx, key, title, {
+		text: title + "\n" + excerpt + "\n" + url,
+		html:
+			"<h1>" +
+			escapeHtml(title) +
+			"</h1><p>" +
+			escapeHtml(excerpt) +
+			'</p><a href="' +
+			url +
+			'">Đọc bài viết →</a>',
+	});
+	if (!result.failed && !result.pending) await ctx.kv.set(key, "1");
+	return result;
+}
+
 export function createPlugin() {
 	return definePlugin({
 		id: "blog-newsletter",
@@ -106,6 +135,40 @@ export function createPlugin() {
 						created_at,
 					})),
 				}),
+			},
+			published: {
+				permission: "plugins:manage",
+				handler: async (ctx) => {
+					const cursor = (ctx.input as { cursor?: string })?.cursor;
+					const result = await ctx.content!.list("posts", {
+						where: { status: "published" },
+						limit: 50,
+						cursor,
+					});
+					return {
+						cursor: result.cursor,
+						items: result.items
+							.filter((p) => p.status === "published" && p.slug)
+							.map((p) => ({
+								id: p.id,
+								title: String(p.data.title || p.slug),
+								slug: p.slug,
+							})),
+					};
+				},
+			},
+			sendpost: {
+				permission: "plugins:manage",
+				handler: async (ctx) => {
+					const id = (ctx.input as { id: string })?.id;
+					if (ctx.request.method !== "POST" || typeof id !== "string" || !id)
+						throw Error("Thiếu mã bài viết.");
+					const post = await ctx.content!.get("posts", id);
+					if (!post || post.status !== "published" || !post.slug)
+						throw Error("Bài viết không còn công khai.");
+					// Old versions set a global sent flag even on failure. Manual recovery uses per-recipient receipts.
+					return sendPost(ctx, post, true);
+				},
 			},
 			broadcast: {
 				permission: "plugins:manage",
@@ -136,30 +199,7 @@ export function createPlugin() {
 		hooks: {
 			"content:afterPublish": async ({ collection, content }, ctx) => {
 				if (collection !== "posts" || typeof content.id !== "string") return;
-				const key = "sent:" + content.id;
-				if (await ctx.kv.get(key)) return;
-				const data = content.data as Record<string, unknown>;
-				const title = String(data?.title || "Bài viết mới").replace(
-					/[\r\n]/g,
-					" ",
-				);
-				const excerpt = String(data?.excerpt || "");
-				const url = new URL(
-					"/posts/" + encodeURIComponent(String(content.slug)),
-					site,
-				).href;
-				const result = await deliver(ctx, key, title, {
-					text: title + "\n" + excerpt + "\n" + url,
-					html:
-						"<h1>" +
-						escapeHtml(title) +
-						"</h1><p>" +
-						escapeHtml(excerpt) +
-						'</p><a href="' +
-						url +
-						'">Đọc bài viết →</a>',
-				});
-				if (!result.failed && !result.pending) await ctx.kv.set(key, "1");
+				await sendPost(ctx, content, false);
 			},
 		},
 	});

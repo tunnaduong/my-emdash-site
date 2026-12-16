@@ -112,3 +112,7 @@ CSS variables worth knowing (see `tokens.css` for the full list):
 - Don't use stock blog copy ("Welcome to my blog", "Stay tuned for more"). Write a real tagline that says what this blog is about.
 - Don't seed the home page with three identical placeholder posts. If you only have one real post, show one real post.
 - Comments are enabled on posts and rendered on the post detail page. Configure moderation before publishing the site, or remove `commentsEnabled` and the comments UI together.
+
+## Delivery workflow
+
+After completing and verifying changes in this repository, automatically commit the task changes, push to the tracked remote branch, and deploy the site to Cloudflare with the project's deploy script. Verify the deployment. No additional confirmation is needed for these steps unless the user requests otherwise.
