@@ -1,26 +1,57 @@
 ---
+import { getEmDashEntry, getSiteSettings } from "emdash";
+import { PortableText } from "emdash/ui";
 import Base from "../layouts/Base.astro";
 import NewsletterForm from "../components/NewsletterForm.astro";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import "../styles/prose.css";
+
+const { entry: page, cacheHint } = await getEmDashEntry("pages", "newsletter-signup");
+if (Astro.cache?.enabled && cacheHint) Astro.cache.set(cacheHint);
+
+const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
+const pageTitle = page?.data.title ?? "Đăng ký nhận tin";
 ---
 
 <Base
-	title="Đăng ký nhận tin"
-	description="Đăng ký nhận thông báo bài viết mới qua email từ Gác nhỏ của Tùng."
+	title={pageTitle}
+	description={`Đăng ký nhận thông báo bài viết mới qua email từ ${siteTitle}.`}
 >
-	<section class="band section">
-		<div class="frame">
-			<div class="signup-wrap">
-				<NewsletterForm
-					title="Đăng ký nhận bài viết mới qua email"
-					description="Mỗi khi có bài viết mới, mình sẽ gửi thông báo ngắn gọn đến hộp thư của bạn. Không spam, huỷ đăng ký bất cứ lúc nào."
-				/>
+	{page && (
+		<section class="band section">
+			<div class="frame">
+				<article class="page-article">
+					<h1 class="page-title">{page.data.title}</h1>
+					{page.data.content && (
+						<div class="prose">
+							<PortableText value={page.data.content} />
+						</div>
+					)}
+				</article>
 			</div>
+		</section>
+	)}
+
+	<section class="band section" aria-label="Đăng ký nhận bài viết mới">
+		<div class="frame">
+			<NewsletterForm
+				title="Đăng ký nhận bài viết mới qua email"
+				description="Mỗi khi có bài viết mới, mình sẽ gửi thông báo ngắn gọn đến hộp thư của bạn. Không spam, huỷ đăng ký bất cứ lúc nào."
+			/>
 		</div>
 	</section>
 </Base>
 
 <style>
-	.signup-wrap {
-		padding: 32px 0;
+	.page-article {
+		max-width: var(--content-width, 680px);
+	}
+
+	.page-title {
+		margin: 0 0 20px;
+		font-size: var(--font-size-display, 2.25rem);
+		font-weight: var(--font-weight-display, 600);
+		letter-spacing: -0.03em;
+		line-height: 1.15;
 	}
 </style>
