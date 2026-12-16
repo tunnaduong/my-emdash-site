@@ -7,6 +7,14 @@ import { Features } from "lightningcss";
 
 export default defineConfig({
 	output: "server",
+	redirects: {
+		"/about": "/pages/about",
+		"/archives": "/posts",
+		"/posts/2": "/posts",
+		"/tags/[slug]": "/tag/[slug]",
+		"/posts/hanh-trinh-tu-lap-muon-ngay-1-ai-chang-co-luc-bat-djau-tu-djau-djo":
+			"/posts/hanh-trinh-tu-lap-muon-ngay-1-ai-chang-co-luc-bat-dau-tu-dau-do",
+	},
 	adapter: cloudflare(),
 	image: {
 		layout: "constrained",

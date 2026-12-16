@@ -27,8 +27,9 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 const visiblePosts = posts.slice(0, POSTS_PER_PAGE);
 const hasMorePosts = posts.length > POSTS_PER_PAGE;
 
-// Find the first post with a featured image for the hero
-const featuredPost = visiblePosts.find((p) => p.data.featured_image);
+const featuredPost = visiblePosts.find((p) => p.data.featured)
+	?? visiblePosts.find((p) => p.data.featured_image)
+	?? visiblePosts[0];
 const featuredIndex = featuredPost ? visiblePosts.indexOf(featuredPost) : -1;
 
 // Get remaining posts (exclude featured if found, limit to 6 for grid)

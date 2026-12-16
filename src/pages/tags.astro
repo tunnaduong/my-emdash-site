@@ -1,0 +1,20 @@
+---
+import { getTaxonomyTermsWithCacheHint } from "emdash";
+import Base from "../layouts/Base.astro";
+
+const { data: tags, cacheHint } = await getTaxonomyTermsWithCacheHint("tag", {
+	includeCounts: false,
+});
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+---
+
+<Base title="Thẻ bài viết" description="Tìm bài viết theo chủ đề">
+	<section class="band section">
+		<div class="frame">
+			<h1 class="intro__title">Thẻ bài viết</h1>
+			<ul>
+				{tags.map((tag) => <li><a href={`/tag/${tag.slug}`}>{tag.label}</a></li>)}
+			</ul>
+		</div>
+	</section>
+</Base>

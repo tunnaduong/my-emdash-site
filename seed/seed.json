@@ -2,13 +2,13 @@
 	"$schema": "https://emdashcms.com/seed.schema.json",
 	"version": "1",
 	"meta": {
-		"name": "Blog Starter",
-		"description": "A blog with posts and pages",
-		"author": "EmDash"
+		"name": "Tùng.",
+		"description": "Gác lại dòng code, trở lại thực tại và ngủ trước 9:30.",
+		"author": "Dương Tùng Anh"
 	},
 	"settings": {
-		"title": "My Blog",
-		"tagline": "Thoughts on building for the web"
+		"title": "Tùng.",
+		"tagline": "Gác lại dòng code, trở lại thực tại và ngủ trước 9:30."
 	},
 	"collections": [
 		{
@@ -16,7 +16,13 @@
 			"label": "Posts",
 			"labelSingular": "Post",
 			"urlPattern": "/posts/{slug}",
-			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
 			"commentsEnabled": true,
 			"fields": [
 				{
@@ -41,6 +47,16 @@
 					"slug": "excerpt",
 					"label": "Excerpt",
 					"type": "text"
+				},
+				{
+					"slug": "featured",
+					"label": "Nổi bật",
+					"type": "boolean"
+				},
+				{
+					"slug": "original_date",
+					"label": "Ngày đăng gốc",
+					"type": "datetime"
 				}
 			]
 		},
@@ -49,7 +65,13 @@
 			"label": "Pages",
 			"labelSingular": "Page",
 			"urlPattern": "/pages/{slug}",
-			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
 			"fields": [
 				{
 					"slug": "title",
@@ -73,59 +95,61 @@
 			"label": "Categories",
 			"labelSingular": "Category",
 			"hierarchical": true,
-			"collections": ["posts"],
-			"terms": [
-				{
-					"slug": "development",
-					"label": "Development"
-				},
-				{
-					"slug": "design",
-					"label": "Design"
-				},
-				{
-					"slug": "notes",
-					"label": "Notes"
-				}
-			]
+			"collections": [
+				"posts"
+			],
+			"terms": []
 		},
 		{
 			"name": "tag",
 			"label": "Tags",
 			"labelSingular": "Tag",
 			"hierarchical": false,
-			"collections": ["posts"],
+			"collections": [
+				"posts"
+			],
 			"terms": [
 				{
-					"slug": "webdev",
-					"label": "Web Development"
+					"slug": "ha-nội-chu-du-ki",
+					"label": "Hà Nội Chu Du Kí"
 				},
 				{
-					"slug": "opinion",
-					"label": "Opinion"
+					"slug": "tam-sự-mỏng",
+					"label": "Tâm sự mỏng"
 				},
 				{
-					"slug": "tools",
-					"label": "Tools"
+					"slug": "cong-nghệ",
+					"label": "Công nghệ"
 				},
 				{
-					"slug": "creativity",
-					"label": "Creativity"
+					"slug": "linh-tinh",
+					"label": "Linh tinh"
+				},
+				{
+					"slug": "chuyện-dời",
+					"label": "Chuyện đời"
+				},
+				{
+					"slug": "hanh-trinh-tự-lập",
+					"label": "Hành trình tự lập"
+				},
+				{
+					"slug": "nấu-nướng",
+					"label": "Nấu nướng"
 				}
 			]
 		}
 	],
 	"bylines": [
 		{
-			"id": "byline-editorial",
-			"slug": "emdash-editorial",
-			"displayName": "EmDash Editorial"
+			"id": "duong-tung-anh",
+			"slug": "duong-tung-anh",
+			"displayName": "Dương Tùng Anh"
 		},
 		{
-			"id": "byline-guest",
-			"slug": "guest-contributor",
-			"displayName": "Guest Contributor",
-			"isGuest": true
+			"id": "tung",
+			"slug": "tung",
+			"displayName": "Tùng."
 		}
 	],
 	"menus": [
@@ -135,17 +159,17 @@
 			"items": [
 				{
 					"type": "custom",
-					"label": "Home",
+					"label": "Trang chủ",
 					"url": "/"
 				},
 				{
 					"type": "custom",
-					"label": "About",
+					"label": "Giới thiệu",
 					"url": "/pages/about"
 				},
 				{
 					"type": "custom",
-					"label": "Posts",
+					"label": "Bài viết",
 					"url": "/posts"
 				}
 			]
@@ -161,11 +185,6 @@
 					"type": "component",
 					"componentId": "core:search",
 					"title": "Search"
-				},
-				{
-					"type": "component",
-					"componentId": "core:categories",
-					"title": "Categories"
 				},
 				{
 					"type": "component",
@@ -218,62 +237,6 @@
 			]
 		}
 	],
-	"sections": [
-		{
-			"slug": "newsletter-signup",
-			"title": "Newsletter Signup",
-			"description": "A call-to-action block for newsletter subscriptions",
-			"keywords": ["newsletter", "subscribe", "email", "cta"],
-			"source": "theme",
-			"content": [
-				{
-					"_type": "block",
-					"style": "h3",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Stay in the loop",
-							"_key": "k1"
-						}
-					],
-					"_key": "k0"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Get notified when new posts are published. No spam, unsubscribe anytime.",
-							"_key": "k3"
-						}
-					],
-					"_key": "k2"
-				}
-			]
-		},
-		{
-			"slug": "about-author",
-			"title": "About the Author",
-			"description": "Brief author bio for use in posts or pages",
-			"keywords": ["author", "bio", "about"],
-			"source": "theme",
-			"content": [
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "A software developer who writes about building things on the web. Based somewhere with good coffee and reliable internet.",
-							"_key": "k1"
-						}
-					],
-					"_key": "k0"
-				}
-			]
-		}
-	],
 	"content": {
 		"pages": [
 			{
@@ -281,31 +244,418 @@
 				"slug": "about",
 				"status": "published",
 				"data": {
-					"title": "About",
+					"title": "Giới thiệu",
 					"content": [
 						{
 							"_type": "block",
+							"_key": "1",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "A place for writing about software, design, and the occasional stray thought. No posting schedule, no newsletter funnel. Just things I wanted to write down.",
-									"_key": "k1"
+									"_key": "2",
+									"text": "Chào bạn, người lạ đã ghé thăm góc nhỏ của mình!",
+									"marks": []
 								}
-							],
-							"_key": "k0"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "3",
 							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "5",
+									"href": "http://9h30-zzz.blog"
+								}
+							],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Built with Astro and EmDash. The source is open if you want to see how it works.",
-									"_key": "k3"
+									"_key": "4",
+									"text": "Cảm ơn bạn đã dành thời gian dừng chân tại ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "6",
+									"text": "9h30-zzz.blog",
+									"marks": [
+										"strong",
+										"5"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "7",
+									"text": ". Nếu bạn đang thắc mắc \"Tunna Duong là ai?\" hay \"Trang blog này có cái gì hay ho?\" thì đây là câu trả lời.",
+									"marks": []
 								}
-							],
-							"_key": "k2"
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "8",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "9",
+									"text": "Mình là ai?",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "10",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "11",
+									"text": "Mình là ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "12",
+									"text": "Dương Tùng Anh",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "13",
+									"text": ", nhưng bạn bè và cộng đồng mạng thường biết đến mình qua cái tên ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "14",
+									"text": "Tunna Duong",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "15",
+									"text": ".",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "16",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "17",
+									"text": "Mình là một cựu học sinh chuyên Biên Hòa, một cựu sinh viên Đại học FPT Hà Nội và Cao đẳng FPT Polytechnic Hà Nam, và hiện tại đang làm việc tại quê hương Hà Nam. Nếu phải dùng một vài từ để mô tả bản thân, mình sẽ tự nhận là một \"con mọt máy tính\" chính hiệu với niềm đam mê mãnh liệt dành cho dòng code, công nghệ và cách thế giới này vận hành. Tuy nhiên, ngoài những lúc dán mắt vào màn hình, mình còn dành tình yêu cho nhiếp ảnh, quay phim và những chuyến đi.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "18",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "19",
+									"text": "Tại sao lại là @9h30.zzz?",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "20",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "21",
+									"text": "Cái tên blog nghe có vẻ hơi \"buồn ngủ\" nhỉ? Thực ra, nó đại diện cho một lời nhắc nhở (hoặc đôi khi là một mong ước xa xỉ) về việc đi ngủ đúng giờ sau một ngày dài làm việc. 9h30 tối - thời điểm lý tưởng để đóng máy tính, tạm gác lại những dòng code rối rắm và tận hưởng một chút bình yên cho riêng mình.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "22",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "23",
+									"text": "Trang blog này được lập ra với mục đích ban đầu là một \"kho lưu trữ\" cá nhân. Thay vì để những kiến thức và trải nghiệm trôi tuột đi, mình chọn cách viết chúng ra. Khi cần, mình có thể tìm lại ngay tại đây mà không phải mất công hỏi \"ông chú\" Google từ đầu.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "24",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "25",
+									"text": "Bạn sẽ tìm thấy gì ở đây?",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "26",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "27",
+									"text": "Blog được chia thành nhiều chuyên mục, giống như những mảng màu khác nhau trong cuộc sống của mình:",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "28",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "29",
+									"text": "Công nghệ & Lập trình",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "30",
+									"text": "\n",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "31",
+									"text": "Nơi mình chia sẻ những kiến thức về Full-stack development, ReactJS, Next.js hay những dự án IoT \"hì hục\" với Arduino và Raspberry Pi.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "32",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "33",
+									"text": "Chuyện đời & Tâm sự mỏng",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "34",
+									"text": "\n",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "35",
+									"text": "Những suy nghĩ vụn vặt, những cảm xúc cá nhân về cuộc sống thường nhật mà đôi khi chúng ta vô tình lướt qua quá nhanh.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "36",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "37",
+									"text": "Hành trình tự lập & Nấu nướng",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "38",
+									"text": "\n",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "39",
+									"text": "Đây là chuyên mục \"mới toanh\", ghi lại quá trình mình học cách chăm sóc bản thân, từ việc đi gym cho đến những lần đầu tiên lăn vào bếp với sự trợ giúp của AI (như món ức gà \"huyền thoại\" mà mình vừa kể gần đây).",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "40",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "41",
+									"text": "Review",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "42",
+									"text": "\n",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "43",
+									"text": "Những đánh giá chân thực về thiết bị công nghệ, lens máy ảnh hay bất cứ thứ gì mình thấy thú vị và đáng đồng tiền bát gạo.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "44",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "45",
+									"text": "Linh tinh",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "46",
+									"text": "\n",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "47",
+									"text": "Đúng như cái tên, đây là góc cho mọi thứ còn lại - những sở thích không đầu không cuối nhưng làm cuộc sống của mình thêm màu sắc.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "48",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "49",
+									"text": "Một vài lưu ý nhỏ",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "50",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "51",
+									"text": "Cũng giống như nhiều blog cá nhân khác, mình có thể chèn một số liên kết tiếp thị (affiliate link) hoặc quảng cáo để kiếm chút \"tiền cháo\" duy trì tên miền và server. Nhưng bạn yên tâm, mình chỉ giới thiệu những gì mình thực sự dùng và thấy tốt. Mình không thích sự giả dối, và càng không muốn làm phiền trải nghiệm đọc của bạn bằng những thứ rác rưởi.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "52",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "53",
+									"text": "Hy vọng những gì mình chia sẻ ở đây - dù là một dòng code hay một công thức nấu ăn vụng về - đều có thể mang lại chút thông tin hữu ích hoặc niềm vui nhỏ bé nào đó cho bạn.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "54",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "55",
+									"text": "Cảm ơn bạn đã ở đây.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "56",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "57",
+									"text": "Tùng.",
+									"marks": [
+										"strong"
+									]
+								}
+							]
 						}
 					]
 				}
@@ -313,625 +663,3690 @@
 		],
 		"posts": [
 			{
-				"id": "post-1",
-				"slug": "building-for-the-long-term",
+				"id": "chiec-dien-thoai-dau-tien-minh-so-huu",
+				"slug": "chiec-dien-thoai-dau-tien-minh-so-huu",
 				"status": "published",
 				"data": {
-					"title": "Building for the Long Term",
-					"excerpt": "The frameworks will change. The databases will change. What survives is the clarity of your thinking.",
-					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1200&h=800&fit=crop",
-							"alt": "Code on a monitor in a dark room",
-							"filename": "building-long-term.jpg"
-						}
-					},
+					"title": "Chiếc điện thoại đầu tiên mình sở hữu...",
+					"excerpt": "Mình còn nhớ Wiko Rainbow Lite là chiếc sờ-mát-phôn đầu tiên của mình mua từ hồi lớp 7.",
+					"featured": false,
+					"original_date": "2019-05-29T04:43:00.000Z",
 					"content": [
 						{
 							"_type": "block",
+							"_key": "96",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Every few years the industry collectively decides that everything we've been doing is wrong and there's a better way. New frameworks, new paradigms, new build tools. The churn is relentless, and if you're not careful, you spend more time migrating than building.",
-									"_key": "k1"
+									"_key": "97",
+									"text": "Mình còn nhớ Wiko Rainbow Lite là chiếc sờ-mát-phôn đầu tiên của mình mua từ hồi lớp 7.",
+									"marks": []
 								}
-							],
-							"_key": "k0"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "98",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "I've been writing software long enough to have seen several of these cycles. jQuery to Backbone to Angular to React to whatever comes next. Each transition felt urgent at the time. Looking back, the things that actually mattered were rarely about the framework.",
-									"_key": "k3"
+									"_key": "99",
+									"text": "Wiko là thương hiệu điện thoại của Pháp mới nổi ở nước ta thời 2015, nổi tiếng vì có mức giá rẻ mà vẫn giữ được cấu hình ở mức ổn. Nó thuộc dòng sản phẩm rẻ tiền, rẻ nhất trong số những chiếc máy trong gian hàng của Thế giới di động, với giá 1.999.000đ. Tất nhiên, giờ với giá tiền đó bạn có thể mua được hàng tá những chiếc điện thoại Trung Quốc với thiết kế tai thỏ, màn hình giọt nước,… lại có cấu hình mạnh, camera tốt, vân vân.",
+									"marks": []
 								}
-							],
-							"_key": "k2"
+							]
 						},
 						{
 							"_type": "block",
-							"style": "h2",
+							"_key": "100",
+							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "What survives",
-									"_key": "k5"
+									"_key": "101",
+									"text": "Ở thời điểm đó mình khá là ghét iPhone nói chung và IOS nói riêng vì mình vẫn là một Android Fan và mình bị ảnh hưởng khá nhiều bởi những máy Android mà bố mẹ mình sử dụng. Mẹ mình dùng Samsung Galaxy Note 3 đến giờ và bố mình thời đó dùng Sony Xperia J. Tất nhiên, cả hai đều chạy Android và mình có thể trải nghiệm và vọc vạch nó. Thời đó mình thích thanh điều hướng của Android hơn là iPhone vì thanh điều hướng của nó rất tiện, có tới 3 nút bấm để điều hướng như Quay lại, Màn hình chính, Menu, không như iPhone chỉ có mỗi một nút Màn hình chính khá là bất tiện??. Vì vậy nên mình mới quyết định mua Wiko mới hơn là mua iPhone cũ với tầm tiền đó. Tuy nhiên đến mãi sau này khi có trên tay một chiếc iPhone, mình mới thấy một nút có lẽ là quá đủ đối với mình, thao tác vuốt sang phải để quay lại có khi còn nhanh hơn là bấm nút quay lại trên Android. Nhưng hãy để chuyện so sánh Android và IOS sang một bài viết khác sau này.",
+									"marks": []
 								}
-							],
-							"_key": "k4"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "102",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Clean data models survive. Clear boundaries between systems survive. Good naming survives. The decision to keep things simple when you could have made them clever - that definitely survives.",
-									"_key": "k7"
+									"_key": "103",
+									"text": "Quay trở lại với chiếc điện thoại Wiko. Thời đó có lẽ mình là những người trẻ sớm tiếp cận với điện thoại vì khi mua nó ở Thế giới di động, chị nhân viên đã khen mình sướng vì đã được dùng điện thoại sớm (He he he, cũng là vì mình đã quyết tâm xin mẹ mua cho đến cùng, mặc kệ những lời cảnh báo của bố). Theo như những thông số ở trên mạng thì điện thoại này có RAM 1GB, sử dụng con chip MediaTek MT6582, Camera 10MP Sau 5MP trước, bộ nhớ trong 16GB, có thể mở rộng thẻ nhớ SD lên đến 64GB, tấm nền IPS 5 inch. Tuy nhiên, ấn tượng đầu tiên khi mình cầm trên tay sản phẩm này khi chị nhân viên khui hộp ra đó chính là trông nó to hơn mình nghĩ vì giá nó khá rẻ.",
+									"marks": []
 								}
-							],
-							"_key": "k6"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "104",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "What doesn't survive is code that was written to impress, abstractions built for problems that never materialized, and architectures designed around a framework's opinions rather than the domain's reality.",
-									"_key": "k9"
+									"_key": "105",
+									"text": "Nhược điểm của con này thì max nhiều. Đến giờ đã là 3 năm kể từ ngày mình mua máy mà nó vẫn hoạt động được và mình đã đem cho thằng bạn cùng lớp mình.",
+									"marks": []
 								}
-							],
-							"_key": "k8"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "106",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "The best code I've written is boring. It reads like prose, does one thing well, and doesn't require a PhD in category theory to understand. The worst code I've written was technically impressive at the time.",
-									"_key": "k11"
+									"_key": "107",
+									"text": "Và sau đây là những trải nghiệm chân thật của mình về sản phẩm này:",
+									"marks": []
 								}
-							],
-							"_key": "k10"
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "108",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "109",
+									"text": "Cấu hình cùi bắp, lướt Facebook cũng bị giật lag",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "110",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "111",
+									"text": "Pin chai khá nhiều do 3 năm sử dụng. Mình ước chừng chỉ dùng được 1,5 tiếng nếu lướt web bình thường",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "112",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "113",
+									"text": "Màn hình bị rỗ vì điểm ảnh thấp, cộng thêm quả cảm ứng thì khỏi phải bàn cãi về độ giật và loạn của nó",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "114",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "115",
+									"text": "Camera mờ tịt trong điều kiện ánh sáng yếu. Tuy nhiên, cam trước góc rộng thì lại đẹp. Mình nghĩ là do góc nó rộng nên ánh sáng thu được nhiều → đẹp hơn cam sau",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "116",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "117",
+									"text": "Cộng đồng sử dụng trong nước và ngoài nước ít dẫn đến ít tài liệu tự vọc vạch cài Custom ROM Android",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "118",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "119",
+									"text": "Phụ kiện như ốp lưng, cường lực cho máy này cực kì hiếm. Màn hình dễ vỡ và xước",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "120",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "121",
+									"text": "Độ hoàn thiện kém, máy làm bằng nhựa, vỏ sau có thể tháo rời nên đến bây giờ bong tróc khá nhiều",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "122",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "123",
+									"text": "Phần phím điều hướng cảm ứng bị hỏng nên mình bắt buộc phải root máy để bật phím điều hướng ảo trong màn hình",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "124",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "125",
+									"text": "Và đó là toàn bộ cảm nghĩ của mình về sản phẩm này. Các bạn cảm thấy thế nào? Đừng quên để lại đôi lời ở phần bình luận cuối bài viết. Cảm ơn các bạn!",
+									"marks": []
+								}
+							]
+						}
+					],
+					"featured_image": {
+						"id": "",
+						"src": "/images/IMG_5507.png",
+						"alt": "Chiếc điện thoại đầu tiên mình sở hữu..."
+					}
+				},
+				"bylines": [
+					{
+						"byline": "duong-tung-anh"
+					}
+				],
+				"taxonomies": {
+					"tag": [
+						"cong-nghệ",
+						"linh-tinh"
+					]
+				}
+			},
+			{
+				"id": "nhat-ky-mot-tuan-bien-mat-khoi-cuoc-doi-cua-ai-do",
+				"slug": "nhat-ky-mot-tuan-bien-mat-khoi-cuoc-doi-cua-ai-do",
+				"status": "published",
+				"data": {
+					"title": "Nhật ký một tuần biến mất khỏi cuộc đời của ai đó",
+					"excerpt": "Đọc đến cuối và cảm nhận =))))",
+					"featured": false,
+					"original_date": "2019-06-11T18:02:00.000Z",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "366",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "367",
+									"text": "Đọc đến cuối và cảm nhận =))))",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "break",
+							"_key": "368",
+							"style": "lineBreak"
+						},
+						{
+							"_type": "block",
+							"_key": "369",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "370",
+									"text": "Hà Nội Tháng 6/2019",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "371",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "372",
+									"text": "[0:31AM Day 1] Đúng vậy, bạn không nghe nhầm đâu! Đây sẽ là nơi tôi viết ra những cảm nghĩ của mình trong suốt 1 tuần tôi bắt đầu biến mất khỏi cuộc đời của Thư – cô bạn gái ngày nào của tôi.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "373",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "374",
+									"text": "Day 1: Giải thích",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "375",
+							"style": "h5",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "376",
+									"text": "0:31 AM",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "377",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "378",
+									"text": "Chuyện là chúng tôi chia tay nhau cũng đã được một thời gian. (Tại sao ư? Có lẽ tôi sẽ phải viết riêng một phần để giải thích ở bên dưới bài viết này.) Cô ấy thì đang rất hài lòng với quyết định chia tay của mình, như được thoát khỏi sự khó chịu bực bội mỗi ngày. Tôi thì không ngừng nhớ về cô ấy, luôn inbox hỏi thăm cô ấy và bị cô ấy gắn mác là làm phiền. Thực sự có nhiều lúc tôi chỉ muốn tâm trí mình ngưng nhớ về cô ấy để tôi có thể sống một cuộc sống bình thường, có thể theo đuổi đam mê của mình. Nhưng không, sự thực không như vậy, hình ảnh của Thư vẫn luôn bám lấy tâm trí tôi đến điên dại. Cũng phải, vì từ trước đến nay tôi luôn yêu thương Thư một cách dại khờ, thế nên giờ mới bị trừng phạt như thế này. Tối hôm ấy, biết được Thư và bạn cô ấy sẽ chơi PUBG Mobile vào lúc 9h10, tôi nảy ra trong đầu ý định dùng nick Facebook của Hải để chơi cùng. Nhưng tôi lại nghĩ rằng sẽ chỉ có 4 slot để chơi thôi và nếu Duy An, Phương và anh họ cô ấy vào thì có lẽ tôi sẽ không còn slot để chơi. Và rồi ôi thôi tôi may mắn làm sao, anh cô ấy không chơi được, như vậy là đã có slot cho tôi chơi cùng. Lúc ấy tôi mới vội vàng đăng xuất nick Facebook của mình ra để đăng nhập nick Facebook của Hải (Vì trước đó thật không may, khi mượn máy tôi để vào Facebook, Hải đã bấm lưu mật khẩu vào máy của tôi.) Trong room, lúc đó có Thư, tôi, Phương và Duy An. Phương thì đang bị phân vân giữa việc đi hát karaoke với bố hay là ở lại chơi PUBG cùng Thư để tâm sự chuyện đời nên có lẽ là không mở được mic lên. Duy An thì nhà đang có khách nên cũng xin khất không mở mic, vậy là chỉ còn Thư mở mic. Nghe được giọng cô ấy sau bao ngày, tôi cực kì vui sướng. Nhưng nếu cứ mãi như vậy: tôi không mở mic, An và Phương cũng không thì game sẽ chán biết bao và suy ra Thư cũng sẽ giữ im lặng trong cả ván đó. Và rồi game cũng đã bắt đầu, bất chợt dòng thông báo lỗi mạng hiện ra, tôi cực kì hoảng loạn. Cũng phải rồi vì lúc đó tôi đang ở trên tầng 4, Wifi thì ở tầng 2. Tôi vội vàng chạy xuống tầng 2 rồi đăng nhập lại từ đầu, đợi load game các thứ cũng đã mất tầm 3 phút. Quay lại game, lúc đó mọi người đã đang chuẩn bị nhảy dù rồi. Chơi được 2 ván rồi mọi người vì bận một số việc nên đã out hết ra. Tôi không hiểu chuyện gì đang xảy ra nên đã vào Facebook của Thư hóng. Thế rồi mãi cũng không thấy thư nhắn tin cho mọi người thế nên tôi mới dùng nick của Hải nhắn tin cho Thư. Thấy mọi tin nhắn của Hải từ lúc 6h tối Hải chưa seen nên tôi nghĩ Hải đã đi ngủ rồi. Tôi hỏi Thư có chơi tiếp không Thư nói đợi một chút. Và đợi mãi không thấy vào, tôi mới hỏi tại sao không rủ thằng Tùng Anh (tôi) vào thì Thư nói rằng giữa cô ấy và tôi đang xảy ra nhiều chuyện nên không muốn cho vào. Và tôi chen thêm một câu để lấy lòng: Ơ thế hai đứa lại dỗi nhau à? Thư đáp lại bằng một câu đầy đau đớn: Tao và Tùng Anh chia tay lâu rồi. Biết rằng sẽ như vậy, tôi mới nói thêm: Tao thấy thằng Tùng Anh cũng tốt mà sao toàn bị mày đá thế. Và lúc đó cũng là lúc tôi cảm thấy mình thật ngu ngốc khi đã bấm gửi đi. Thư thì chắc là cũng đã biết chắc chắn là tôi đang dùng nick của Hải để nhắn tin cho Thư nên đã bắt đầu nói với tôi bằng một bộ giọng khác. Đúng lúc đó thì Hải quay trở lại nick mình, cậu ta hoảng hốt khi thấy nick mình tự dưng nhắn tin cho Thư. Sau đấy thì chắc các bạn hiểu Thư sẽ nói gì chứ. Còn Hải thì, mãi lúc sau tôi mới giải thích được cho cậu ta. Mọi chuyện lúc này thật tồi tệ, Thư đã cap màn hình những dòng tin nhắn của tôi. Thậm chí, Thư còn lập một nhóm chat riêng gồm có An, Phương và cô ấy để bóc phốt tôi. Chuyện cứ thế mà diễn ra đến khi mọi người chơi PUBG xong, không thể chơi tiếp được nữa vì những lý do cá nhân. Tôi lại tiếp tục “làm phiền” Thư đến nỗi cô ấy phải cầu xin tôi, xin được tự do. Cô ấy đưa ra những lý do như luôn bị làm phiền và luôn bị theo dõi và còn gửi voice chat lúc đó còn sụt xịt khóc khiến cho tôi thực sự bị mủi lòng. Cô ấy khóc thương cho bố mẹ khi sẽ phải can thiệp vào chuyện giữa tôi và Thư nếu tôi cứ tiếp tục làm phiền cô ấy. Lúc đó, tôi đã hiểu những việc mình đang làm là sai, cảm thấy cực kì có lỗi. Ngay lập tức, tôi đề nghị Thư được call cho cô ấy. Nhưng ngược lại, cô ấy yêu cầu tôi hứa rằng sau khi call sẽ biến mất hoàn toàn khỏi cuộc đời cô ấy. Tôi suy nghĩ một hồi lâu rồi cũng quyết định call. Căn phòng khách khi đó thật lạnh lẽo, không đèn, không người nhưng lại có sóng Wifi khoẻ. Cuối cùng thì Thư cũng nghe máy, tôi kể nể ra những uất ức của mình nhưng toàn bị cô ấy nói rằng không hề quan tâm. Rồi tôi đưa ra một đề nghị, đó là: Trong đúng một tuần, tôi sẽ không liên lạc với Thư hay còn gọi là “làm phiền”, không chơi PUBG cùng Thư hay bạn bè cô ấy, không vào nick Thư đọc tin nhắn, hoặc là “biến mất” khỏi cuộc đời Thư trong đúng 1 tuần và sau khi hoàn thành 1 tuần đó thì Thư phải add friend giữ liên lạc với tôi và cho tôi cơ hội được làm bạn với cô ấy, được chơi game cùng cô ấy. Giải thích một hồi cho Thư hiểu, cuối cùng chúng tôi cũng hoàn thành một bản cam kết và từ đó tôi bắt đầu hành trình 1 tuần biến mất khỏi cuộc đời Thư…",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "379",
+							"style": "h5",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "380",
+									"text": "3:12 AM",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "381",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "382",
+									"text": "Gõ nhiều chắc cũng mệt rồi nhỉ. Nằm yên một lát mà tôi không sao ngủ được. Ngoài trời sao mưa thật to, từng cơn gió như đang đập mạnh vào cánh cửa sổ yếu ớt. Lúc này, tôi chỉ mong cho mưa ngoài kia càng nhiều, để chúng cuốn đi cả nỗi nhớ Thư bấy lâu nay của tôi. Đêm nay sao thật khó ngủ, có lẽ tôi phải làm quen dần với cảm giác này.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "383",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "384",
+									"text": "Day 2: Thâu đêm.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "385",
+							"style": "h5",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "386",
+									"text": "1:21 AM",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "387",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "388",
+									"text": "Thực sự tôi rất lười nên ban đêm có lẽ là thời gian thích hợp cho tôi để làm những công việc liên quan đến ghi chép. Tôi thật yêu quý ban đêm làm sao, nó cho tôi cảm giác trống trải nên hoàn toàn tập trung vào những việc mình đang làm. Thường thì mọi ngày, tôi sẽ nhắn tin hoặc nói chuyện với Thư cho tới tận nửa đêm. Nhưng đêm nay thì có lẽ tôi sẽ phải thức tới tận sáng thật rồi vì…. TIK TOK TIK TOK… 30 phút nữa là đến trận chung kết Cup C1 châu Âu, giữa Tottenham và Liverpool, một trận đấu thật không thể bỏ qua. Nói thêm một chút về hôm nay của tôi. Có lẽ vì ngày nào tôi cũng có cảm giác thật cô đơn và trống trải nên việc không nhắn tin và vào nick Thư với tôi giờ cũng thật là bình thường. Chiều nay trong lúc lướt Facebook xem cuộc sống tươi đẹp của mọi người ở ngoài kia, tôi chợt thấy một page từ trường THPT Việt Đức Hà Nội. Nội dung page là gì thì tôi cũng quên rồi nhưng vì nó có giao diện thật đẹp. Từ cover, avatar đến hình ảnh cho từng post đều được design thật đẹp và tuyệt vời. Chúng khiến tôi cảm thấy có động lực để tiếp tục đóng góp cho mái trường tôi đang theo học: THPT Chuyên Hà Nam. Rồi tôi gặp được một video đã thay đổi tôi khác hẳn với mọi ngày trong tối hôm đó: CHÀO 01. Dù hơi dài: 11 phút nhưng đó thực sự là một video hay đến giây cuối cùng, được quay và edit hoàn toàn bởi học sinh của trường THPT Việt Đức. Go ahead and visit my Facebook profile nếu bạn chưa xem và muốn xem clip này. Sau khi xem xong, ngay lập tức tôi nghĩ ngay đến chuyện thành lập một câu lạc bộ làm phim trong trường. Cả tối hôm đó tôi cùng đồng bọn, những người cùng sở thích và đam mê làm phim trong trường tôi đã nhắn tin bàn bạc, setup các thứ về cái câu lạc bộ non nớt này. Deadline sắp tới của tôi là chiều mai: Viết một bài đăng Confession của trường về tuyển dụng những thành viên cùng sở thích với chúng tôi, nhất là trong bối cảnh K61 đã thi tuyển sinh xong và sắp vào trường. Nhưng bỏ qua chuyện của ngày mai đi ngay bây giờ đầu tôi vẫn còn đang quanh quẩn lời bài hát của bài nhạc Nothing Left của itsnk:",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "389",
+							"style": "blockquote",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "390",
+									"text": "“Chìm trong bóng tối tôi đang say vì em đó babe",
+									"marks": [
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "391",
+									"text": "\n",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "392",
+									"text": "Thời gian trôi qua, giờ chỉ còn hai chúng ta",
+									"marks": [
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "393",
+									"text": "\n",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "394",
+									"text": "Ngày mình kề bên nhau ấy, giờ chỉ còn nỗi thiết tha",
+									"marks": [
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "395",
+									"text": "\n",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "396",
+									"text": "Và xin em đó babe, đừng làm tôi đau, thêm nữa",
+									"marks": [
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "397",
+									"text": "\n",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "398",
+									"text": "Và xin em đó babe, đừng để lòng tôi thêm xót xa.",
+									"marks": [
+										"em"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "399",
+							"style": "blockquote",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "400",
+									"text": "Mình anh nơi đây giấc mơ anh xa mãi, xa mãi,",
+									"marks": [
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "401",
+									"text": "\n",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "402",
+									"text": "Câu chuyện ta viết nên đành quên mãi, quên mãi",
+									"marks": [
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "403",
+									"text": "\n",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "404",
+									"text": "Em nói em nói em không rời xa",
+									"marks": [
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "405",
+									"text": "\n",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "406",
+									"text": "Quên hết yêu thương ngày qua babe.",
+									"marks": [
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "407",
+									"text": "\n",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "408",
+									"text": "Trong lúc anh đắm chìm trong rượu say,",
+									"marks": [
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "409",
+									"text": "\n",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "410",
+									"text": "Thì em đang yên vui cùng ai, babe.”",
+									"marks": [
+										"em"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "411",
+							"style": "h5",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "412",
+									"text": "23:19 PM",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "413",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "414",
+									"text": "Có lẽ là do hôm nay thức đêm hơi nhiều, đến tận 4h sáng nên tôi đã bị lười viết bài. Nhất là sáng nay 9h tôi đã bị đánh thức bởi một cơn đau bụng dữ dội do đêm qua trong lúc xem bóng đá tôi đã nốc 2 gói mì tôm vì đói. Hôm nay tôi ngủ ít hơn so với mọi ngày, chỉ hơn 4 tiếng ngủ. Thường thì tôi thường sẽ bắt đầu giấc ngủ vào lúc 1h sáng sau khi được thằng em họ nhắc (2 anh em đều thức khuya, mỗi người một cái máy tính) và thức giấc lúc 6h hoặc 7h, ra khỏi giường hoàn toàn lúc 10h hoặc 11h. Không hiểu sao nhưng tôi thực sự bị thích cái cảm giác được đánh thức vào lúc 6h 7h dù cho biết rằng tôi sẽ ngủ lăn nóc đến tận 11h. Sau khi thức dậy tôi thường nghĩ ngay tới cái điện thoại trên bàn, chợt vồ lấy nó như thể nó là cái mạng sống của mình. Cầm trên tay, tôi lướt nó hằng ngày, Facebook, Instagram, Twitter,… rồi thấy được những người trên đó họ mới giỏi làm sao, rồi tôi cảm thấy ghen tị. Rồi lại lướt đến một vài meme khác và vài cái video tôi xem đến khi đã ngủ đến lúc nào không biết đến tận 11h, ngày qua ngày.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "415",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "416",
+									"text": "Ở trên này tôi như béo ra, ăn nhiều hơn vì bị chú ép và cũng là nể chú, hoạt động thể thao thì có đấy nhưng vẫn chưa đủ. Chiều nay tôi đi bơi, có lẽ là buổi đi bơi cuối cùng trong chuyến rời nhà chu du tại Hà Nội. Tối thì lại về nhà nằm ăn hại trên cái ghế sofa, bị ép ngồi coi mấy video nhảm nhí trên YouTube TV theo sự kiểm soát của “ông tướng nhỏ tuổi” trong nhà. Một phần vì chia tay người yêu, tôi không còn ai để nhắn tin, để dán mắt vào điện thoại 24/24 mong chờ một dòng tin nhắn, phần vì Bốp, em tôi đã lấy điện thoại của tôi chơi Liên Quân nên tôi cũng chả còn lựa chọn nào khác ngoài việc xem TV. Nhưng hôm nay lại khác, tôi cực kì buồn ngủ sau khi xem đến 8h30, đến 10h30 thì bị thằng Bốp gọi dậy lên phòng ngủ. Mọi chuyện như sự tính toán của tôi, đằng nào tôi cũng muốn ngủ trước để đêm thức khuya viết lách cho thật dễ dàng.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "417",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "418",
+									"text": "Day 3: Công việc",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "419",
+							"style": "h5",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "420",
+									"text": "3:09 PM",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "421",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "422",
+									"text": "Hôm nay tôi quyết định viết Day 3 thật sớm để còn có thời gian vùi mình vào đống công việc dang dở: hoàn thiện cái blog này. Tôi coi cái blog này như là đứa con đẻ của tôi, nơi tôi sẽ tìm tới để kể nể về cuộc sống sau khi không còn người yêu. Bình thường lúc tôi còn Thư, tôi thường hay kể về ngày của tôi cho cô ấy và cô ấy cũng vậy. Có thể tôi không mong đợi việc được cô ấy quan tâm hay cảm thông, nhưng có thể người tôi sẽ nhẹ người đi sau khi kể xong vì tôi không muốn tâm trí mình phải tích trữ những điều đó. Nay không còn Thư, tôi sẽ viết, viết và viết mãi, có khi cả mùa hè này mỗi khi rảnh tôi chỉ có vùi mình vào công việc viết lách cho blog. Hôm nay tôi đã ngồi máy tính được khoảng 5 tiếng rồi. Ăn bữa trưa với gia đình chú xong từ 11h, tôi nhảy tót lên phòng bốp ngồi bên cái máy tính và làm việc. Nói thêm một chút về công việc tôi làm hôm nay, chủ yếu là về cải thiện giao diện của trang web này, sao cho nó dễ nhìn nhất. Tôi đã thêm hẳn một chuyên mục riêng để viết về cuộc đời, về những dự định, về…. tôi không thể nghĩ ra được nữa nhưng mà nói chung là nhật ký không riêng tư mà cũng không công khai lắm của tôi. Không riêng tư vì tôi đã up hẳn lên mạng, lên một trang blog cá nhân cơ mà, trước đây tôi chỉ có viết ra những tương tư của mình vào app Notes trên iPhone và rồi chúng cũng đồng bộ của MacBook luôn. Không công khai vì tới giờ đã được tầm 1 tháng từ ngày tôi có ý định lập blog này rồi mà tôi vẫn chưa cho ai biết ngoại trừ cô bạn gái của tôi: Thư. Sau khi thi học kỳ xong, tôi gần như đã cống hiến toàn bộ thời gian của mình vào blog này. Đến lớp tuy không phải học hành gì vì toàn đến để chơi mấy trò đánh bài hay ma sói nhưng tôi lại không chơi cùng mọi người mà lại mang chiếc MacBook yêu quý của mình lên lớp để mày mò tìm hiểu các cách để xây dựng một blog riêng của mình mà không phụ thuộc đến các hãng thứ 3 như WordPress, Blogger, Wixsite, blabla mà chắc có kể ra thì bạn – người đang đọc – chắc cũng chả biết và chả mấy quan tâm đến đâu. Nhưng nói chung thì một đứa trong lớp và cả cô giáo chủ nhiệm đã nói rằng tôi như một thằng tự kỷ vậy so yea chắc bạn cũng đã hiểu một phần rồi. Trong suốt hơn 1 tháng bắt đầu làm blog cá nhân đó thì tôi dành hầu hết 3/4 thời gian vào việc tìm kiếm giao diện và cách chỉnh sửa chúng sao cho thật hợp lý, ngoài ra tôi còn chi ra hẳn 5$ để mua tên miền .space riêng (chỉ trong 1 năm và nếu muốn gia hạn thì phải mất thêm 500k). Còn lại 1/4 thì tôi mới bắt tay vào viết lách, thời gian đó cũng trùng với việc cô bạn gái tôi chia tay tôi.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "423",
+							"style": "h5",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "424",
+									"text": "8:55 PM",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "425",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "426",
+									"text": "Chiều nay tôi có đi bơi, có lẽ là buổi đi bơi cuối cùng khi ở nhà chú. Tôi bơi ở đây chắc cũng phải được 5 buổi rồi nhưng chưa buổi nào tôi bơi nhiều như buổi nay, chắc là vì đây là buổi cuối. Cả ngày hôm nay cũng thật buồn chán như mọi ngày, không có gì hot. Chỉ có điều, tối nay là ngày cuối tôi còn ở nhà chú trên Hà Nội rồi. À mà không, thực ra là còn cả ngày mai tôi vẫn ở Hà Nội, nhưng không phải ở nhà chú. Đó là vì ngày mai tôi phải rời nhà chú để đi Thiên đường Bảo Sơn với trường mẹ tôi. Từ chiều tối hôm qua, hai anh em đã bàn nhau về việc tìm xe buýt qua đó. Cuối cùng thì cả hai vẫn quyết định là sẽ bắt GrabCar để đi vì buýt tuy có đến nơi nhưng sẽ loằng ngoằng lâu la hơn. Nhất là sáng mai 5h trường mẹ tôi đã xuất phát từ dưới quê lên rồi và chúng tôi bắt buộc phải dậy tầm 6h để ăn và đi luôn cho kịp với đoàn vì còn phải tìm nhau ngoài cổng chính. Nên chắc là giờ tôi xin phép được đi ngủ sớm vì giờ cũng đã là gần 10h rồi mà tôi vẫn lụi hụi viết…",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "427",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "428",
+									"text": "Day 4: Thiên đường",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "429",
+							"style": "h5",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "430",
+									"text": "0:36 AM(day5)",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "431",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "432",
+									"text": "Hôm nay lần đầu tớ đi grab car. tớ đi thiên đường bảo sơn lần 2. tớ về nhà. tớ gặp lại bố. bố tớ bình thường. ăn cơm xong định lên phòng thì bố bắt ngồi cạnh bố. bố giảng giải. bố xin lỗi vì hôm đó bố k bình tĩnh. bố mất 16 triệu mua iphone x mới cũng sót lắm nên từ hôm đó bố suy nghĩ đi suy nghĩ lại. tớ thì ngồi im chả nói gì xong bảo con đi tắm. tớ đối xử với ai cũng vậy, đều như thằng câm mồm. đi đến đâu cũng chả dám nói. thế nên chả có ai hiểu được tớ. tính tớ thật thất thường. hôm nay đi nhiều quá tớ mệt. chả muốn viết lách. tin nhắn trên mess về công việc trong nhóm làm phim thì cứ ngày một nhiều. lại thêm quả còn phải tư vấn mua máy ảnh cho ông anh trong trường. tớ mệt quá không có thời gian viết lách nhưng vẫn phải viết vì tớ vẫn nhớ cậu nhiều và tớ đã coi đây là công việc hằng ngày trong cả cái tuần tớ hứa với cậu đêm đó. phòng tớ thì bừa bộn. chẳng giống như phòng Bốp khiến tớ chẳng có hứng thú cho việc sáng tạo. có lẽ đây là một mùa hè mệt mỏi với tớ. Mai tớ lại phải dậy đi bộ lúc 5h vì tớ đã cho mẹ xem cái thành tích 18 nghìn bước chân mà đồng hồ đeo tay đo được trong ngày hôm nay. Nếu mai tâm trạng tớ tốt hơn tớ sẽ kể cho cậu sau.",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "433",
+									"text": "\n",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "434",
+									"text": "Nhớ cậu nhiều, Thư ạ.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "435",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "436",
+									"text": "Day 5+6+7: Tạm biệt.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "437",
+							"style": "h5",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "438",
+									"text": "2:02 PM – 5/6/2019",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "439",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "440",
+									"text": "Hôm qua ở Thiên đường Bảo Sơn có nhiều chuyện để kể lắm mà tớ thực sự chả muốn viết vì hôm nay có nhiều thứ tớ muốn tâm sự với cậu. Hôm nay, tớ… cảm thấy mình như một con người khác vậy. Đây không phải là tớ. Tại sao tớ lại từ một con người sống ngoại tâm chuyển thành một người nội tâm thực sự. Tớ đã bắt đầu che giấu nỗi đau chính mình khỏi mạng xã hội, thay vào đó tớ chuyển hết tâm tư của mình vào đây mặc dù hiện tại chẳng có ai đọc được ngoài tớ. Tớ bắt đầu che giấu thông tin cá nhân mình khỏi mạng xã hội… Tớ ghét chụp ảnh, tớ ghét đăng tải những bức ảnh chính mình lên đó. Tớ bắt đầu suy nghĩ đến từng con chữ mình viết ra hơn. Tớ đọc đi đọc lại từng con chữ. Tớ chẳng còn được thoải mái và ngây thơ nói chuyện với bạn bè nữa. Tớ bắt đầu ít share hơn và đăng tải nhiều thứ thật kì quặc. Tớ muốn cậu đọc được từng con chữ này, đọc thật chậm. Tớ… đang dưng dưng khóc????",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "441",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "442",
+									"text": "Đây không phải tớ. tớ không phải là người thế này. Có lẽ tớ đã trở thành người như cậu trước kia. Tớ không thích fame nữa, tớ ghét được nhiều người biết đến, tớ ghét kết bạn với thầy cô và những người lạ, tớ ghét bình luận dạo để mong có người thấy và hiểu mình, tớ ghét việc người khác chụp ảnh mình. Tớ từng có ý định muốn làm một bộ phim tâm trạng như bộ phim go away tớ làm lúc trước cậu chia tay tớ. Nhưng tớ lại muốn viết lách ở trên này hơn thay vì làm phim. Tớ không thể hiểu nổi mình.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "443",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "444",
+									"text": "Tớ tự thấy giọng điệu viết nhật ký của mình thay đổi chóng mặt so với các ngày khác. Hôm nay tớ xưng tớ cậu với cậu mà không phải “tôi” lúc mới rời khỏi đời cậu và “mình” trong các phần khác của trang blog này. Tớ không muốn kể nể về cả ngày của mình như các ngày khác.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "445",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "446",
+									"text": "Tớ bắt đầu thấy mình như một thằng trẻ trâu lúc còn làm phiền cậu và các bạn của cậu. Tớ hối hận vì đã để công việc và drama ảnh hưởng tới hình ảnh của tớ trong mắt bạn bè cậu, hối hận vì đã đi net cùng với Hải mà bỏ rơi cậu, không quan tâm đến nỗi đau thể xác của cậu. Thực ra bắt đầu từ Day 1, tớ đã block cậu cả trên Facebook và Instagram để tự bản thân cũng có thể tránh nhìn thấy cậu. Tớ đã cố quên đi cậu. Nhưng thực sự không thể. Đến Day 2, tớ đã vào nick phụ của mình trên Facebook tìm trang cá nhân cậu và vào nick Instagram của Hải nhiều hơn để ngóng trông một status cậu share, một story cậu thêm vào. Tớ thấy cậu thay ảnh Instagram của mình. Tớ nhận ra cậu đã thay đổi như những gì tớ muốn cậu trước đó. Cậu chụp ảnh nhiều hơn, thích được người khác chụp ảnh, cậu nhắn tin với bạn bè cũng thật thoải mái như ảnh tin nhắn cậu cap lại trên story Facebook. Có lẽ cậu đã trở nên năng động hơn, không còn ủ rũ như lúc còn yêu tớ.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "447",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "448",
+									"text": "Ôi tại sao nước mắt tớ cứ tuôn rơi mà chẳng thể ngưng. Có lẽ tớ đã có thể rời khỏi cuộc đời cậu thực sự rồi vì tớ biết chắc hẳn ý định của cậu vẫn sẽ mãi không thay đổi đâu. Yêu một người luỵ tình như tớ chắc hẳn khổ sở lắm đúng không. Khánh Linh đã nói đúng với cậu, tớ không còn gì để bàn cãi nữa. Chẳng cần một tuần hay những lời hứa nữa vì tớ thấy tớ đã gây ra cho cậu đủ đau thương rồi. Tớ không thể hoàn thành 7 ngày cũng không mong cậu tiếp tục làm bạn với tớ. Tạm biệt cậu. Tớ mong cậu luôn hạnh phúc và thoải mái với lựa chọn của mình. Chúc cậu sớm tìm được người phù hợp với mình để thay thế tớ và thực hiện được ước mơ du học của mình.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "break",
+							"_key": "449",
+							"style": "lineBreak"
+						},
+						{
+							"_type": "block",
+							"_key": "450",
+							"style": "h5",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "451",
+									"text": "11:23AM 16/03/2022",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "452",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "453",
+									"text": "Chà chà, mới thế mà cũng đã gần 4 năm trôi qua rồi nhỉ. Hôm nay tôi tình cờ vào được cái thư mục của blog cũ phiên bản đầu tiên ở trên GitHub đọc mà thấy buồn cười vcl :))). Nhưng mà công nhận đọc cuốn thật đấy. Quả nhật ký này mà chuyển thể thành tiểu thuyết hoặc phim thì chắc best seller con mẹ nó luôn =))))))))).",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "454",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "455",
+									"text": "P/S:",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "456",
+									"text": " Hình như sau khi viết xong mấy cái Day 5+6+7 này hồi ấy thì hôm sau tôi bị mất ngủ 1 tuần và phải đi lên Bệnh viện Đại học Y Hà Nội khám và bị chẩn đoán mắc trầm cảm rồi phải uống thuốc. Và thế là vì một con người vô tâm tôi dành đủ thời gian nhắc tới bên trên mà hậu quả là tôi phải uống thuốc từ lúc đấy đến bây giờ. Giờ tôi vẫn phải uống ngày 6 viên thuốc ạ :)))). Nhưng không sao, bị trầm cảm đã cho tôi nhiều trải nghiệm và bài học quý giá. Nó giúp tôi trở nên mạnh mẽ hơn sau những lần như thế. May mà đợt tôi bị nặng mẹ tôi đã ra ngăn tôi nốc một phát chục viên thuốc, không thì có lẽ đã không còn trên cõi đời này rồi :)))). À mà giờ thì tôi cũng đã gặp được nửa kia yêu dấu của mình. Thế là cũng đã kịp với cả cái người mà tôi viết bên trên rồi :)). Mà hình như bả ấy còn có 2 đời người yêu từ khi chia tay tôi rồi cơ :v.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "457",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "458",
+									"text": "Cảm ơn mọi người vì đã đọc đến đây :)))) công nhận văn tôi ngày chưa bị bệnh hay vờ lờ, mà hình như còn hay hơn và cảm xúc hơn khi bị bồ cũ đá =)))))",
+									"marks": []
+								}
+							]
 						}
 					]
 				},
 				"bylines": [
 					{
-						"byline": "byline-editorial"
-					},
-					{
-						"byline": "byline-guest",
-						"roleLabel": "Guest essay"
+						"byline": "duong-tung-anh"
 					}
 				],
 				"taxonomies": {
-					"category": ["development"],
-					"tag": ["opinion"]
+					"tag": [
+						"tam-sự-mỏng",
+						"linh-tinh",
+						"chuyện-dời"
+					]
 				}
 			},
 			{
-				"id": "post-2",
-				"slug": "the-case-for-static",
+				"id": "review-iphone-13-sau-2-nam-su-dung",
+				"slug": "review-iphone-13-sau-2-nam-su-dung",
 				"status": "published",
 				"data": {
-					"title": "The Case for Static",
-					"excerpt": "Static sites aren't a step backwards. They're what you get when you take performance and simplicity seriously.",
-					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&h=800&fit=crop",
-							"alt": "Laptop and coffee on a wooden table",
-							"filename": "case-for-static.jpg"
-						}
-					},
+					"title": "Review iPhone 13 sau 2 năm sử dụng",
+					"excerpt": "iPhone 13 là chiếc điện thoại mà mình đang sử dụng và sẽ dùng thậm chí cả gần chục năm nữa",
+					"featured": false,
+					"original_date": "2024-04-23T14:15:00.000Z",
 					"content": [
 						{
 							"_type": "block",
+							"_key": "502",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "There's a certain irony in the fact that the web started static, went dynamic, and is now swinging back toward static again. But the static sites of today aren't the hand-coded HTML pages of 1998. They're generated, optimized, and deployed to edge networks that serve them in milliseconds.",
-									"_key": "k1"
+									"_key": "503",
+									"text": "iPhone 13 là chiếc điện thoại mà mình đang sử dụng đến thời điểm mình viết bài này và thậm chí cả gần chục năm nữa nếu mình không mua điện thoại mới vì có cái đẹp hơn. Đơn giản vì nó đủ mạnh và hàng của Apple thì không phải bàn cãi về độ bền và khả năng được cập nhật thường xuyên rồi… Thậm chí đến chiếc iPhone 6s mà năm lớp 10 mình từng sử dụng nó còn được cập nhật đầy đủ lên đến iOS 16.",
+									"marks": []
 								}
-							],
-							"_key": "k0"
+							]
 						},
 						{
 							"_type": "block",
-							"style": "normal",
+							"_key": "504",
+							"style": "h3",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "The pitch for server-rendered everything was compelling: dynamic content, personalization, real-time data. But most sites don't need most of that most of the time. A blog post doesn't need to be rendered on every request. A product page doesn't change every second.",
-									"_key": "k3"
+									"_key": "505",
+									"text": "Khả năng chống nước",
+									"marks": []
 								}
-							],
-							"_key": "k2"
+							]
 						},
 						{
 							"_type": "block",
-							"style": "h2",
+							"_key": "506",
+							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "The performance argument",
-									"_key": "k5"
+									"_key": "507",
+									"text": "Về điểm mà mình thích nhất ở chiếc iPhone 13 này là khả năng chống nước đỉnh của đỉnh của nó. Mình không nhớ nó chống nước được đến IP 6 mấy (IP68) nhưng mà nói chung là mình ngâm nước suốt vẫn oke. Và mỗi khi ngâm nước xong, bạn chỉ cần mở một đoạn âm thanh tần số cao để đẩy nước ra khỏi màng loa là được. Mà hình như hầu hết các dòng điện thoại của Apple từ iPhone 2G đều vượt qua dễ dàng các bài test chống nước dù cho nhà sản xuất không đề cập đến khả năng chống nước của nó.",
+									"marks": []
 								}
-							],
-							"_key": "k4"
+							]
 						},
 						{
 							"_type": "block",
-							"style": "normal",
+							"_key": "508",
+							"style": "h3",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "A static file served from a CDN is as fast as the web gets. No cold starts, no database queries, no server-side rendering overhead. The Time to First Byte is essentially the network latency to your nearest edge node. You can't beat physics.",
-									"_key": "k7"
+									"_key": "509",
+									"text": "Thiết kế",
+									"marks": []
 								}
-							],
-							"_key": "k6"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "510",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "And when you do need dynamic behavior, you can add it surgically. An island of interactivity in a sea of static HTML. The best of both worlds, without paying the cost of either at all times.",
-									"_key": "k9"
+									"_key": "511",
+									"text": "Ngoài ra cũng phải dành lời khen cho cái thiết kế bên ngoài. Năm ra mắt iPhone 13 được trang bị cụm camera được nằm chéo và khung viền vuông vúc. Nhìn bề ngoài, trông nó chẳng khác nào những chiếc iPhone đời mới hơn như iPhone 14 và iPhone 15. Bên cạnh đó, chiếc điện thoại này còn có kính cường lực cho hai mặt trước và sau giúp cải thiện độ bền và hạn chế được việc trầy xước.",
+									"marks": []
 								}
-							],
-							"_key": "k8"
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "512",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "513",
+									"text": "Cấu hình khủng",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "514",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "515",
+									"text": "Lý do tiếp theo mà con máy này được mình ưa thích và sử dụng đến bây giờ là vì khả năng chiến game với con chip A15 Bionic hiện đại nhất. Khi sử dụng máy, các ứng dụng mở nhanh chóng và mượt mà hơn bao giờ hết. Máy có thể chiến được mọi tựa game cấu hình khủng như Liên Quân Mobile, PUBG, Free Fire… Nhìn chung tổng thể hiệu năng của iPhone 13 đến thời điểm hiện tại sau hơn 2 năm ra mắt vẫn cực kỳ ổn định, mạnh mẽ, ăn đứt rất nhiều dòng chip khác với cùng phân khúc trên thị trường.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "516",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "517",
+									"text": "Trải nghiệm chân thật",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "518",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "519",
+									"text": "Và sau đây là những trải nghiệm chân thật của mình về sản phẩm này:",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "520",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "521",
+									"text": "Cấu hình ngon nghẻ, chiến game ác",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "522",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "523",
+									"text": "Pin khoẻ dùng được đủ một ngày. Tuy nhiên nếu hay sạc bằng dây sạc nhanh 45W thì mau bị chai pin. Sau 2 năm thì máy mình chỉ còn 88% dung lượng pin tối đa. Nếu các bạn không muốn bị chai pin nhanh thì có thể dùng dây sạc Magsafe để sạc chậm hơn…",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "524",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "525",
+									"text": "Camera sắc nét, có góc rộng cho cả cam trước và sau",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "526",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "527",
+									"text": "Độ hoàn thiện cao. Tuy nhiên thanh gạt tắt chuông và cổng sạc lightning dễ bị bám bụi, mặt lưng dễ bám vân tay",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "528",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "529",
+									"text": "Không nên cập nhật lên iOS mới nếu không muốn tụt pin nhanh hơn. Trong trường hợp Apple phát hành các bản vá lỗi và cải thiện hiệu suất pin thì mới nên cập nhật",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "530",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "531",
+									"text": "Giá bán khá cao. Đợt mình mua là 21 triệu 990k tại FPT Shop. Hiện tại thì giá mua cũ chỉ còn 8-9 triệu thôi nhưng vì đây là một sản phẩm cao cấp với nhiều tính năng và cải tiến mới nên giá của nó cũng phần nào phù hợp với giá của một sản phẩm cao cấp",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "532",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "533",
+									"text": "Và đó là toàn bộ cảm nghĩ của mình về sản phẩm này. Các bạn cảm thấy thế nào? Đừng quên để lại đôi lời ở phần bình luận cuối bài viết. Cảm ơn các bạn!",
+									"marks": []
+								}
+							]
 						}
 					]
 				},
 				"bylines": [
 					{
-						"byline": "byline-editorial"
+						"byline": "duong-tung-anh"
 					}
 				],
 				"taxonomies": {
-					"category": ["development"],
-					"tag": ["webdev", "opinion"]
+					"tag": [
+						"cong-nghệ"
+					]
 				}
 			},
 			{
-				"id": "post-3",
-				"slug": "learning-in-public",
+				"id": "nhung-thu-truoc-day",
+				"slug": "nhung-thu-truoc-day",
 				"status": "published",
 				"data": {
-					"title": "Learning in Public",
-					"excerpt": "Writing about what you're learning is the fastest way to find out what you don't actually understand.",
-					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1432821596592-e2c18b78144f?w=1200&h=800&fit=crop",
-							"alt": "Notebook and pen on a desk",
-							"filename": "learning-in-public.jpg"
-						}
-					},
+					"title": "Những thứ trước đây...",
+					"excerpt": "Một chút tâm sự nhỏ về những điều của quá khứ.",
+					"featured": true,
+					"original_date": "2026-05-02T11:24:00.000Z",
 					"content": [
 						{
 							"_type": "block",
+							"_key": "459",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "I started writing about things I was learning not because I had anything original to say, but because I kept forgetting what I'd figured out. The blog posts were notes to my future self, published publicly more out of laziness than courage.",
-									"_key": "k1"
+									"_key": "460",
+									"text": "Mình sẽ sử dụng trang web này để lưu giữ phần lớn những bài viết mà mình cảm thấy cần được bảo tồn.",
+									"marks": []
 								}
-							],
-							"_key": "k0"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "461",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "What I didn't expect was how much the writing itself would accelerate the learning. There's a particular kind of clarity that comes from trying to explain something to someone else. The gaps in your understanding, which you can happily ignore when the knowledge lives only in your head, become painfully obvious when you try to put it into sentences.",
-									"_key": "k3"
+									"_key": "462",
+									"text": "Nhưng mình quá lười để chuyển những thứ trước đây của mình đang nằm rải rác trên mạng.",
+									"marks": []
 								}
-							],
-							"_key": "k2"
+							]
 						},
 						{
 							"_type": "block",
-							"style": "h2",
+							"_key": "463",
+							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "The fear of being wrong",
-									"_key": "k5"
+									"_key": "464",
+									"text": "Thế nên mình quyết định sẽ bắt đầu xây dựng lại từ đầu trang blog này, một cách tối giản nhất có thể.",
+									"marks": []
 								}
-							],
-							"_key": "k4"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "465",
 							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "467",
+									"href": "https://thuanbui.me"
+								}
+							],
 							"children": [
 								{
 									"_type": "span",
-									"text": "The biggest barrier isn't time or writing skill. It's the fear of publishing something that turns out to be wrong. But here's the thing: being wrong publicly is one of the most efficient ways to learn. Someone will correct you, often kindly, and you'll remember that correction forever.",
-									"_key": "k7"
+									"_key": "466",
+									"text": "Và thật tình cờ, một hôm trong lúc đang lướt web tìm một vài thứ linh tinh, mình có cơ duyên được ghé thăm trang blog cá nhân của anh Thuận Bùi (",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "468",
+									"text": "https://thuanbui.me",
+									"marks": [
+										"467"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "469",
+									"text": ").",
+									"marks": []
 								}
-							],
-							"_key": "k6"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "470",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "The posts that helped me most weren't written by experts. They were written by people one step ahead of me on the same path, in language that hadn't yet been polished into abstraction. There's a place for that kind of writing, and it's more valuable than most people realize.",
-									"_key": "k9"
+									"_key": "471",
+									"text": "Đập vào mắt mình là một giao diện blog thiết kế hoàn toàn đơn giản, hiệu suất cực kì tối ưu và nhanh đến mức khó tin.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "472",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "474",
+									"href": "https://github.com/satnaing/astro-paper"
 								}
 							],
-							"_key": "k8"
+							"children": [
+								{
+									"_type": "span",
+									"_key": "473",
+									"text": "Mình có tìm hiểu qua về website của anh, và thấy rằng blog đang sử dụng template AstroPaper của Sat Naing (",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "475",
+									"text": "https://github.com/satnaing/astro-paper",
+									"marks": [
+										"474"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "476",
+									"text": ").",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "477",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "478",
+									"text": "Vì tò mò nên mình đã bấm xem trang GitHub của người anh này, rồi mình thấy username của anh ta chỉ vỏn vẹn 5 từ: @10h30.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "479",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "480",
+									"text": "Mình cũng không rõ có phải anh ta sẽ ngủ vào lúc 10h30 không nhưng mà cái username này là nguồn cảm hứng rất lớn cho cái tên handle @9h30.zzz của mình xuất hiện ở khắp các nền tảng.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "481",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "482",
+									"text": "Chính vì thế nên mình quyết định sẽ đổi nhận diện thương hiệu của mình (hoặc phát triển thêm) từ @tunnaduong sang @9h30.zzz.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "483",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "484",
+									"text": "Một cái tên khá dị.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "485",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "486",
+									"text": "Nhưng ý nghĩa của nó chỉ đơn giản là: mình cần phải ngủ trước 9h30.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "487",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "488",
+									"text": "Chỉ vậy thôi, một khởi đầu mới với một cái tên mới.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "489",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "490",
+									"text": "Thực ra việc đổi từ một username đã gắn bó lâu như @tunnaduong sang một thứ gì đó \"mơ ngủ\" như @9h30.zzz nghe có vẻ hơi bốc đồng, nhưng mình lại thấy nó khá đúng thời điểm.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "491",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "492",
+									"text": "Nó không chỉ là cái handle trên mạng, mà còn là một lời nhắc nhở bản thân về việc sống chậm lại và quan tâm đến sức khỏe hơn một chút - điều mà trước đây mình thường bỏ qua trong những đêm thức trắng code hay làm việc.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "493",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "494",
+									"text": "Trang blog này cũng vậy, mình sẽ không cố nhồi nhét hay di chuyển những thứ cũ kỹ sang đây nữa. Cứ coi như đây là một khoảng sân trống, nơi mình chỉ đặt vào những gì thật sự đáng giá và tối giản nhất. Hy vọng cái giao diện \"nhanh-vù-vù\" này sẽ giúp mình bớt lười viết hơn.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "495",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "496",
+									"text": "Giờ thì, có lẽ mình nên chuẩn bị để thực hiện đúng tinh thần của cái tên mới này. Cũng muộn lắm rồi, ngủ sớm để còn có sức mà viết tiếp.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "497",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "499",
+									"href": "http://9h30-zzz.blog"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "498",
+									"text": "Chào mừng bạn đến với góc nhỏ của Tùng hoàn toàn mới trên ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "500",
+									"text": "9h30-zzz.blog",
+									"marks": [
+										"499"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "501",
+									"text": ".",
+									"marks": []
+								}
+							]
 						}
 					]
 				},
+				"bylines": [
+					{
+						"byline": "tung"
+					}
+				],
 				"taxonomies": {
-					"category": ["notes"],
-					"tag": ["opinion"]
+					"tag": [
+						"tam-sự-mỏng",
+						"linh-tinh"
+					]
 				}
 			},
 			{
-				"id": "post-4",
-				"slug": "small-tools-big-impact",
+				"id": "hanh-trinh-tu-lap-muon-ngay-1-ai-chang-co-luc-bat-dau-tu-dau-do",
+				"slug": "hanh-trinh-tu-lap-muon-ngay-1-ai-chang-co-luc-bat-dau-tu-dau-do",
 				"status": "published",
 				"data": {
-					"title": "Small Tools, Big Impact",
-					"excerpt": "The best developer tools do one thing well and get out of your way. A love letter to focused software.",
-					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1575026615908-666710ae5e47?w=1200&h=800&fit=crop",
-							"alt": "Wrenches and hand tools hanging on a workshop wall",
-							"filename": "small-tools.jpg"
-						}
-					},
+					"title": "Hành trình tự lập muộn - Ngày 1: Ai chẳng có lúc bắt đầu từ đâu đó",
+					"excerpt": "Giới thiệu series hoàn toàn mới về hành trình tự lập cá nhân và vượt qua chính mình của Tùng.",
+					"featured": false,
+					"original_date": "2026-05-03T11:42:00.000Z",
 					"content": [
 						{
 							"_type": "block",
+							"_key": "242",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "There's a class of software that doesn't get enough appreciation. Not the frameworks or the platforms or the IDEs, but the small, sharp tools that solve one problem so well you stop thinking about them. They become invisible, which is the highest compliment you can pay a tool.",
-									"_key": "k1"
+									"_key": "243",
+									"text": "Chào mừng bạn đến với ngày đầu tiên của series hoàn toàn mới và cũng khá kì lạ - 'Hành trình tự lập muộn'. Lạ là vì một thằng con trai năm nay đã 23 tuổi đầu, đang ở cái tuổi mà người ta hay gọi là 'sức dài vai rộng', vậy mà mình lại chẳng biết tí gì về việc nhà, bao nhiêu việc lớn nhỏ đều một tay mẹ lo liệu hết. Đôi khi nhìn lại, mình cũng thấy hơi 'ngại', nhưng mà không sao cả. Vì quan trọng là giờ 'anh con trai này' đã biết tự ý thức hơn về chuyện làm việc nhà rồi. Ai chẳng bắt đầu từ đâu đó, dù có hơi muộn màng và còn bỡ ngỡ một chút, đúng không nào?",
+									"marks": []
 								}
-							],
-							"_key": "k0"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "244",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "I'm talking about things like ripgrep, which searches code so fast it changed how I think about searching. Or jq, which makes JSON feel like a first-class data format in the terminal. Or curl, which has been quietly powering the internet's plumbing for decades.",
-									"_key": "k3"
+									"_key": "245",
+									"text": "Nghĩ lại thì, lẽ ra mấy cái việc cơ bản này mình phải biết làm và làm thạo từ cái hồi còn bé tí cơ. Nhìn bạn bè bằng tuổi, đứa thì tự lập từ sớm, đứa thì việc nhà việc cửa lo loáng một cái là xong, còn mình thì trước giờ cứ vô tư quá, suốt ngày chỉ tập trung vào công việc riêng, xong bữa là đứng dậy buông bát. Thế là hôm nay, mình quyết định phải khác. Không thể cứ ỷ lại mãi vào mẹ được. Mục tiêu của ngày đầu tiên này cũng đơn giản thôi: nỗ lực hơn ngày hôm qua một chút, tự giác hơn một chút, bắt đầu từ những việc nhỏ nhất xung quanh mình.",
+									"marks": []
 								}
-							],
-							"_key": "k2"
+							]
 						},
 						{
 							"_type": "block",
-							"style": "h2",
+							"_key": "246",
+							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "The Unix philosophy, revisited",
-									"_key": "k5"
+									"_key": "247",
+									"text": "Thử thách đầu tiên của ngày hôm nay là tự giác vào bếp nấu một bữa cơm. Bình thường chỉ việc ngồi vào bàn ăn, hôm nay tự tay nhặt rau, đứng bếp mới thấy để có một mâm cơm nóng hổi là bao nhiêu công sức của mẹ. Nấu xong thì đến màn rửa bát. Thú thật là nhìn đống bát đĩa ngổn ngang cũng hơi nản, tay chân thì ngượng nghịu, suýt thì làm rơi mất cái chén. Nhưng mà kiên nhẫn một tẹo thì đâu cũng vào đấy, nhìn chạn bát sạch sẽ tinh tươm do chính tay mình rửa, cảm giác nó \"đã\" gì đâu á.",
+									"marks": []
 								}
-							],
-							"_key": "k4"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "248",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Do one thing well. The advice is old enough to be a cliche, but the best modern tools still follow it. They don't try to be platforms. They don't have plugin ecosystems or configuration languages or startup wizards. They do their job and they compose with other tools that do theirs.",
-									"_key": "k7"
+									"_key": "249",
+									"text": "Chưa dừng lại ở đó, mình còn tranh thủ dọn dẹp lại cái phòng, rồi xách chổi ra quét cái sân. Cầm cái chổi quét sân mà ban đầu cứ lóng ngóng, quét đằng trước lại sót đằng sau. Nhưng vừa làm vừa tự nhủ: \"Không sao, hôm nay chưa sạch thì mai quét lại, quan trọng là mình đã chịu nhấc cái người lên để làm.\"",
+									"marks": []
 								}
-							],
-							"_key": "k6"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "250",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "The temptation is always to add more. One more feature, one more option, one more integration. But every addition is a decision someone has to make, a path through the code that has to be maintained, a thing that can break. The best tools resist this. They stay small, and in staying small, they stay reliable.",
-									"_key": "k9"
+									"_key": "251",
+									"text": "Kết thúc ngày đầu tiên, người thì hơi mỏi một tí nhưng trong lòng lại thấy vui lạ lùng. Tự lập ở tuổi 23, nghe thì có vẻ hơi muộn màng và đầy bỡ ngỡ, nhưng muộn còn hơn không bao giờ. Hành trình vạn dặm nào cũng bắt đầu từ những bước chân đầu tiên mà, đúng không? Ngày mai lại tiếp tục cố gắng hơn hôm nay một chút nhé tôi ơi!",
+									"marks": []
 								}
-							],
-							"_key": "k8"
+							]
 						}
 					]
 				},
+				"bylines": [
+					{
+						"byline": "duong-tung-anh"
+					}
+				],
 				"taxonomies": {
-					"category": ["development"],
-					"tag": ["tools"]
+					"tag": [
+						"hanh-trinh-tự-lập"
+					]
 				}
 			},
 			{
-				"id": "post-5",
-				"slug": "designing-with-constraints",
+				"id": "hanh-trinh-tu-lap-muon-ngay-5-lan-dau-tu-tay-chuan-bi-bua-toi",
+				"slug": "hanh-trinh-tu-lap-muon-ngay-5-lan-dau-tu-tay-chuan-bi-bua-toi",
 				"status": "published",
 				"data": {
-					"title": "Designing with Constraints",
-					"excerpt": "Limitations aren't obstacles to creativity. They're the structure that makes creativity possible.",
-					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=1200&h=800&fit=crop",
-							"alt": "Pencils and design tools on a desk",
-							"filename": "designing-with-constraints.jpg"
-						}
-					},
+					"title": "Hành trình tự lập muộn - Ngày 5: Lần đầu tự tay chuẩn bị bữa tối",
+					"excerpt": "Trong ngày thứ 5 của hành trình tự lập muộn, Tùng chia sẻ về cách bản thân đã tự tay chuẩn bị cho bữa ăn đầu tiên của mình.",
+					"featured": false,
+					"original_date": "2026-05-08T15:41:00.000Z",
 					"content": [
 						{
 							"_type": "block",
-							"style": "normal",
+							"_key": "271",
+							"style": "h3",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Give a designer a blank canvas and unlimited time, and they'll often produce something mediocre. Give them a tight brief, a small screen, and a deadline, and they'll surprise you. This isn't a paradox - it's how creativity actually works.",
-									"_key": "k1"
+									"_key": "272",
+									"text": "Chuyện ở phòng gym",
+									"marks": []
 								}
-							],
-							"_key": "k0"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "273",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Constraints force decisions. When you can't use more than two typefaces, you have to choose carefully. When the page has to load in under a second, every element earns its place. When the interface has to work on a 320px screen, you discover what's truly essential.",
-									"_key": "k3"
+									"_key": "274",
+									"text": "Dạo gần đây, mình chính thức tái xuất giang hồ tại phòng gym sau một khoảng thời gian dài vắng bóng. Chắc hẳn bạn đang kỳ vọng vào một lý do nào đó thật vĩ mô, cao cả như là 'tìm lại chính mình' hay 'chữa lành bản thân'? Sự thật thì lại trần trụi hơn nhiều: mình đi tập hoàn toàn là vì bị anh rể... cưỡng ép. Chẳng có động lực rực cháy nào ở đây cả, chỉ đơn giản là mình bị ép đi tập thôi.",
+									"marks": []
 								}
-							],
-							"_key": "k2"
+							]
 						},
 						{
 							"_type": "block",
-							"style": "h2",
+							"_key": "275",
+							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Embracing the box",
-									"_key": "k5"
+									"_key": "276",
+									"text": "Trong buổi tập hôm nay, sau khi 'thú nhận' với anh HLV về thói quen ăn uống có phần buông thả dạo gần đây, anh ấy đã hỏi mình một câu khiến mình khá bối rối: Ở nhà ai là người nấu cơm?. Mình ngượng ngùng đáp lại là cả mình và mẹ luân phiên nhau, nhưng trong lòng thấy nặng trĩu tội lỗi vì suốt bao lâu nay, mọi việc từ bếp núc đến dọn dẹp đều một tay mẹ lo liệu, còn mình thì chưa từng phải động tay vào việc gì. Anh HLV khuyên mình nên tự nấu cơm thay vì ăn chung với bố mẹ.",
+									"marks": []
 								}
-							],
-							"_key": "k4"
+							]
 						},
 						{
 							"_type": "block",
-							"style": "normal",
+							"_key": "277",
+							"style": "h3",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "The web itself is a constraint. HTML flows in one direction. CSS has a box model. Browsers have viewport sizes and font rendering quirks. You can fight these constraints or you can work with them, and the results are dramatically different.",
-									"_key": "k7"
+									"_key": "278",
+									"text": "Chấp nhận thử thách và đi mua nguyên liệu liền",
+									"marks": []
 								}
-							],
-							"_key": "k6"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "279",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "The designs I admire most don't look like they were forced through a framework. They look like they grew naturally from the medium, respecting its grain rather than working against it. That only happens when you treat constraints as creative partners rather than enemies.",
-									"_key": "k9"
+									"_key": "280",
+									"text": "Và thế rồi mình quyết định nghe theo lời khuyên của anh: tự tay chuẩn bị những bữa ăn riêng. Việc chấp nhận thực hiện thử thách này không chỉ là để cải thiện vóc dáng, mà còn là bước đầu để mình học cách tự lập hơn trong chính ngôi nhà của mình.",
+									"marks": []
 								}
-							],
-							"_key": "k8"
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "281",
+							"asset": {
+								"_ref": "",
+								"url": "/images/unnamed-1.jpg"
+							},
+							"alt": ""
+						},
+						{
+							"_type": "block",
+							"_key": "282",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "283",
+									"text": "Sau khi tập xong buổi ngày hôm nay, mình đã tranh thủ phóng xe ghé qua chỗ cửa hàng Bách Hóa Xanh ở gần đấy. Mình đã dành ra hơn 70.000đ để mua những nguyên liệu phục vụ cho bữa tối như là: ức gà, giá đỗ, cà chua, cải thìa và không quên tự thưởng cho mình một lon 7UP không calo. Mà mình cũng không có rõ là mức giá đó là đắt hay rẻ cho một bữa ăn nữa... nhưng mà với mình thì mình ưu tiên chất lượng và nguồn gốc đảm bảo hơn là giá tiền.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "284",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "285",
+									"text": "Quá trình nấu ăn",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "286",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "287",
+									"text": "Rồi trong tối đó, mình hì hục lăn vào bếp để chế biến ra những món ăn mặc dù nghe khá là đơn giản với nhiều người nhưng lại là một thách thức lớn với một người chưa có kinh nghiệm nấu ăn như mình. Thực đơn tối nay gồm có ức gà rang, canh cà chua giá đỗ và cải thìa luộc. Đừng quá ngạc nhiên về khả năng nấu nướng của một gã chưa từng chạm tay vào bếp, bởi mình có một 'vị trợ lý' đặc biệt - Chatbot AI Gemini. Nhờ những chỉ dẫn chi tiết từ AI, mình đã vượt qua được bài kiểm tra đầu tiên này một cách ngoạn mục. Tổng cộng mất gần một tiếng để ra được sản phẩm như hình bên dưới, nhưng mà đáng lắm và cũng rất ngon miệng nữa (Thông cảm mình chụp không được đẹp mắt).",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "288",
+							"asset": {
+								"_ref": "",
+								"url": "/images/IMG_5570.jpeg"
+							},
+							"alt": ""
+						},
+						{
+							"_type": "block",
+							"_key": "289",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "290",
+									"text": "Mình đã học được cách nấu những món ăn mới, khác lạ hơn so với mấy món cơ bản nhu úp mì, chiên trứng, rán đậu... Cái khó duy nhất trong quá trình làm mấy món này đó là mình cầm dao chưa được vững cho lắm, nên đã lọc xương ức gà không kĩ và vẫn còn khá nhiều thịt xót lại ở xương.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "291",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "292",
+									"text": "Tổng kết",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "293",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "294",
+									"text": "Bữa cơm đầu tiên tự tay nấu xong, mình bưng ra bàn mà cảm giác nó lạ lắm, vừa thấy tự hào mà cũng vừa thấy thương mẹ. Hóa ra bấy lâu nay, để có một bữa cơm nóng hổi dọn sẵn ra bàn, mẹ đã phải lụi cụi dưới bếp suốt với công sức bỏ ra không hề nhỏ. Mình ngồi ăn một mình theo chế độ, mẹ thì đi ngang qua ngó vào đĩa ức gà rồi cười bảo: \"Đấy, cứ thế mà phát huy nhé!\".",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "295",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "296",
+									"text": "Thôi thì dù kết quả có ra sao, dù miếng ức gà mình lọc còn vụng, còn dính đầy xương hay bát canh có hơi nhạt một chút, mình vẫn thấy rất vui. Ít nhất là tối nay, mình đã không còn là 'người lạ ơi' trong chính căn bếp nhà mình nữa. Thử thách này coi bộ cũng 'khoai' chẳng kém gì mấy bài tập cardio của anh HLV, nhưng mình tin là cứ từ từ rồi cũng sẽ quen thôi.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "297",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "298",
+									"text": "Hôm nay đến đây thôi, cảm ơn mọi người đã nghe mình luyên thuyên về chuyện bếp núc. Giờ thì mình phải đi ngủ cái đã vì 1:41AM mất rồi, chứ thức tiếp thì câu slogan của blog là ngủ trước 9h30 chắc phải dẹp đi mất không ngại chít đi được :(",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "299",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "300",
+									"text": "Hẹn gặp lại mọi người ở những bữa cơm (hy vọng là sẽ ngon hơn) tiếp theo nhé.",
+									"marks": []
+								}
+							]
 						}
 					]
 				},
+				"bylines": [
+					{
+						"byline": "duong-tung-anh"
+					}
+				],
 				"taxonomies": {
-					"category": ["design"],
-					"tag": ["creativity"]
+					"tag": [
+						"hanh-trinh-tự-lập",
+						"nấu-nướng"
+					]
 				}
 			},
 			{
-				"id": "post-6",
-				"slug": "a-weekend-with-a-side-project",
+				"id": "doi-dieu-ve-chuyen-sinh-vien-bach-khoa",
+				"slug": "doi-dieu-ve-chuyen-sinh-vien-bach-khoa",
 				"status": "published",
 				"data": {
-					"title": "A Weekend with a Side Project",
-					"excerpt": "No stakeholders, no deadlines, no Jira tickets. Just you and a dumb idea that might turn into something.",
-					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=1200&h=800&fit=crop",
-							"alt": "Code on a screen with a dark theme",
-							"filename": "weekend-side-project.jpg"
-						}
-					},
+					"title": "Đôi điều về chuyện sinh viên Bách Khoa",
+					"excerpt": "Tùng và những suy nghĩ miên man của anh ấy về sinh viên Bách Khoa... (Ý kiến hơi chủ quan một chút.)",
+					"featured": false,
+					"original_date": "2026-05-20T13:01:00.000Z",
 					"content": [
 						{
 							"_type": "block",
+							"_key": "184",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Saturday morning. Coffee's made, the house is quiet, and I've got an idea that's been nagging at me all week. Not a good idea, necessarily - just a persistent one. A small tool that does a thing I keep doing manually. How hard could it be?",
-									"_key": "k1"
+									"_key": "185",
+									"text": "Nếu các bạn từng đọc hoặc xem qua về câu chuyện 'chia sẻ quan điểm' về sinh viên Bách Khoa trên Threads của mình thì sẽ thấy được một điều là: thật sự cộng đồng mạng Việt Nam cực kỳ toxic và 'kém văn minh' top 1 thế giới. Họ sẵn sàng công kích cá nhân ngay lập tức khi nhận thấy quan điểm của người khác bắt đầu hơi hơi động chạm một chút đến bản thân họ.",
+									"marks": []
 								}
-							],
-							"_key": "k0"
+							]
+						},
+						{
+							"_type": "break",
+							"_key": "186",
+							"style": "lineBreak"
 						},
 						{
 							"_type": "block",
-							"style": "normal",
+							"_key": "187",
+							"style": "h3",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "This is the best kind of programming. No requirements document, no sprint planning, no pull request reviews. Just a text editor and a problem. The freedom to make terrible architectural decisions, rewrite everything twice, and follow tangents that turn out to be dead ends.",
-									"_key": "k3"
+									"_key": "188",
+									"text": "TL;DR:",
+									"marks": []
 								}
-							],
-							"_key": "k2"
+							]
 						},
 						{
 							"_type": "block",
-							"style": "h2",
+							"_key": "189",
+							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Why side projects matter",
-									"_key": "k5"
+									"_key": "190",
+									"text": "Mình đi bình luận một bài post trên Threads, rằng mình ghét bọn vibe-coders hay đi khoe mẽ thành quả trên mạng. Cũng gọi là có tí thể hiện trình độ chuyên môn của bản thân cho họ chút qua một số từ như 'tâm lý, nỗi đau khách hàng...'. Nhưng mà thật sự, chuyện đó cũng chẳng có gì để nói, chỉ là một lập trình viên đang bị ghét AI-slop quá thôi. Vì các bạn phải hiểu là một ngày mình tiếp xúc với không biết bao nhiêu là các bài viết dạng kiểu như thế này. Và cũng sẽ chẳng có gì nếu bạn này không lôi trường học của người khác ra để so sánh về trình độ khi tranh luận trên mạng.",
+									"marks": []
 								}
-							],
-							"_key": "k4"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "191",
 							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "193",
+									"href": "https://www.threads.com/@9h30.zzz/post/DYQ_yM8EjMd?xmt=AQG0zwNa7bq1Qakm7FTRbCe7ZFdONxwQdclec5MiHCy9FoLtLyORji--63druT51z1a-3fHc&slof=1&utm_source=9h30-zzz.blog&utm_medium=blog_post&utm_campaign=bk"
+								}
+							],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Side projects are where you learn things your day job would never teach you. Not because the problems are harder, but because you're free to take risks. Try a language you've never used. Build something without a framework. Deploy to a platform you've only read about. The stakes are zero, which makes the learning maximum.",
-									"_key": "k7"
+									"_key": "192",
+									"text": "Link map cho ai muốn hóng hớt: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "194",
+									"text": "Threads Post",
+									"marks": [
+										"193"
+									]
 								}
-							],
-							"_key": "k6"
+							]
+						},
+						{
+							"_type": "break",
+							"_key": "195",
+							"style": "lineBreak"
 						},
 						{
 							"_type": "block",
+							"_key": "196",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "By Sunday evening, the thing sort of works. It's rough, the error handling is nonexistent, and the README is a single sentence. But it solves the problem I set out to solve, and I learned three things I didn't know on Friday. Not a bad weekend.",
-									"_key": "k9"
+									"_key": "197",
+									"text": "Cũng hơi gọi là quy chụp chút khi mà mình dùng từ 'mấy bọn học bách khoa'. Nhưng mà thật sự, mấy ở đây là bao nhiêu người? Và chắc gì từ 'mấy' đã thể hiện sức ép lên cả một tập thể? Mà có chửi lên thì mới khá lên được chứ. Mà chắc mấy bạn này chỉ giỏi tung hô, tâng bốc trường lên tận mấy tầng mây thôi mà, chưa bao giờ chửi trường nên còn ngây ngô và dựng ngược cả lên khi thấy có kẻ khác động chạm đến ngôi trường 'dấu yêu' của mình mà chưa chắc còn đã ra nổi được trường ấy.",
+									"marks": []
 								}
-							],
-							"_key": "k8"
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "198",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "199",
+									"text": "Lạ lùng một nỗi là cái xã hội mạng bây giờ, người ta thích bấu víu vào dăm ba cái hư danh để hạ bệ người khác hơn là nhìn vào thực lực. Cứ thử vứt cái mác sinh viên trường top ở nhà, ra ngoài lăn lộn làm product thật, cọ xát với những hệ thống phức tạp và đối mặt với người dùng thực tế đi. Lúc đấy để xem cái danh tiếng đó nó có che lấp nổi sự rỗng tuếch của ba cái thứ AI-slop, ba cái dòng code rác sinh ra từ mấy câu prompt hời hợt không?",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "200",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "201",
+									"text": "Thật sự là dạo này lướt đâu cũng thấy ngứa mắt với một thế hệ dev \"ăn xổi\". Đụng tí là lên mạng flex vài cái UI lòe loẹt, xào nấu lại vài cái tính năng bằng tool này tool nọ rồi tự huyễn hoặc nhau, tự xưng là tay to. Các bạn ạ, công nghệ cốt lõi sinh ra là để giải quyết bài toán thực tế, để chạm vào đúng cái \"nỗi đau\" của khách hàng và tối ưu hóa hệ thống, chứ đéo phải là cái sàn diễn thời trang cho mấy trò múa phím vô tri rẻ tiền. Mình làm nghề bao năm, nhìn cái thứ vibe-coding hời hợt đấy nó chướng tai gai mắt thật sự.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "202",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "203",
+									"text": "Nhưng mà thôi, đi nói lý với một đám đông đang say máu chửi bới thì thà ra đường cãi nhau với cái cột điện còn hơn. Bọn họ - những \"chiến thần mõm\" trên Threads - chỉ trực chờ có ai đó đi ngược lại với hệ tư tưởng màu hồng của chúng nó để nhào vào cắn xé. Một lũ hùa nhau công kích cá nhân, giễu cợt xuất thân hay trường học của người khác chỉ để vuốt ve cái tôi yếu đuối, để tự an ủi rằng bản thân đang đứng ở một đẳng cấp cao hơn. Xin lỗi, nhưng cái đẳng cấp thực sự nó nằm ở sản phẩm bạn làm ra, ở cái tư duy logic và khả năng chịu áp lực, chứ không nằm ở mấy cái comment xách mé giấu mặt trên mạng xã hội.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "204",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "205",
+									"text": "Viết cái bài này ra nói thẳng là để xả rác trong đầu, trút hết mấy cái bực dọc nhảm nhí này ra cho nhẹ nợ. Mình cũng chả rảnh rỗi mà đôi co thêm với những kẻ tầm nhìn chỉ quẩn quanh sau cái màn hình máy tính. Ai hiểu thì hiểu, không hiểu thì... kệ. Cứ tiếp tục ôm cái niềm tự hào viển vông đấy mà tự vỗ ngực với nhau đi. Còn mình, thời gian đó để đi fix bug, đi lo chuyện kinh doanh và kiếm tiền ngoài đời thực còn sướng hơn. Mạng xã hội suy cho cùng cũng chỉ là cái bãi rác cảm xúc, và mình thì không có nhu cầu nhặt rác về nhà!",
+									"marks": []
+								}
+							]
 						}
 					]
 				},
+				"bylines": [
+					{
+						"byline": "duong-tung-anh"
+					}
+				],
 				"taxonomies": {
-					"category": ["development"],
-					"tag": ["creativity"]
+					"tag": [
+						"chuyện-dời",
+						"tam-sự-mỏng"
+					]
 				}
 			},
 			{
-				"id": "post-7",
-				"slug": "notes-on-simplicity",
+				"id": "doi-luc-khong-co-gi-de-viet-cung-la-mot-cai-hay",
+				"slug": "doi-luc-khong-co-gi-de-viet-cung-la-mot-cai-hay",
 				"status": "published",
 				"data": {
-					"title": "Notes on Simplicity",
-					"excerpt": "Simplicity isn't the absence of complexity. It's the result of understanding a problem well enough to solve it cleanly.",
-					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1559051668-e1fa58f25786?w=1200&h=800&fit=crop",
-							"alt": "Geometric pattern carved into white paper",
-							"filename": "notes-on-simplicity.jpg"
-						}
-					},
+					"title": "Đôi lúc không có gì để viết cũng là một cái hay",
+					"excerpt": "Hãy cùng nghe Tùng tâm sự về những câu chuyện từng trải qua...",
+					"featured": true,
+					"original_date": "2026-05-23T07:23:00.000Z",
 					"content": [
 						{
 							"_type": "block",
+							"_key": "206",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Every piece of software starts simple. A few files, a clear purpose, a small surface area. Then features get added, edge cases get handled, and before long you're looking at something that requires a diagram to understand. This isn't inevitable, but it takes discipline to prevent.",
-									"_key": "k1"
+									"_key": "207",
+									"text": "Xin chào mọi người, cũng một thời gian khá dài kể từ mình viết bài cuối rồi nhỉ? Mình thì đang đặt kế hoạch sẽ cố gắng ít nhất 1 tuần ra khoảng 1 vài bài cho các bạn. Và cũng còn đang định nâng cấp hệ thống trang blog hiện tại để nó hỗ trợ gửi tin thông báo về bài viết mới đến địa chỉ email của các bạn - một kiểu dạng newsletter hằng tuần...",
+									"marks": []
 								}
-							],
-							"_key": "k0"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "208",
 							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "210",
+									"href": "https://legacy-blog.tunnaduong.com/?ref=9h30.zzz"
+								},
+								{
+									"_type": "link",
+									"_key": "213",
+									"href": "http://facebook.com/hoangphathandsome"
+								}
+							],
 							"children": [
 								{
 									"_type": "span",
-									"text": "The hard part of simplicity isn't the initial design. It's the ongoing resistance to complication. Every feature request, every bug fix, every refactor is an opportunity to add complexity. Saying no is the most important design skill, and the least celebrated.",
-									"_key": "k3"
+									"_key": "209",
+									"text": "Và như mình có nói đâu đó trong ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "211",
+									"text": "trang blog cũ",
+									"marks": [
+										"210"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "212",
+									"text": ", rằng mình nên cố gắng chăm chỉ viết ra thật nhiều những suy nghĩ của mình, và 'bớt lười biếng đi' một chút. Tuy nhiên, trong lúc mọi chuyện vẫn đang cố gắng tuân theo quỹ đạo riêng của nó thì mình lại bị căn bệnh rối loạn cảm xúc lưỡng cực chi phối trong một lần đi tái khám cùng với mẹ. Thế là mình lại phải ở bệnh viện thêm 1-2 tuần nữa thì phải... Cái này chắc các bạn nào từng gặp/tiếp xúc/chơi/kết bạn Facebook với mình chắc cũng đã biết, mình đã up khá nhiều bài thơ dạng freestyle Haiku. Cái này mình lấy trực tiếp ý tưởng và tham khảo cách hành văn của thằng bạn chí cốt thời cấp 3 đang đi du học Nhật của mình (big shout out to bro ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "214",
+									"text": "@Hoàng Phát",
+									"marks": [
+										"213"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "215",
+									"text": " and Google Gemini).",
+									"marks": []
 								}
-							],
-							"_key": "k2"
+							]
 						},
 						{
 							"_type": "block",
-							"style": "h2",
+							"_key": "216",
+							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Removing as a feature",
-									"_key": "k5"
+									"_key": "217",
+									"text": "Ngoài ra, trong một tập podcast mình từng làm, mình đã nói rằng: \"Hãy viết nhật ký hằng ngày, dù cho não bộ lúc đó không có gì để viết. Bởi vì một khi đã bắt tay vào viết lách, bạn sẽ không thể dừng nó lại\" (Đại khái là vậy).",
+									"marks": []
 								}
-							],
-							"_key": "k4"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "218",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "The best version of a product often has fewer features than the previous one. Not because features were missing, but because someone had the courage to remove things that weren't earning their keep. Every feature has a cost - in maintenance, in cognitive load, in the weight of the interface.",
-									"_key": "k7"
+									"_key": "219",
+									"text": "Vì thế, cho nên mình sẽ bắt đầu viết nhiều hơn về cuộc sống xung quanh mình, những trải nghiệm mình đã trải qua, để sau này nhìn lại, mình thấy được một thứ gì đó đã làm nên một phần thanh xuân tươi đẹp của mình. Nhưng hãy tạm gác chuyện viết nhật ký ở một bài sau này đi, vì hiện tại mình sẽ tập trung vào cái ý tưởng chính ở tiêu đề bài viết, đó là: \"",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "220",
+									"text": "Đôi lúc không có gì để viết cũng là một cái hay",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "221",
+									"text": "\".",
+									"marks": []
 								}
-							],
-							"_key": "k6"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "222",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Simplicity is a practice, not a destination. You never arrive at simple. You just keep asking: is this necessary? Could this be clearer? Is there a way to solve this problem by removing something instead of adding something? The answer is yes more often than you'd expect.",
-									"_key": "k9"
+									"_key": "223",
+									"text": "Dưới đây là một vài 'ý kiến chủ quan' hay góc nhìn của mình về việc tại sao những lúc 'không có gì để viết' này lại mang lại những giá trị riêng:",
+									"marks": []
 								}
-							],
-							"_key": "k8"
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "224",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "225",
+									"text": "Đầu tiên là những lúc thế này sẽ là một khoảng lặng để 'nạp lại năng lượng' (hay sự tĩnh tại). Bởi vì viết là một quá trình để sản xuất ra nội dung. Nếu cứ viết mãi mà không có thời gian để dừng lại quan sát, trải nghiệm và tích luỹ thì tâm trí sẽ trở nên cạn kiệt. Chúng ta nên tận dụng khoảng thời gian này để 'ngừng phát sóng'. Trong khoảng lặng đó, những trải nghiệm cuộc sống mới có cơ hội để lắng đọng lại trong tâm thức, có thể định hình và biến thành nguồn nguyên liệu dành cho những bài viết chất lượng hơn sau này.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "226",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "227",
+									"text": "Thứ hai là trong khoảng thời gian này chúng ta có thể tránh được sự áp lực của việc 'viết cho có'. Tại sao ư? Thử nghĩ mà xem, trong thời đại thông tin bùng nổ, chúng ta thường có xu hướng viết vì nghĩa vụ, vì thuật toán, vì lượt xem, likes, shares, hoặc chỉ đơn giản là vì muốn giữ sự hiện diện liên tục. Chấp nhận sự im lặng sẽ giúp bạn:",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "228",
+							"style": "normal",
+							"level": 2,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "229",
+									"text": "Bảo vệ giá trị nội dung khi chỉ viết lúc thực sự có điều đáng nói.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "230",
+							"style": "normal",
+							"level": 2,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "231",
+									"text": "Giữ được sự chân thật khi không bị cuốn vào việc chạy theo số lượng mà đánh mất cá tính riêng.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "232",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "233",
+									"text": "Thứ ba: Sự trống rỗng về mặt ý tưởng là tiền đề của sự sáng tạo. Bởi theo triết học phương Đông, khoảng trống bên trong chiếc bình chính là sự hữu ích của nó. Tâm trí cũng vậy, khi nó đầy ắp những định kiến, deadline và các ý tưởng cũ, nó sẽ không còn chỗ để chứa đựng những hạt mầm ý tưởng mới nảy nở. Một khoảng lặng không có gì để viết chính là lúc tâm trí bạn được 'dọn dẹp', tạo một không gian cho những góc nhìn đột phá và sáng tạo, mới mẻ được xuất hiện. Lấy ví dụ đơn giản như căn phòng làm việc của bạn, nếu góc làm việc của bạn cực kì bừa bộn thì khi đó, năng suất của chúng ta sẽ giảm đi hơn một nửa vì nó làm tăng căng thẳng và giảm khả năng tập trung.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "234",
+							"style": "normal",
+							"level": 1,
+							"listItem": "bullet",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "235",
+									"text": "Cuối cùng, có những giai đoạn cuộc sống của mỗi người chúng ta bình lặng đến mức không có biến cố hay cảm xúc dữ dội nào để ghi chép. Đó sẽ là lúc mà mọi người trong chúng ta nhận ra rằng: \"Không phải lúc nào cuộc đời cũng cần phải được 'kể lại'\". Đôi khi, chúng ta chỉ cần sống trọn vẹn với khoảnh khắc hiện tại, hay như giới trẻ hiện nay hay dùng thuật ngữ là 'enjoy cái moment này'. Hãy cảm nhận hơi thở và sự tồn tại mà không cần phải gọi tên hay mô tả nó bằng ngôn từ. Đó là một cách tiếp cận cuộc sống rất an nhiên và tự tại.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "236",
+							"style": "blockquote",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "237",
+									"text": "Không viết không có nghĩa là ngừng tư duy.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "238",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "239",
+									"text": "Chốt lại: Việc không có gì để viết giống như một nốt lặng trong một bản nhạc. Nếu không có những nốt lặng, bản nhạc sẽ trở nên hỗn loạn và mệt mỏi cho người nghe. Hãy tạo ra những nốt lặng để giai điệu có chiều sâu hơn và để người nghe có thời gian để tự cảm nhận.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "240",
+							"style": "blockquote",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "241",
+									"text": "Hãy coi những giai đoạn \"không có gì để viết\" là một món quà: Một cơ hội để sống nhiều hơn và viết ít lại.",
+									"marks": []
+								}
+							]
 						}
 					]
 				},
+				"bylines": [
+					{
+						"byline": "duong-tung-anh"
+					}
+				],
 				"taxonomies": {
-					"category": ["notes"],
-					"tag": ["opinion"]
+					"tag": [
+						"tam-sự-mỏng",
+						"chuyện-dời"
+					]
 				}
 			},
 			{
-				"id": "post-draft",
-				"slug": "work-in-progress",
-				"status": "draft",
+				"id": "hanh-trinh-tu-lap-muon-ngay-37-bua-com-gia-dinh-dau-tien-sau-khi-ra-vien",
+				"slug": "hanh-trinh-tu-lap-muon-ngay-37-bua-com-gia-dinh-dau-tien-sau-khi-ra-vien",
+				"status": "published",
 				"data": {
-					"title": "Work in Progress",
-					"excerpt": "This post is still being written.",
+					"title": "Hành trình tự lập muộn - Ngày 37: Bữa cơm gia đình đầu tiên sau khi ra viện",
+					"excerpt": "Một chút trải lòng về biến cố gần đây của Tùng và về bữa cơm gia đình đầu tiên mà Tùng đã nấu sau khi ra khỏi bệnh viện.",
+					"featured": false,
+					"original_date": "2026-06-09T02:08:00.000Z",
 					"content": [
 						{
 							"_type": "block",
+							"_key": "252",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "This is a draft post that won't appear in the public listing.",
-									"_key": "k1"
+									"_key": "253",
+									"text": "Chào mọi người, cũng lâu rồi nhỉ. Nay mình mới được dịp lên sóng cho mọi người, tiếp tục series chuỗi những ngày của thử thách tự lập muộn. Sau khi ra viện, mình đã được học hỏi rất nhiều kỹ năng cũng như cách xử lý tình huống trong cuộc sống. Nói bệnh viện tâm thần là một môi trường để mỗi cá nhân phát triển, học hỏi, trao dồi tư duy, đạo đức cũng không có sai. Hay nói cách nôm na cho dễ hiểu là:",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "254",
+							"style": "blockquote",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "255",
+									"text": "Bệnh viện tâm thần = Trường học",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "256",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "257",
+									"text": "Nhắc đến 2 từ 'tâm thần' mới nhớ, thực ra chuyện mình đi bệnh viện tâm thần trước giờ quá đỗi bình thường. Mà các bạn cũng cần phải hiểu 'tâm thần' nghĩa là gì và phân biệt được giữa 'tâm thần' và 'thần kinh' cơ. Nếu bạn làm được điều này thì chứng tỏ bạn cũng có tìm hiểu qua về mấy bệnh như trầm cảm, rối loạn lưỡng cực, rối loạn lo âu,... rồi đó.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "258",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "259",
+									"text": "Quay lại cái chuyện mình đi viện tâm thần quá đỗi bình thường, tại sao lại như vậy? Đó là vì mình đã phải chung sống với những căn bệnh tâm lý này từ cách đây gần chục năm rồi. Tính ra từ đợt trải qua những biến cố của tuổi trẻ, mình đã bị chẩn đoán mắc trầm cảm và sau này là rối loạn cảm xúc lưỡng cực. Quãng thời gian đó mình đã phải làm bạn với thuốc men, đỉnh điểm có những ngày phải nốc tới 12 viên thuốc để giữ bản thân được cân bằng. Nên việc mình đi tái khám, hay đôi lúc bị bệnh chi phối phải vào nằm viện thêm 1-2 tuần để điều chỉnh lại trạng thái tâm trí, nó diễn ra quen thuộc như cơm bữa vậy.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "260",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "261",
+									"text": "Nhưng thôi, luyên thuyên về chuyện bệnh tật thế đủ rồi. Chủ đề chính của ngày hôm nay là 'Bữa cơm gia đình đầu tiên sau khi ra viện' cơ mà!",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "262",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "263",
+									"text": "Các bạn còn nhớ cái bài viết ở 'Ngày 5' khi mình lần đầu tự tay vào bếp chuẩn bị bữa tối chứ? Lần đó, theo lời khuyên của anh HLV phòng gym, mình chỉ dám nấu một suất ăn kiêng sương sương cho riêng bản thân với ức gà rang, canh cà chua giá đỗ và cải thìa luộc. Nhưng hôm nay thì khác, mình quyết định 'chơi lớn' hơn: Đứng bếp nấu hẳn một mâm cơm tươm tất cho cả gia đình - cụ thể là mẹ, mình và 2 anh chị!",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "264",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "265",
+									"text": "Vừa từ viện về, cất gọn đồ đạc là mình đi chợ liền, rồi xắn tay vào bếp ngay cho nóng. Mình đã mua các nguyên liệu thực hiện các món cùng với mẹ. Rồi về trổ tài nấu nướng cho cả nhà.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "266",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "267",
+									"text": "Tiện thể nói qua chút về căn nhà của anh chị. Mình có một người chị ruột bên trên mình và một người anh rể. Anh chị cũng mới dọn nhà từ nhà tập thể cũ kĩ qua một căn nhà mới đầy đủ tiện nghi ở 169 Thái Hà. Đó là một căn nhà 3 tầng khang trang, rộng rãi. Tầng 1 là chỗ anh chị đang rao cho thuê trên mạng. Tầng 2 là khu vực phòng tập thể hình cá nhân 1:1 của anh rể. Còn tầng 3 là chỗ ngủ nghỉ của 2 vợ chồng và đứa con nhỏ cùng 3 con mèo béo.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "268",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "269",
+									"text": "Oke, và không nói nhiều nữa, kính mời bạn thưởng thức trọn vẹn khoảnh khắc mình nấu ăn cho cả nhà qua video dưới đây:",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "embed",
+							"_key": "270",
+							"provider": "youtube",
+							"url": "https://www.youtube.com/embed/YnwoWESYaDE?si=tBjxL_GSjqf0QvCq"
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "duong-tung-anh"
+					}
+				],
+				"taxonomies": {
+					"tag": [
+						"nấu-nướng",
+						"hanh-trinh-tự-lập"
+					]
+				}
+			},
+			{
+				"id": "lan-dau-bo-nha-di-bui-va-cai-ket",
+				"slug": "lan-dau-bo-nha-di-bui-va-cai-ket",
+				"status": "published",
+				"data": {
+					"title": "Hà Nội Chu Du Kí (Phần 1) - Lần đầu bỏ nhà đi bụi và cái kết",
+					"excerpt": "Hành trình đi bụi đầy khó khăn hiểm trở và cái kết ngọt ngào :v",
+					"featured": false,
+					"original_date": "2026-07-26T15:54:00.000Z",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "301",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "302",
+									"text": "[10:57 PM - 26/07/2026]",
+									"marks": [
+										"strong"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "303",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "304",
+									"text": "Mình viết những dòng này khi máy tính ngoài quán net đang tíc tắc từng giây phút cuối cùng (khoảng 40 phút) trước khi mọi thứ chấm dứt vì cạn kiệt nguồn tiền đủ để duy trì sự sống :((",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "305",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "306",
+									"text": "Bối cảnh",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "307",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "308",
+									"text": "Không nói nhiều nữa, chúng ta cùng speedrun gõ phím để kể một câu chuyện đầy kịch tính nào :))",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "309",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "311",
+									"href": "https://roiloanluongcuc.com/?utm_source=9h30-zzz.blog"
+								},
+								{
+									"_type": "link",
+									"_key": "314",
+									"href": "https://www.facebook.com/groups/680273010355758?utm_source=9h30-zzz.blog"
 								}
 							],
-							"_key": "k0"
+							"children": [
+								{
+									"_type": "span",
+									"_key": "310",
+									"text": "Thì như các bạn đã biết hoặc chưa biết, mình là người có tiền sử từng mắc bệnh tâm thần. Nói là tâm thần để làm cái mác cho oai vậy thôi, chứ bệnh tình của mình cũng nhẹ, và trên mạng có đầy các hội nhóm có người mắc căn bệnh oái oăm này - rối loạn cảm xúc lưỡng cực (xin phép viết tắt là 'rối loạn lưỡng cực' ở các phấn tiếp theo của bài blog này). Bệnh này nặng hay nhẹ thì xin phép để cho bạn tự tìm hiểu qua Google nhé, thậm chí còn có hẳn một website riêng về căn bệnh này - ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "312",
+									"text": "https://roiloanluongcuc.com",
+									"marks": [
+										"311"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "313",
+									"text": " - Shout out to anh Quang Phạm chủ group Facebook '",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "315",
+									"text": "Rối loạn lưỡng cực - Tốt lên mỗi ngày cùng bạn",
+									"marks": [
+										"314"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "316",
+									"text": "' vì đã code ra website này.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "317",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "319",
+									"href": "https://www.google.com/search?q=Ch%C3%A1y+Retreat&sourceid=tunnaduong"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "318",
+									"text": "Đó là một ngày trời nắng đẹp, mình vừa đi chơi xả láng cuộc đời với cả nhà bên đằng ngoại ở căn resort ở Ninh Bình - ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "320",
+									"text": "Cháy Mountain Retreat Ninh Bình",
+									"marks": [
+										"319"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "321",
+									"text": " vào hôm 25/07, thì đúng vào gần dịp đi chơi, cũng là lúc mình cần phải lên Hà Nội để tái khám. Cũng may mà mãi đến hôm sau mình mới biết là bác sĩ T. điều trị chính cho mình đang nghỉ thai sản được tầm 1 tháng nay rồi. Vì mình ra viện đợt tháng 5 nên cũng không rõ. Nhưng mà thôi kệ đi, hãy vào chủ đề chính nhỉ?",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "322",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "323",
+									"text": "Về bối cảnh thì mình đã đi ăn sinh nhật em họ mình chuẩn bị sang Hàn Quốc du học thạc sĩ rồi về nhà anh chị ở một hôm đến hôm sau, tức 27/07 - check mới thấy đúng ngày Thương binh Liệt sĩ Việt Nam :v",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "324",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "325",
+									"text": "Lúc tầm chiều nay mình có lướt được một bài viết về chữa bệnh rối loạn lưỡng cực bằng Pháp luân công. Đang lướt lướt thì tự dưng máy tính ngoài quán net tíc tắc đếm ngược rồi \"bụp\" một cái, màn hình tối om. Cạn kiệt nguồn tiền duy trì sự sống là có thật các bạn ạ, còn đúng 0 đồng trong tài khoản net luôn!",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "326",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "327",
+									"text": "Thế là mình đành lủi thủi ôm cái điện thoại chui tọt vào cái phòng hút thuốc của quán net trên phố Thái Hà. Ngồi rít nốt đếu thuốc, đồng hồ chỉ đúng 11h48 đêm. Xung quanh khói thuốc mờ ảo, mình bật ghi âm lên thoại nhanh mấy dòng này để test thử cái công nghệ AI chuyển giọng nói thành văn bản của Gemini xem nó \"xịn\" đến đâu, chứ tầm này mà ngồi gõ tay từng từ trên điện thoại chắc tới sáng mai.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "328",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "329",
+									"text": "Lại nói về cái vụ \"tu luyện\" Pháp Luân Công mà chiều nay mình vô tình đọc được. Nói thật là dạo này đầu óc mình nó cứ xoay mòng mòng. Từ đợt mình tự ý \"đột ngột bỏ thuốc\" – một điều mà bác sĩ dặn đi dặn lại là cấm kỵ tuyệt đối với người mắc rối loạn lưỡng cực – là nhà mình bắt đầu thành cái chiến trường. Hôm nay lại vừa có một trận cãi nhau nảy lửa với bố mẹ và chị gái xong. Mẹ mình thì lo đến phát điên, nhắc nhở liên tục, còn mình thì... chán chả buồn nói.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "330",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "331",
+									"text": "Nhưng mà dị một cái nhé, sau khi bỏ thuốc xong, mình lại cảm thấy đầu óc mình nó tỉnh táo dã man! Tỉnh một cách kỳ lạ, cứ như kiểu mình đã trở lại thành người bình thường ấy. Nhưng mình biết thừa, cái sự \"tỉnh táo\" này có khi lại là khúc dạo đầu cho một cơn loạn thần mới. Cứ quên thuốc vài ngày là bắt đầu trong đầu nhảy ra toàn mấy ý tưởng điên rồ, bay bổng trên mây trên gió.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "332",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "333",
+									"text": "Sáng mai (27/07) theo lịch là phải đi tái khám. Bác sĩ T. thì đang nghỉ thai sản rồi, giờ mà đi khám lại thì không biết thế nào. Nhiều lúc nghĩ hay là mai mình trốn luôn nhỉ? Mà trốn đi đâu được? Có khi lại bị đội bảo vệ hoặc dịch vụ trông thuê của bên Bạch Mai đến tận nhà \"hốt\" đi, trói chân trói tay khiêng lên xe cũng nên. Lần trước vào viện trải nghiệm cảm giác đối xử chả ra làm sao, mặc dù về sau nghĩ lại thì vẫn phải cảm ơn bác sĩ nhiều lắm. Nhưng nói thật, chui vào cái viện đấy mất thời gian khủng khiếp. Thời gian đấy ở ngoài mình còn đi đọc sách, tập gym, chạy bộ, đi dạo, rồi ngồi code lập trình linh tinh có phải sướng hơn không?",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "334",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "335",
+									"text": "Thế nhưng đời không như là mơ. Hiện tại thì mình vẫn chưa có công ăn việc làm gì ổn định cả. Đi đâu ai hỏi cũng oai xông xênh bảo: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "336",
+									"text": "\"Em/cháu đang làm cho công ty của bố\"",
+									"marks": [
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "337",
+									"text": ". Đấy, cái mác nghe thì kêu đấy, nhưng thực chất bố mình cũng chán mình lắm rồi. Bố chỉ mong sao cái thằng con này nó sống yên ổn, nhàn nhã trôi qua từng ngày là tốt lắm rồi. Nhưng tính mình thì lại không chịu được cái sự bình lặng đấy! Mình thích cuộc sống nó phải phiêu lưu, phải trải nghiệm, phải có chút kịch tính nó mới là sống chứ!",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "338",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "339",
+									"text": "Chính vì cái sự \"thích trải nghiệm\" đấy nên mới đẻ ra cái tập podcast ngẫu hứng lúc nửa đêm này đây.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "340",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "341",
+									"text": "Thôi, cũng muộn lắm rồi, giờ đã 11h53. Khói thuốc cũng tan bớt, ghi âm cũng xong, giờ mình phải xách mông ra khỏi quán net để mò sang nhà thằng bạn thân chí cốt ngủ nhờ qua đêm thôi.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "342",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "343",
+									"text": "Tập này coi như là bản test thử nghiệm, có khi mai tỉnh táo lại thấy ngượng quá lại xóa vội không chừng! Nhưng thôi kệ đi, nói ra được thế này cũng thấy nhẹ cả người.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "344",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "345",
+									"text": "Hẹn gặp lại các bạn ở Part 2 nhé! Cảm ơn các bạn đã lắng nghe những dòng nhật ký nhảm nhí của tôi.",
+									"marks": []
+								}
+							]
 						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "duong-tung-anh"
+					}
+				],
+				"taxonomies": {
+					"tag": [
+						"chuyện-dời",
+						"ha-nội-chu-du-ki"
+					]
+				}
+			},
+			{
+				"id": "ca-phe-do-wi-fi-nho-va-nhung-su-co-khi-dap-xe-o-ho-hoang-cau",
+				"slug": "ca-phe-do-wi-fi-nho-va-nhung-su-co-khi-dap-xe-o-ho-hoang-cau",
+				"status": "published",
+				"data": {
+					"title": "Hà Nội Chu Du Kí (Phần 2) - Cà phê đổ, Wi-Fi nhờ và những sự cố khi đạp xe ở hồ Hoàng Cầu",
+					"excerpt": "Một buổi chiều đạp xe thả giông quanh hồ Hoàng Cầu tưởng chừng bình yên nhưng lại biến thành chuỗi \"sự cố\" dở khóc dở cười.",
+					"featured": false,
+					"original_date": "2026-07-30T22:52:00.000Z",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "58",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "59",
+									"text": "Lại là mình đây. Hôm nay trời Hà Nội khá mát, cỡ 32–34 độ gì đấy, mây to phủ kín ngọn cây. Nổi hứng lên, mình vác chiếc xe ra làm một vòng quanh hồ Hoàng Cầu, sẵn tiện bật máy thu âm làm tập tiếp theo cho cái series ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "60",
+									"text": "Hà Nội Chu Du Kí",
+									"marks": [
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "61",
+									"text": ".",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "62",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "63",
+									"text": "Tưởng đâu sẽ là một buổi chiều chill chill êm đềm bấm xích quanh hồ, ai ngờ đời không như mơ, hàng loạt sự cố dở khóc dở cười liên tiếp ập đến.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "64",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "65",
+									"text": "Cú \"ngáo\" quên SIM và người lạ ở hồ Hoàng Cầu",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "66",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "67",
+									"text": "Số là thế này, mình cầm theo con máy phụ Android - con Redmi Note 14 4G (dân dev mà, máy móc linh tinh để test app thì không thiếu, từ iPhone 8, 13, XS Max đủ cả). Thế nhưng vừa ra đến hồ định bật app TNGo mở xe đạp công cộng thì mới ngửa mặt lên trời nhận ra: ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "68",
+									"text": "Máy phụ không có SIM, cũng chẳng có tý 4G nào!",
+									"marks": [
+										"strong"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "69",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "70",
+									"text": "Không mạng, không app, tai nghe mang theo cũng thành đồ chơi vì máy mới reset chưa tải nhạc. Rơi vào thế bí, mình đành áp dụng chiến thuật \"mặt dày\": đi xin Wi-Fi nhờ của người dân quanh đường.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "71",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "72",
+									"text": "Lần lượt hỏi 2 bác xe ôm rồi một chị gái trôi qua trong vô vọng vì ai cũng đang vội chuyến xe. Đến lượt người thứ 4 — một anh xe ôm công nghệ cực kỳ vui tính và hòa đồng. Không chỉ hồ hởi mở hotspot phát Wi-Fi cho mình bắt, anh còn hào phóng cho mình một điếu thuốc Lotus vị sữa rồi ngồi xàm xì vài câu chuyện phiếm. Nhờ tý Wi-Fi ấm áp ấy, mình cũng bật được app và chọn được chiếc xe đạp. Đáng nói là lúc lại gần, mới phát hiện ra chiếc xe này đã được ai đó... mở khóa sẵn từ đời nào, hình như bị hỏng hay ai cố tình bỏ lại đấy. Đúng là đủ trò kỳ quặc!",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "73",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "74",
+									"text": "Ly cà phê đổ và triết lý \"ăn tát\" của cuộc đời",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "75",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "76",
+									"text": "Sau khi lăn bánh được một đoạn, mình thấy một quán cà phê tự động bên đường nên tạt vào mua một ly. Mua xong vừa hân hoan cắm ly cà phê vào giỏ, đạp tiếp được vài mét thì... ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "77",
+									"text": "BỐP!",
+									"marks": [
+										"strong"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "78",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "79",
+									"text": "Ly cà phê đổ nh nham, sánh sạch bách lên bộ quần áo đang mặc.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "80",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "81",
+									"text": "Lúc đấy vừa cay vừa buồn cười. Nhưng mà ngẫm lại, cuộc sống bình bình mãi thì chán ngắt. Đôi khi đời nó phải \"vả\" cho mình một cái tát thật đau như thế thì mình mới tỉnh ra được, coi như thu hoạch thêm một bài học kinh nghiệm nhớ đời về việc đèo đồ uống trên xe đạp. Vui xui lẫn lộn thế nó mới là đời!",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "82",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "83",
+									"text": "Những khoảng lặng và chặng đường phía trước",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "84",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "85",
+									"text": "Thực ra, cái series ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "86",
+									"text": "Hà Nội Chu Du Kí",
+									"marks": [
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "87",
+									"text": " này mình định sẽ duy trì đều đặn như một cuốn nhật ký âm thanh, kéo dài cho tới khi mình chính thức ổn định công việc và cuộc sống tại Hà Nội. Bây giờ ra đường 1m² chắc có tới 3, 4 ông làm content creator, cạnh tranh gay gắt thật đấy, nhưng thôi, mình cứ vô tư trải lòng, có người nghe thì vui, không thì xem như một nơi lưu giữ ký ức cho chính mình.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "88",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "89",
+									"text": "Cuối buổi chiều, trời bắt đầu sập tối. Mình đạp nốt những vòng xe cuối cùng để về nhà, mong là gia đình hôm nay đi chơi cũng thuận lợi và an toàn.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "90",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "91",
+									"text": "Một buổi chiều hồ Hoàng Cầu có nắng nhẹ, có vết cà phê dính trên áo, có điếu thuốc thơm mùi sữa từ một người xa lạ, và một chút ngẫm nghĩ miên man về chặng đường sắp tới. Thôi thì, cứ chậm lại một chút, vui vẻ và khỏe mạnh là đủ rồi!",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "92",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "93",
+									"text": "Cảm ơn bạn đã lắng nghe/đọc những lời lảm nhảm này. Hẹn gặp lại ở tập tiếp theo trên ",
+									"marks": [
+										"em"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "94",
+									"text": "9h30-zzz.blog",
+									"marks": [
+										"em",
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "95",
+									"text": " nhé!",
+									"marks": [
+										"em"
+									]
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "duong-tung-anh"
+					}
+				],
+				"taxonomies": {
+					"tag": [
+						"ha-nội-chu-du-ki",
+						"tam-sự-mỏng"
+					]
+				}
+			},
+			{
+				"id": "me-la-nguoi-phu-nu-can-duoc-bao-ton-va-phat-huy",
+				"slug": "me-la-nguoi-phu-nu-can-duoc-bao-ton-va-phat-huy",
+				"status": "published",
+				"data": {
+					"title": "Mẹ là người phụ nữ cần được bảo tồn và phát huy",
+					"excerpt": "Hãy cùng Tùng dành những con mưa lời khen cho mẹ của anh ấy.",
+					"featured": true,
+					"original_date": "2026-10-20T14:35:00.000Z",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "346",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "347",
+									"text": "Trong cuộc đời mỗi người, chắc hẳn ai cũng có một người phụ nữ đặc biệt. Với Tùng, đó không phải là một hoa hậu, diễn viên hay người nổi tiếng nào cả. Đó chính là mẹ.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "348",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "349",
+									"text": "Mẹ Tùng là một người phụ nữ rất đáng được bảo tồn và phát huy. Nếu có một giải thưởng dành cho những người phụ nữ có khả năng làm nhiều việc cùng một lúc, mẹ chắc chắn phải nằm trong danh sách đề cử. Mẹ có thể vừa nấu cơm, vừa dọn dẹp, vừa nhắc con cái làm việc này việc kia, đồng thời vẫn không quên để ý xem hôm nay trong nhà có chuyện gì bất thường hay không.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "350",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "351",
+									"text": "Đặc biệt, mẹ sở hữu một hệ thống cảm biến vô cùng nhạy bén. Chỉ cần nhìn qua nét mặt, mẹ có thể biết hôm nay Tùng đang vui, buồn, mệt mỏi hay đang có ý định làm một việc gì đó không được bình thường cho lắm. Công nghệ AI hiện nay có thể nhận diện khuôn mặt, phân tích cảm xúc, nhưng có lẽ vẫn còn phải học hỏi mẹ một thời gian dài.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "352",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "353",
+									"text": "Một trong những tài năng nổi bật khác của mẹ là khả năng ghi nhớ. Những chuyện xảy ra từ rất lâu rồi, đôi khi Tùng đã quên sạch, mẹ vẫn có thể kể lại với đầy đủ diễn biến, nhân vật và những tình tiết quan trọng. Đáng sợ hơn là mẹ có thể nhớ cả những lỗi lầm mà Tùng từng mắc phải từ nhiều năm trước. Đây thực sự là một cơ sở dữ liệu không có chức năng tự động xóa bộ nhớ đệm.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "354",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "355",
+									"text": "Nói vui là vậy, nhưng càng lớn Tùng càng nhận ra mẹ đã dành rất nhiều thời gian và công sức cho gia đình. Có những việc mẹ làm hằng ngày đến mức mọi người coi đó là điều hiển nhiên. Bữa cơm có sẵn, quần áo được giặt giũ, nhà cửa được chăm chút, những lời nhắc nhở đôi khi hơi nhiều nhưng cũng xuất phát từ sự quan tâm.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "356",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "357",
+									"text": "Ngày trước, có thể Tùng chưa hiểu hết những điều đó. Đôi khi còn cảm thấy phiền vì mẹ hỏi nhiều, nhắc nhiều, hoặc can thiệp vào những chuyện mà Tùng nghĩ mình có thể tự giải quyết. Nhưng suy cho cùng, có lẽ đó cũng là một phần trong cách mẹ thể hiện tình yêu thương của mình.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "358",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "359",
+									"text": "Tất nhiên, mẹ không phải lúc nào cũng đúng. Tùng cũng không phải lúc nào cũng ngoan. Hai mẹ con đôi khi có những quan điểm khác nhau, có những cuộc tranh luận mà chưa chắc bên nào chịu nhường bên nào. Nhưng sau tất cả, mẹ vẫn là mẹ, và gia đình vẫn là nơi mà Tùng luôn có thể trở về.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "360",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "361",
+									"text": "Nếu được đề xuất một chính sách quốc gia, Tùng xin kiến nghị đưa mẹ vào danh sách những tài sản cần được bảo tồn, gìn giữ và phát huy. Bởi những người phụ nữ như mẹ không chỉ tạo nên một gia đình, mà còn góp phần tạo nên những con người trưởng thành.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "362",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "363",
+									"text": "Cuối cùng, xin chúc mẹ luôn mạnh khỏe, vui vẻ, trẻ lâu và tiếp tục phát huy những tài năng vốn có. Mong rằng trong tương lai, mẹ sẽ có thêm nhiều thời gian dành cho bản thân, đi chơi nhiều hơn, nghỉ ngơi nhiều hơn và bớt phải lo lắng về Tùng.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "364",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "365",
+									"text": "Mẹ là người phụ nữ cần được bảo tồn và phát huy. Và Tùng tự hào vì mình là một trong những sản phẩm tiêu biểu của người phụ nữ ấy.",
+									"marks": [
+										"strong"
+									]
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "duong-tung-anh"
+					}
+				],
+				"taxonomies": {
+					"tag": [
+						"chuyện-dời",
+						"linh-tinh",
+						"tam-sự-mỏng"
+					]
+				}
+			},
+			{
+				"id": "cuoi-nam-va-nhung-du-đinh",
+				"slug": "cuoi-nam-va-nhung-du-đinh",
+				"status": "published",
+				"data": {
+					"title": "Cuối năm và những dự định...",
+					"excerpt": "Vậy là cũng sắp hết một năm nữa rồi nhỉ. Chẳng hiểu sao càng lớn, mình lại càng có cảm giác thời gian trôi nhanh đến kỳ lạ.",
+					"featured": true,
+					"original_date": "2026-12-15T12:10:00.000Z",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "126",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "127",
+									"text": "Vậy là cũng sắp hết một năm nữa rồi nhỉ. Chẳng hiểu sao càng lớn, mình lại càng có cảm giác thời gian trôi nhanh đến kỳ lạ. Mới ngày nào còn háo hức với những kế hoạch đầu năm, vậy mà ngoảnh đi ngoảnh lại, lịch đã sắp hết tháng 12. Có những chuyện tưởng chừng mới xảy ra hôm qua, có những dự định đã nằm đâu đó trong đầu từ rất lâu, và cũng có không ít thứ mà mình từng nghĩ chắc chắn sẽ làm được trong năm nay nhưng cuối cùng vẫn chưa thấy đâu.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "128",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "129",
+									"text": "Nếu hỏi năm nay mình đã làm được những gì, có lẽ mình sẽ phải ngồi nghĩ một lúc khá lâu. Không phải vì chẳng có gì đáng nhớ, mà vì có quá nhiều thứ đã diễn ra, đôi khi chúng lẫn lộn vào nhau đến mức mình cũng chẳng biết nên bắt đầu kể từ đâu.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "130",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "131",
+									"text": "Những thứ đã qua",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "132",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "133",
+									"text": "Năm nay có lẽ là một năm tương đối đặc biệt với mình. Có những khoảng thời gian mình cảm thấy bản thân đang tiến lên phía trước, có những lúc lại loay hoay chẳng biết mình đang làm gì và sẽ đi về đâu.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "134",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "135",
+									"text": "Mình dành khá nhiều thời gian cho máy tính, cho những dòng code, những dự án cá nhân và đủ thứ ý tưởng nảy ra bất chợt trong đầu. Có những hôm ngồi hàng giờ chỉ để giải quyết một vấn đề kỹ thuật nhỏ xíu, cũng có những hôm hào hứng bắt đầu một dự án mới với đủ thứ viễn cảnh trong đầu. Mình vẫn luôn thích cảm giác được tự tay xây dựng một thứ gì đó từ con số không. Có thể là một website, một ứng dụng, hay đơn giản chỉ là một tính năng nhỏ mà trước đó mình chưa từng nghĩ mình có thể làm được.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "136",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "137",
+									"text": "Nhưng nói đi cũng phải nói lại, mình có một tật khá khó bỏ: nghĩ nhiều hơn làm.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "138",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "139",
+									"text": "Ý tưởng thì lúc nào cũng có, thậm chí đôi khi còn nhiều đến mức chẳng biết nên bắt đầu với cái nào trước. Hôm nay có thể đang hào hứng với một dự án AI, ngày mai lại nghĩ đến chuyện xây dựng một nền tảng công nghệ, vài hôm sau lại muốn làm một ứng dụng hoàn toàn khác. Thế rồi thời gian cứ trôi, một số dự án vẫn nằm yên trong thư mục trên máy tính, còn mình thì tiếp tục đi tìm ý tưởng tiếp theo. :)))",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "140",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "141",
+									"text": "Đôi khi mình tự hỏi liệu có phải bản thân đang quá tham lam với những thứ mình muốn làm hay không.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "142",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "143",
+									"text": "Những dự định còn dang dở",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "144",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "145",
+									"text": "Bước sang năm mới, mình có khá nhiều thứ muốn thực hiện. Nhưng thay vì tiếp tục viết ra một danh sách dài hàng chục mục tiêu rồi bỏ quên nó sau vài tuần, có lẽ năm tới mình nên tập trung vào một vài việc thực sự quan trọng.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "146",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "147",
+									"text": "Đầu tiên là công việc và sự nghiệp.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "148",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "149",
+									"text": "Mình muốn nghiêm túc hơn với con đường lập trình, không chỉ dừng lại ở việc biết sử dụng công nghệ này, framework kia hay hoàn thành một vài dự án cá nhân. Mình muốn tạo ra những sản phẩm thực sự có người sử dụng, giải quyết được một vấn đề cụ thể và tốt hơn nữa là có thể tạo ra doanh thu.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "150",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "151",
+									"text": "Xa hơn một chút, mình vẫn có mong muốn xây dựng một công ty công nghệ của riêng mình. Nghe thì có vẻ hơi to tát, nhất là khi hiện tại mình vẫn còn đang loay hoay với những bước đi đầu tiên. Nhưng thôi, ai mà chẳng có quyền mơ lớn một chút, đúng không?",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "152",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "153",
+									"text": "Mình cũng muốn dành thời gian tìm hiểu sâu hơn về AI, đặc biệt là cách ứng dụng nó vào những mô hình kinh doanh thực tế. Thay vì chỉ sử dụng AI để viết code nhanh hơn hay hỏi đáp linh tinh, mình muốn thử xây dựng những hệ thống có khả năng tự động hóa công việc, hỗ trợ vận hành doanh nghiệp và tạo ra giá trị thực sự.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "154",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "155",
+									"text": "Thứ hai là chuyện tự lập.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "156",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "157",
+									"text": "Có lẽ đây là một trong những điều mình cần nghiêm túc nhìn nhận nhất. Mình vẫn còn nhiều thứ phải học, từ những việc nhỏ trong sinh hoạt hằng ngày cho đến cách quản lý thời gian, tiền bạc và chịu trách nhiệm với những quyết định của bản thân.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "158",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "159",
+									"text": "Mình muốn có thể tự lo cho cuộc sống của mình nhiều hơn, không phải việc gì cũng chờ người khác nhắc nhở hay giúp đỡ. Muốn có một không gian riêng để làm việc, học tập và sống theo cách mình mong muốn. Nhưng trước khi nghĩ đến chuyện đó, mình hiểu rằng bản thân cần chứng minh được mình có khả năng tự chịu trách nhiệm với cuộc sống của chính mình.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "160",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "161",
+									"text": "Và cuối cùng, mình muốn chăm sóc bản thân tốt hơn.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "162",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "163",
+									"text": "Không phải cứ dành toàn bộ thời gian cho công việc là sẽ thành công. Mình muốn ngủ nghỉ điều độ hơn, vận động nhiều hơn, đọc thêm sách, tiếp tục học tiếng Trung và dành thời gian cho những sở thích nhỏ nhặt mà trước đây mình thường bỏ qua.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "164",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "165",
+									"text": "Mình cũng mong gia đình luôn khỏe mạnh. Suy cho cùng, dù có bao nhiêu kế hoạch hay hoài bão ngoài kia thì việc những người thân yêu vẫn bình an mỗi ngày có lẽ vẫn là điều đáng quý nhất.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "166",
+							"style": "h3",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "167",
+									"text": "Một năm mới, nhưng không nhất thiết phải trở thành một con người mới",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "168",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "169",
+									"text": "Trước đây, mỗi khi đến cuối năm, mình thường có thói quen đặt ra rất nhiều mục tiêu cho năm tiếp theo. Nào là phải chăm chỉ hơn, phải kiếm được nhiều tiền hơn, phải học thêm kỹ năng mới, phải hoàn thành dự án này, dự án kia...",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "170",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "171",
+									"text": "Nhưng rồi mình nhận ra rằng việc viết ra một danh sách mục tiêu thì dễ hơn rất nhiều so với việc thực sự bắt tay vào làm chúng.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "172",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "173",
+									"text": "Có lẽ năm tới mình không cần phải trở thành một phiên bản hoàn toàn khác của bản thân. Mình chỉ cần bớt trì hoãn một chút, kỷ luật hơn một chút, biết lựa chọn việc gì thực sự quan trọng và kiên trì với nó lâu hơn.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "174",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "175",
+									"text": "Nếu hôm nay chưa làm được điều gì lớn lao thì cũng chẳng sao. Ít nhất hãy làm xong một việc nhỏ đã định làm từ hôm qua. Nếu một dự án chưa thể hoàn thành trong một tháng thì hãy dành thêm thời gian cho nó. Và nếu có những ngày mọi thứ không diễn ra như mong muốn, mình nghĩ bản thân cũng nên học cách chấp nhận và bắt đầu lại vào ngày hôm sau.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "176",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "177",
+									"text": "À, nói đến đây mới nhớ, mình vẫn còn kha khá việc dang dở trên máy tính. Có lẽ sau khi viết xong bài này phải quay lại xử lý chúng thôi. :)))",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "178",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "179",
+									"text": "Cuối cùng thì, chúc cho mình và tất cả những ai tình cờ đọc được bài viết này sẽ có một năm mới bình an, khỏe mạnh và đủ kiên nhẫn để theo đuổi những điều mình thực sự mong muốn.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "180",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "181",
+									"text": "Không cần phải quá vội vàng đâu. Chúng ta vẫn còn rất nhiều thời gian để bắt đầu, để thử nghiệm, để mắc sai lầm và để trưởng thành.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "182",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "183",
+									"text": "Hẹn gặp lại ở năm tiếp theo nhé!",
+									"marks": []
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "duong-tung-anh"
+					}
+				],
+				"taxonomies": {
+					"tag": [
+						"chuyện-dời",
+						"tam-sự-mỏng"
 					]
 				}
 			}

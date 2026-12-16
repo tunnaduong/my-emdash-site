@@ -1,3 +1,24 @@
+# Tùng. · 9h30-zzz.blog
+
+Bản chuyển từ AstroPaper gồm 13 bài đã đăng, 7 thẻ và trang Giới thiệu. Nội dung nằm trong `seed/seed.json` ở định dạng Portable Text. Ba ảnh gốc được phục vụ từ `public/images`. Bản nháp mẫu của AstroPaper được bỏ qua.
+
+## Nhập vào D1 mới trên máy
+
+Chạy `pnpm dev`, mở trang chủ một lần để EmDash khởi tạo D1 rồi dừng máy chủ. Nếu chưa nhập nội dung, dùng lệnh sau trên cơ sở dữ liệu trống của dự án. Thay đường dẫn trong biến `DB` bằng tệp SQLite của D1 cục bộ, bỏ qua `metadata.sqlite`.
+
+```sh
+DB=".wrangler/state/v3/d1/miniflare-D1DatabaseObject/<id>.sqlite"
+pnpm exec emdash seed seed/seed.json --database "$DB" --on-conflict update
+pnpm exec wrangler d1 execute DB --local --file=seed/restore-dates.sql
+pnpm dev
+```
+
+EmDash dùng thời điểm nhập làm ngày đăng. Sau khi nhập lần đầu, chạy `seed/restore-dates.sql` một lần trên đúng cơ sở dữ liệu để khôi phục ngày từ `original_date`. Nếu đã nhập nội dung qua trình thiết lập, bỏ qua lệnh seed. Chạy lại với `--on-conflict update` có thể ghi đè nội dung đã chỉnh sửa trong CMS.
+
+Kiểm tra `/rss.xml` có 13 bài, mới nhất là “Cuối năm và những dự định...” ngày 15/12/2026. Khi triển khai lên Cloudflare, D1 trên máy và D1 từ xa là hai cơ sở dữ liệu riêng. Triển khai Worker không sao chép dữ liệu từ máy lên D1 từ xa.
+
+---
+
 # EmDash Blog Template (Cloudflare)
 
 A clean, minimal blog built with [EmDash](https://github.com/emdash-cms/emdash) and deployed on Cloudflare Workers with D1 and R2.

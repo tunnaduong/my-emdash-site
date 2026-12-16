@@ -7,7 +7,7 @@ import { getI18nConfig } from "emdash";
  */
 export function getSiteLocale(): string | undefined {
 	const locale = getI18nConfig()?.defaultLocale;
-	if (!locale) return undefined;
+	if (!locale) return "vi-VN";
 	try {
 		return Intl.DateTimeFormat.supportedLocalesOf(locale)[0];
 	} catch {
@@ -28,7 +28,7 @@ export function formatDate(date: Date, month: "long" | "short"): string {
 	const key = `${locale}:${month}`;
 	let format = dateFormats.get(key);
 	if (!format) {
-		format = new Intl.DateTimeFormat(locale, { year: "numeric", month, day: "numeric" });
+		format = new Intl.DateTimeFormat(locale, { year: "numeric", month, day: "numeric", timeZone: "Asia/Ho_Chi_Minh" });
 		dateFormats.set(key, format);
 	}
 	return format.format(date);
