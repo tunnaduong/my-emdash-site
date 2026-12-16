@@ -171,3 +171,16 @@
 		max-width: 100%;
 	}
 }
+.nl .tiptap img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin: 20px auto;
+}
+.nl .tiptap img.ProseMirror-selectednode {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+.nl .toolbar input[hidden] {
+	display: none;
+}

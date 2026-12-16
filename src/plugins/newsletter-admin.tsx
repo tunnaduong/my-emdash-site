@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
+import Image from "@tiptap/extension-image";
 import StarterKit from "@tiptap/starter-kit";
-import { renderMail, envelope } from "./newsletter-mail";
+import { renderMail, envelope, site } from "./newsletter-mail";
 import "./newsletter.css";
 
 const base = "/_emdash/admin/plugins/blog-newsletter/";
@@ -202,8 +203,8 @@ function Published({ count, ready }: { count: number; ready: boolean }) {
 				Gửi bài đã đăng
 			</summary>
 			<p>
-				Gửi toàn bộ nội dung và liên kết bài viết. Các thư gửi từ phiên bản cũ có
-				thể chưa có lịch sử.
+				Gửi toàn bộ nội dung và liên kết bài viết. Các thư gửi từ phiên bản cũ
+				có thể chưa có lịch sử.
 			</p>
 			<header>
 				<select
@@ -249,6 +250,26 @@ function Published({ count, ready }: { count: number; ready: boolean }) {
 		</details>
 	);
 }
+const imageTypes = ["image/png", "image/jpeg", "image/webp", "image/gif"];
+async function uploadImage(file: File) {
+	const form = new FormData();
+	form.append("file", file);
+	form.append("ensureUniqueFilename", "true");
+	const response = await fetch("/_emdash/api/media", {
+		method: "POST",
+		headers: { "X-EmDash-Request": "1" },
+		body: form,
+	});
+	const result = (await response.json()) as {
+		data?: { item?: { url: string } };
+		error?: { message?: string };
+	};
+	const path = result.data?.item?.url;
+	if (!response.ok || !path)
+		throw Error(result.error?.message || "Tải ảnh thất bại.");
+	return new URL(path, site).href;
+}
+
 function Compose({ count, ready }: { count: number; ready: boolean }) {
 	const [subject, title] = useState("");
 	const [busy, lock] = useState(false);
@@ -256,8 +277,11 @@ function Compose({ count, ready }: { count: number; ready: boolean }) {
 	const [preview, show] = useState("");
 	const [id, reset] = useState(() => crypto.randomUUID());
 	const [done, finish] = useState(false);
+	const picker = useRef<HTMLInputElement>(null);
+	const [uploading, setUploading] = useState(false);
 	const editor = useEditor({
 		extensions: [
+			Image,
 			StarterKit.configure({
 				heading: { levels: [2] },
 				link: { openOnClick: false },
@@ -270,6 +294,49 @@ function Compose({ count, ready }: { count: number; ready: boolean }) {
 		selector: ({ editor: e }) => e?.state,
 	});
 	if (!editor || !current) return null;
+	async function insertImages(files: File[]) {
+		if (!editor || !editor.isEditable || !files.length) return;
+		if (files.some((file) => !imageTypes.includes(file.type))) {
+			report("Hãy chọn ảnh PNG, JPG, WebP hoặc GIF.");
+			return;
+		}
+		setUploading(true);
+		editor.setEditable(false);
+		const position = editor.state.selection;
+		try {
+			const images = [];
+			for (const file of files) {
+				report(
+					"Đang tải ảnh " + (images.length + 1) + "/" + files.length + "…",
+				);
+				images.push({
+					type: "image",
+					attrs: { src: await uploadImage(file), alt: "" },
+				});
+			}
+			if (editor.isDestroyed) return;
+			if (
+				!editor.commands.insertContentAt(
+					{ from: position.from, to: position.to },
+					[...images, { type: "paragraph" }],
+				)
+			)
+				throw Error("Không chèn được ảnh ở vị trí này.");
+			report("Đã lưu ảnh vào thư viện EmDash.");
+		} catch (error) {
+			report(
+				error instanceof Error
+					? error.message
+					: "Không tải được ảnh. Hãy thử lại.",
+			);
+		} finally {
+			if (!editor.isDestroyed) {
+				editor.setEditable(true);
+				editor.commands.focus();
+			}
+			setUploading(false);
+		}
+	}
 	const commands: [string, string, () => void][] = [
 		[
 			"H2",
@@ -365,9 +432,30 @@ function Compose({ count, ready }: { count: number; ready: boolean }) {
 			) : (
 				<>
 					<div className="toolbar">
+						<input
+							hidden
+							ref={picker}
+							type="file"
+							multiple
+							accept={imageTypes.join(",")}
+							aria-label="Chọn ảnh từ máy"
+							onChange={(event) => {
+								const files = Array.from<File>(event.currentTarget.files ?? []);
+								event.currentTarget.value = "";
+								void insertImages(files);
+							}}
+						/>
+						<button
+							disabled={uploading}
+							onClick={() => picker.current?.click()}
+							title="Chọn ảnh từ máy hoặc dán trực tiếp vào thư"
+						>
+							Chèn ảnh
+						</button>
 						{commands.map(([label, type, run]) => (
 							<button
 								key={type}
+								disabled={uploading}
 								aria-pressed={editor.isActive(type)}
 								onClick={run}
 							>
@@ -375,12 +463,25 @@ function Compose({ count, ready }: { count: number; ready: boolean }) {
 							</button>
 						))}
 					</div>
-					<EditorContent editor={editor} />
+					<div
+						onPasteCapture={(event) => {
+							const files = Array.from<File>(event.clipboardData.files).filter(
+								(file) => file.type.startsWith("image/"),
+							);
+							if (!files.length) return;
+							event.preventDefault();
+							event.stopPropagation();
+							void insertImages(files);
+						}}
+					>
+						<EditorContent editor={editor} />
+					</div>
 				</>
 			)}
 			<footer>
 				<span role="status">
-					{message || "Liên kết hủy đăng ký được thêm tự động."}
+					{message ||
+						"Dán ảnh bằng ⌘V hoặc Ctrl+V. Ảnh được lưu vào thư viện EmDash."}
 				</span>
 				{done ? (
 					<a className="primary" href={base + "compose"}>
@@ -413,7 +514,7 @@ function Compose({ count, ready }: { count: number; ready: boolean }) {
 				) : (
 					<button
 						className="primary"
-						disabled={!subject.trim() || editor.isEmpty}
+						disabled={uploading || !subject.trim() || editor.isEmpty}
 						onClick={() => {
 							try {
 								show(envelope(renderMail(editor.getJSON()), "preview").html);

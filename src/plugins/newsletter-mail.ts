@@ -32,11 +32,12 @@ export function renderMail(doc: JSONContent, article = false) {
 	let text = "";
 	function visit(node: JSONContent, depth = 0): string {
 		if (depth > 24) throw Error("Quá nhiều cấp danh sách.");
-		if (article && node.type === "image") {
+		if (node.type === "image") {
 			const src = String(node.attrs?.src || "");
-			if (!src) return "";
+			if (!src) throw Error("Ảnh thiếu đường dẫn.");
 			const url = new URL(src, site);
-			if (!["http:", "https:"].includes(url.protocol)) return "";
+			if (!["http:", "https:"].includes(url.protocol))
+				throw Error("Hãy tải ảnh lên thư viện trước khi gửi.");
 			const caption = String(node.attrs?.caption || "");
 			const alt = String(node.attrs?.alt || "");
 			text += "\n" + (caption || alt) + " " + url.href + "\n";
