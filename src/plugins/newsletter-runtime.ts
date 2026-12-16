@@ -59,24 +59,25 @@ export function createPlugin() {
 					};
 				}
 
-				const listLines = results
-					.map(
-						(r, i) =>
-							`${i + 1}. **${r.email}** — ${r.status === "active" ? "Đang hoạt động" : "Đã huỷ"} (${r.created_at})`
-					)
-					.join("\n");
-
 				return {
 					blocks: [
 						{ type: "header", text: "Danh sách người đăng ký email" },
 						{
 							type: "section",
-							text: `Tổng số: **${results.length}** người đăng ký (**${activeCount}** đang hoạt động).`,
+							text: `Tổng số: ${results.length} người đăng ký (${activeCount} đang hoạt động).`,
 						},
-						{ type: "divider" },
 						{
-							type: "section",
-							text: listLines,
+							type: "table",
+							columns: [
+								{ key: "email", label: "Email" },
+								{ key: "status", label: "Trạng thái" },
+								{ key: "created_at", label: "Ngày đăng ký" },
+							],
+							rows: results.map((r) => ({
+								email: r.email,
+								status: r.status === "active" ? "Đang hoạt động" : "Đã huỷ",
+								created_at: r.created_at,
+							})),
 						},
 					],
 				};
