@@ -30,5 +30,15 @@
   }
 */
 
-:root {
+/* Match the theme switcher and the light-only fallback in tokens.css. */
+@supports (color: light-dark(#000, #fff)) {
+  :root.dark .brand__logo {
+    filter: brightness(0) invert(1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) .brand__logo {
+      filter: brightness(0) invert(1);
+    }
+  }
 }
