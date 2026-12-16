@@ -1,0 +1,172 @@
+---
+import { reactions } from "../utils/reactions";
+interface Props { post: string }
+---
+<post-reactions data-post={Astro.props.post}>
+	<button type="button" class="trigger" aria-expanded="false" aria-controls="reaction-picker">
+		<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<circle cx="12" cy="12" r="9.5" />
+			<path d="M8 14a4.8 4.8 0 0 0 8 0M9 9v.5M15 9v.5" />
+		</svg>
+		<span class="label">Cảm xúc</span>
+		<span class="total" hidden></span>
+	</button>
+	<div id="reaction-picker" hidden>
+		<div role="group" aria-label="Chọn cảm xúc" class="choices">
+			{reactions.map(({key, icon, label}) => (
+				<button type="button" data-key={key} aria-label={label} aria-pressed="false">
+					<span aria-hidden="true">{icon}</span>
+					<small></small>
+				</button>
+			))}
+		</div>
+	</div>
+	<span class="status" role="status"></span>
+</post-reactions>
+
+<script>
+	import { reactions } from "../utils/reactions";
+	document.addEventListener("astro:page-load", () => {
+		const root = document.querySelector<HTMLElement>("post-reactions");
+		if (!root) return;
+		const controller = new AbortController();
+		const { signal } = controller;
+		const mobile = document.querySelector("[data-mobile-reactions]")!;
+		const rail = root.parentElement!;
+		const desktop = matchMedia("(min-width: 1100px)");
+		function position() {
+			(desktop.matches ? rail : mobile).appendChild(root);
+		}
+		position();
+		desktop.addEventListener("change", position, { signal });
+
+		const trigger = root.querySelector<HTMLButtonElement>(".trigger")!;
+		const picker = root.querySelector<HTMLElement>("#reaction-picker")!;
+		const label = root.querySelector<HTMLElement>(".label")!;
+		const total = root.querySelector<HTMLElement>(".total")!;
+		const status = root.querySelector<HTMLElement>(".status")!;
+		const buttons = root.querySelectorAll<HTMLButtonElement>("[data-key]");
+		const endpoint = "/api/reactions?post=" + encodeURIComponent(root.dataset.post!);
+		let selected: string | null = null;
+		let busy = false;
+		let timer: ReturnType<typeof setTimeout>;
+		let pinned = false;
+
+		function show(open: boolean) {
+			clearTimeout(timer);
+			if (!open) pinned = false;
+			picker.hidden = !open;
+			if (open) {
+				const bounds = trigger.getBoundingClientRect();
+				picker.classList.toggle("below", bounds.top < 150);
+				picker.style.left = Math.min(0, innerWidth - bounds.left - picker.offsetWidth - 8) + "px";
+			}
+			trigger.setAttribute("aria-expanded", String(open));
+		}
+
+		async function update(reaction?: string | null) {
+			if (busy) return;
+			busy = true;
+			buttons.forEach(button => button.disabled = true);
+			status.textContent = "";
+			try {
+				const response = await fetch(endpoint, reaction === undefined ? {} : {
+					method: "POST", headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({reaction}),
+				});
+				if (!response.ok) throw new Error();
+				const data = await response.json() as {selected: string | null; counts: Record<string, number>};
+				selected = data.selected;
+				const current = reactions.find(r => r.key === selected);
+				trigger.querySelector("svg")!.style.display = current ? "none" : "";
+				label.textContent = current ? current.icon + " " + current.label : "Cảm xúc";
+				const sum = Object.values(data.counts).reduce((a,b) => a+b, 0);
+				total.hidden = !sum;
+				total.textContent = sum.toLocaleString("vi-VN");
+				buttons.forEach((button, i) => {
+					const {key, label} = reactions[i];
+					const count = data.counts[key] ?? 0;
+					button.setAttribute("aria-pressed", String(key === selected));
+					button.title = (key === selected ? "Gỡ " : "") + label;
+					button.setAttribute("aria-label", button.title + " (" + count + ")");
+					button.querySelector("small")!.textContent = count ? String(count) : "";
+				});
+				if (reaction !== undefined) {
+					show(false);
+					trigger.focus({preventScroll:true});
+				}
+			} catch {
+				status.textContent = "Chưa tải được cảm xúc. Bạn thử lại nhé.";
+			} finally {
+				busy = false;
+				buttons.forEach(button => button.disabled = false);
+			}
+		}
+
+		trigger.addEventListener("click", () => {
+			pinned = !pinned;
+			show(pinned);
+		});
+		root.addEventListener("pointerenter", e => {
+			if (e.pointerType === "mouse") show(true);
+		});
+		root.addEventListener("pointerleave", e => {
+			if (e.pointerType === "mouse" && !pinned && !picker.matches(":focus-within")) timer = setTimeout(() => show(false), 220);
+		});
+		document.addEventListener("pointerdown", e => {
+			if (!root.contains(e.target as Node)) show(false);
+		}, { signal });
+		root.addEventListener("focusout", e => {
+			if (!root.contains(e.relatedTarget as Node)) show(false);
+		});
+		root.addEventListener("keydown", e => {
+			if (e.key === "Escape") {
+				show(false);
+				trigger.focus({preventScroll:true});
+			}
+		});
+		buttons.forEach(button => button.addEventListener("click", () => {
+			const key = button.dataset.key!;
+			update(selected === key ? null : key);
+		}));
+		document.addEventListener("astro:before-swap", () => {
+			controller.abort();
+			clearTimeout(timer);
+		}, { once: true });
+		update();
+	});
+</script>
+
+<style>
+	post-reactions { display: block; position: relative; z-index: 2; width: fit-content; max-width: 100%; }
+	button { cursor: pointer; color: var(--color-text); background: var(--color-surface); font: inherit; }
+	.trigger {
+		display: inline-flex; align-items: center; gap: .45rem; padding: .55rem .8rem;
+		font-size: var(--font-size-sm); font-weight: 500; line-height: 1.4;
+		border: 1px solid var(--color-border); border-radius: 999px; max-width: 100%;
+	}
+	.trigger:hover, .trigger[aria-expanded=true] { border-color: var(--color-muted); }
+	.total { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+	.status:not(:empty) { display: block; margin-top: .4rem; font-size: .8rem; }
+	#reaction-picker {
+		position: absolute; bottom: 100%; left: 0; z-index: 5; padding-bottom: .5rem;
+		width: min(20.5rem, 100vw - 2.5rem);
+	}
+	#reaction-picker.below { top: 100%; bottom: auto; padding: .5rem 0 0; }
+	.choices {
+		display: flex; padding: .3rem; background: var(--color-surface);
+		border-radius: 2rem; border: 1px solid var(--color-border);
+		box-shadow: 0 6px 24px #0002;
+	}
+	.choices button {
+		flex: 1; min-width: 0; padding: .35rem 0; border: none;
+		font-size: 1.55rem; line-height: 1.2; border-radius: 1.5rem;
+	}
+	.choices span { display: block; }
+	.choices small { display: block; font-size: .7rem; }
+	.choices button[aria-pressed=true] { background: var(--color-brand-ring); }
+	@media (prefers-reduced-motion: no-preference) {
+		.choices span { transition: transform 140ms ease; }
+		.choices button:is(:hover,:focus-visible) span { transform: translateY(-3px) scale(1.22); }
+	}
+</style>

@@ -98,7 +98,7 @@ const hidden = people.slice(max).map((person) => person.name);
 					<>
 						{index > 0 &&
 							(index === shown.length - 1 && hidden.length === 0
-								? " and "
+								? " và "
 								: ", ")}
 						{name}
 					</>
@@ -112,7 +112,7 @@ const hidden = people.slice(max).map((person) => person.name);
 						>
 							+{hidden.length}
 						</span>
-						<span class="sr-only">and {hidden.join(", ")}</span>
+						<span class="sr-only">và {hidden.join(", ")}</span>
 					</>
 				)}
 			</span>

@@ -2,6 +2,10 @@
 
 Bản chuyển từ AstroPaper gồm 13 bài đã đăng, 7 thẻ và trang Giới thiệu. Nội dung nằm trong `seed/seed.json` ở định dạng Portable Text. Ba ảnh gốc được phục vụ từ `public/images`. Bản nháp mẫu của AstroPaper được bỏ qua.
 
+## Cảm xúc bài viết
+
+Trước khi chạy trên D1 mới, áp dụng `migrations/0001_post_reactions.sql` để tạo bảng `blog_reactions`. Mỗi bài nhận một cảm xúc cho mỗi mã trình duyệt. Cookie `blog-visitor` được tạo sau khi chọn cảm xúc và có thời hạn một năm. Người đọc có thể chọn lại biểu tượng hiện tại để gỡ lượt của mình.
+
 ## Nhập vào D1 mới trên máy
 
 Chạy `pnpm dev`, mở trang chủ một lần để EmDash khởi tạo D1 rồi dừng máy chủ. Nếu chưa nhập nội dung, dùng lệnh sau trên cơ sở dữ liệu trống của dự án. Thay đường dẫn trong biến `DB` bằng tệp SQLite của D1 cục bộ, bỏ qua `metadata.sqlite`.
@@ -10,6 +14,7 @@ Chạy `pnpm dev`, mở trang chủ một lần để EmDash khởi tạo D1 r�
 DB=".wrangler/state/v3/d1/miniflare-D1DatabaseObject/<id>.sqlite"
 pnpm exec emdash seed seed/seed.json --database "$DB" --on-conflict update
 pnpm exec wrangler d1 execute DB --local --file=seed/restore-dates.sql
+pnpm exec wrangler d1 execute DB --local --file=migrations/0001_post_reactions.sql
 pnpm dev
 ```
 

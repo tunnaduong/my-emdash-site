@@ -1,9 +1,17 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "my-emdash-site",
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [
+    { "pattern": "9h30-zzz.blog/*", "zone_name": "9h30-zzz.blog" }
+  ],
   "main": "./src/worker.ts",
   "compatibility_date": "2026-02-24",
   "compatibility_flags": ["nodejs_compat"],
+  "send_email": [
+    { "name": "EMAIL", "allowed_sender_addresses": ["noreply@9h30-zzz.blog"] }
+  ],
   "d1_databases": [
     {
       "binding": "DB",

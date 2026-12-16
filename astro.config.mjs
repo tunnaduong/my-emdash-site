@@ -1,5 +1,8 @@
+import inviteFallback from "./integrations/invite-fallback.mjs";
+import vietnameseWidgets from "./integrations/vi-widgets.mjs";
 import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
+import { cloudflareEmail } from "@emdash-cms/cloudflare/plugins";
 import { d1, r2 } from "@emdash-cms/cloudflare";
 import { defineConfig, fontProviders } from "astro/config";
 import emdash from "emdash/astro";
@@ -21,6 +24,7 @@ export default defineConfig({
 		responsiveStyles: true,
 	},
 	vite: {
+		plugins: [vietnameseWidgets(), inviteFallback()],
 		css: {
 			// Keep light-dark() native so the footer theme switcher works in
 			// production. For older browsers, Lightning CSS otherwise rewrites
@@ -34,6 +38,12 @@ export default defineConfig({
 	integrations: [
 		react(),
 		emdash({
+			plugins: [
+				cloudflareEmail({
+					from: { email: "noreply@9h30-zzz.blog", name: "Gác nhỏ của Tùng." },
+					replyTo: "contact@tunnaduong.com",
+				}),
+			],
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
 			storage: r2({ binding: "MEDIA" }),
 		}),
@@ -41,14 +51,16 @@ export default defineConfig({
 	fonts: [
 		{
 			provider: fontProviders.google(),
-			name: "Inter",
+			subsets: ["latin", "latin-ext", "vietnamese"],
+			name: "Be Vietnam Pro",
 			cssVariable: "--font-body",
 			weights: [400, 500, 600, 700],
 			fallbacks: ["sans-serif"],
 		},
 		{
 			provider: fontProviders.google(),
-			name: "JetBrains Mono",
+			subsets: ["latin", "latin-ext", "vietnamese"],
+			name: "Roboto Mono",
 			cssVariable: "--font-mono",
 			weights: [400, 500],
 			fallbacks: ["monospace"],

@@ -2,13 +2,13 @@
 	"$schema": "https://emdashcms.com/seed.schema.json",
 	"version": "1",
 	"meta": {
-		"name": "Tùng.",
-		"description": "Gác lại dòng code, trở lại thực tại và ngủ trước 9:30.",
+		"name": "Gác nhỏ của Tùng.",
+		"description": "Những suy tư về cuộc sống thường ngày",
 		"author": "Dương Tùng Anh"
 	},
 	"settings": {
-		"title": "Tùng.",
-		"tagline": "Gác lại dòng code, trở lại thực tại và ngủ trước 9:30."
+		"title": "Gác nhỏ của Tùng.",
+		"tagline": "Những suy tư về cuộc sống thường ngày"
 	},
 	"collections": [
 		{
@@ -184,17 +184,17 @@
 				{
 					"type": "component",
 					"componentId": "core:search",
-					"title": "Search"
+					"title": "Tìm kiếm"
 				},
 				{
 					"type": "component",
 					"componentId": "core:tags",
-					"title": "Tags"
+					"title": "Thẻ bài viết"
 				},
 				{
 					"type": "component",
 					"componentId": "core:recent-posts",
-					"title": "Recent Posts",
+					"title": "Bài viết mới",
 					"props": {
 						"count": 5,
 						"showDate": true
@@ -203,7 +203,7 @@
 				{
 					"type": "component",
 					"componentId": "core:archives",
-					"title": "Archives",
+					"title": "Lưu trữ",
 					"props": {
 						"type": "monthly",
 						"limit": 6
@@ -218,19 +218,21 @@
 			"widgets": [
 				{
 					"type": "content",
-					"title": "About",
+					"title": "Giới thiệu",
 					"content": [
 						{
 							"_type": "block",
+							"_key": "b0",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "A blog about software, design, and the occasional stray thought.",
-									"_key": "k1"
+									"_key": "s0",
+									"text": "Mình là Tùng. Và đây chỉ đơn giản là blog ghi chép lại những suy tư vụn vặt trong đời sống cá nhân.",
+									"marks": []
 								}
-							],
-							"_key": "k0"
+							]
 						}
 					]
 				}
@@ -242,6 +244,156 @@
 			{
 				"id": "about",
 				"slug": "about",
+				"status": "published",
+				"data": {
+					"title": "Giới thiệu",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "b1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s1",
+									"text": "Chào bạn, mình là Dương Tùng Anh. Trên mạng, mình thường dùng tên Tunna Duong. Còn ở đây, bạn cứ gọi mình là Tùng nhé.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b2",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s2",
+									"text": "Mình sống và làm việc ở Hà Nam. Mình thích viết code, chụp ảnh, quay phim và thi thoảng xách ba lô đi đâu đó. Hồi đi học, mình từng học ở Chuyên Biên Hòa, Đại học FPT Hà Nội và Cao đẳng FPT Polytechnic Hà Nam.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b3",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s3",
+									"text": "Sao lại là 9h30?",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b4",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s4",
+									"text": "Mình đặt tên miền 9h30-zzz.blog để tự nhắc mình một việc rất đơn giản. Chín giờ rưỡi tối rồi thì gập máy tính lại, đi ngủ thôi. Hôm nào bạn thấy mình đăng bài lúc nửa đêm thì cứ biết là hôm ấy lời nhắc chưa có tác dụng.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b5",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s5",
+									"text": "Chuyện ở gác nhỏ",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b6",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s6",
+									"text": "Có lần mình đạp xe quanh hồ Hoàng Cầu, vừa đặt ly cà phê vào giỏ xe thì đi được vài mét đã đổ hết lên người. Lúc ấy chỉ thấy bực. Về nhà kể lại, tự dưng thấy mình cũng có chuyện để viết.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b7",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s7",
+									"text": "Mình còn muốn nhớ cả bữa tối đầu tiên tự tay nấu, những lần mẹ hỏi han mà hồi bé mình cứ thấy phiền, hay cảm giác háo hức khi có chiếc điện thoại đầu tiên. Mình viết những chuyện ấy ở đây, để vài năm nữa đọc lại vẫn hình dung được mình của ngày hôm đó.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "b8",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "s8",
+									"text": "Cảm ơn bạn đã ghé gác nhỏ. Nếu đọc đến đâu thấy có chút gì quen quen, kể mình nghe với nhé.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "jgbtdcroe",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"_key": "jgbtdcroe:s0",
+									"text": "Bạn có thể viết thư cho mình qua "
+								},
+								{
+									"_type": "span",
+									"_key": "jgbtdcroe:s1",
+									"text": "contact@tunnaduong.com",
+									"marks": [
+										"jgbtdcroe:m0"
+									]
+								}
+							],
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "jgbtdcroe:m0",
+									"href": "mailto:contact@tunnaduong.com",
+									"blank": false
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "gioi-thieu",
+				"slug": "gioi-thieu",
 				"status": "published",
 				"data": {
 					"title": "Giới thiệu",
@@ -1577,7 +1729,12 @@
 								}
 							]
 						}
-					]
+					],
+					"featured_image": {
+						"id": "",
+						"src": "/images/bia/nhat-ky.webp",
+						"alt": "Chàng trai ngồi viết nhật ký bên cửa sổ lúc Hà Nội đã về đêm."
+					}
 				},
 				"bylines": [
 					{
@@ -1838,7 +1995,12 @@
 								}
 							]
 						}
-					]
+					],
+					"featured_image": {
+						"id": "",
+						"src": "/images/bia/iphone-13.webp",
+						"alt": "Chiếc iPhone 13 màu xanh đặt cạnh tai nghe và tách cà phê."
+					}
 				},
 				"bylines": [
 					{
@@ -2159,7 +2321,12 @@
 								}
 							]
 						}
-					]
+					],
+					"featured_image": {
+						"id": "",
+						"src": "/images/bia/ky-uc.webp",
+						"alt": "Những tấm ảnh cũ và chiếc đồng hồ báo thức bên cửa sổ."
+					}
 				},
 				"bylines": [
 					{
@@ -2253,7 +2420,12 @@
 								}
 							]
 						}
-					]
+					],
+					"featured_image": {
+						"id": "",
+						"src": "/images/bia/ngay-dau.webp",
+						"alt": "Chàng trai xắn tay áo rửa bát trong căn bếp đầy nắng."
+					}
 				},
 				"bylines": [
 					{
@@ -2490,7 +2662,12 @@
 								}
 							]
 						}
-					]
+					],
+					"featured_image": {
+						"id": "",
+						"src": "/images/IMG_5570.jpeg",
+						"alt": "Bữa tối đầu tiên Tùng tự chuẩn bị với thịt gà, rau luộc và canh."
+					}
 				},
 				"bylines": [
 					{
@@ -2664,7 +2841,12 @@
 								}
 							]
 						}
-					]
+					],
+					"featured_image": {
+						"id": "",
+						"src": "/images/bia/bach-khoa.webp",
+						"alt": "Nhóm sinh viên đi dưới tán phượng đỏ trong sân trường."
+					}
 				},
 				"bylines": [
 					{
@@ -2949,7 +3131,12 @@
 								}
 							]
 						}
-					]
+					],
+					"featured_image": {
+						"id": "",
+						"src": "/images/bia/trang-giay.webp",
+						"alt": "Cuốn sổ mở ra trang giấy trắng bên ly cà phê phin."
+					}
 				},
 				"bylines": [
 					{
@@ -3105,7 +3292,12 @@
 							"provider": "youtube",
 							"url": "https://www.youtube.com/embed/YnwoWESYaDE?si=tBjxL_GSjqf0QvCq"
 						}
-					]
+					],
+					"featured_image": {
+						"id": "",
+						"src": "/images/bia/com-nha.webp",
+						"alt": "Cả nhà quây quần bên mâm cơm có gà rang, canh cà chua và cải thìa."
+					}
 				},
 				"bylines": [
 					{
@@ -3442,7 +3634,12 @@
 								}
 							]
 						}
-					]
+					],
+					"featured_image": {
+						"id": "",
+						"src": "/images/bia/ha-noi-dem.webp",
+						"alt": "Chàng trai đeo ba lô dừng chân ở quán net giữa đêm Hà Nội."
+					}
 				},
 				"bylines": [
 					{
@@ -3739,7 +3936,12 @@
 								}
 							]
 						}
-					]
+					],
+					"featured_image": {
+						"id": "",
+						"src": "/images/bia/ho-hoang-cau.webp",
+						"alt": "Ly cà phê đổ khỏi giỏ xe đạp bên hồ Hoàng Cầu."
+					}
 				},
 				"bylines": [
 					{
@@ -3905,7 +4107,12 @@
 								}
 							]
 						}
-					]
+					],
+					"featured_image": {
+						"id": "",
+						"src": "/images/bia/me.webp",
+						"alt": "Mẹ sửa lại cổ áo cho con trai trước khi ra khỏi nhà."
+					}
 				},
 				"bylines": [
 					{
@@ -4336,7 +4543,12 @@
 								}
 							]
 						}
-					]
+					],
+					"featured_image": {
+						"id": "",
+						"src": "/images/bia/cuoi-nam.webp",
+						"alt": "Chàng trai nhìn hoàng hôn trên những mái nhà bên cuốn sổ ghi dự định cuối năm."
+					}
 				},
 				"bylines": [
 					{

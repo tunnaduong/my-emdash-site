@@ -66,12 +66,12 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 	<header class="band intro">
 		<div class="frame home-intro">
 			<div>
-				<p class="eyebrow">Blog</p>
+				<p class="eyebrow">Nhật ký</p>
 				<h1 class="intro__title">{siteTitle}</h1>
 				{siteTagline && <p class="intro__subtitle">{siteTagline}</p>}
 			</div>
 			<a
-				href="/rss.xml"
+				href="/rss.xml" data-astro-reload
 				type="application/rss+xml"
 				class="btn btn--ghost btn--sm home-intro__rss"
 			>
@@ -88,7 +88,7 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 					<path d="M4 4a16 16 0 0 1 16 16"></path>
 					<circle cx="5" cy="19" r="1"></circle>
 				</svg>
-				RSS feed
+				Theo dõi qua RSS
 			</a>
 		</div>
 	</header>
@@ -98,13 +98,13 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 			<section class="band section">
 				<div class="frame">
 					<div class="empty-state">
-						<h2 class="empty-state__title">No posts yet</h2>
+						<h2 class="empty-state__title">Chưa có bài viết</h2>
 						<p class="empty-state__text">
-							Create your first post in the admin panel.
+							Bạn có thể viết bài đầu tiên trong trang quản trị.
 						</p>
 						<div class="empty-state__actions">
-							<a href="/_emdash/admin/content/posts/new" class="btn">
-								Create a post
+							<a href="/_emdash/admin/content/posts/new" data-astro-reload class="btn">
+								Viết bài mới
 							</a>
 						</div>
 					</div>
@@ -131,11 +131,11 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 						<div class="frame">
 							<div class="section-head">
 								<h2 id="latest-posts" class="section-head__title">
-									Latest posts
+									Bài viết mới
 								</h2>
 								{hasMorePosts && (
 									<a href="/posts" class="arrow-link">
-										View all<span class="sr-only"> posts</span>
+										Xem tất cả<span class="sr-only"> bài viết</span>
 										<svg
 											viewBox="0 0 24 24"
 											fill="none"

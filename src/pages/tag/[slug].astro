@@ -52,20 +52,20 @@ const filteredPosts = posts.map((post) => ({
 ---
 
 <Base
-	title={`Posts tagged "${term.label}"`}
-	description={`All posts tagged with ${term.label}`}
+	title={`Bài viết có thẻ “${term.label}”`}
+	description={`Các bài viết có thẻ ${term.label}`}
 >
 	<header class="band intro">
 		<div class="frame archive-intro">
 			<div class="archive-intro__text">
-				<p class="eyebrow">Tag</p>
+				<p class="eyebrow">Thẻ bài viết</p>
 				<h1 class="intro__title">{term.label}</h1>
 				<p class="intro__lead">
-					{term.description || `Posts tagged ${term.label}, newest first.`}
+					{term.description || `Bài viết có thẻ ${term.label}, từ mới đến cũ.`}
 				</p>
 			</div>
 			<a href="/posts" class="arrow-link">
-				All posts
+				Tất cả bài viết
 				<svg
 					viewBox="0 0 24 24"
 					fill="none"
@@ -104,19 +104,19 @@ const filteredPosts = posts.map((post) => ({
 				) : (
 					<div class="empty-state">
 						<h2 class="empty-state__title">
-							{cursor ? "No more posts" : "Nothing here yet"}
+							{cursor ? "Bạn đã xem hết các bài viết" : "Chưa có bài viết"}
 						</h2>
 						<p class="empty-state__text">
 							{cursor
-								? "This page is past the last post."
-								: `No posts have been tagged ${term.label} so far.`}
+								? "Bạn đã đến cuối danh sách."
+								: `Chưa có bài viết nào gắn thẻ ${term.label}.`}
 						</p>
 						<div class="empty-state__actions">
 							<a
 								href={cursor ? `/tag/${term.slug}` : "/posts"}
 								class="btn btn--ghost"
 							>
-								{cursor ? "Back to the first page" : "Browse all posts"}
+								{cursor ? "Về trang đầu" : "Xem tất cả bài viết"}
 							</a>
 						</div>
 					</div>

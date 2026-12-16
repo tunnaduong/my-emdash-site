@@ -26,7 +26,7 @@ const {
 const Heading = `h${headingLevel}` as const;
 const href = `/posts/${post.id}`;
 const titleId = `post-${variant}-${post.id}`;
-const title = post.data.title || "Untitled";
+const title = post.data.title || "Chưa có tiêu đề";
 const publishedAt = post.data.publishedAt ?? null;
 const readingTime = formatReadingTime(getReadingTime(post.data.content));
 const bylines = post.data.bylines ?? [];
@@ -80,7 +80,7 @@ const sizes = {
 			{
 				variant === "feature" && (
 					<span class="post__cta arrow-link" aria-hidden="true">
-						Read article
+						Đọc bài viết
 						<svg
 							viewBox="0 0 24 24"
 							fill="none"
@@ -105,7 +105,7 @@ const sizes = {
 						size={variant === "feature" ? "sm" : "xs"}
 					/>
 					{visibleTags.length > 0 && (
-						<ul class="chips post__tags" aria-label="Tags">
+						<ul class="chips post__tags" aria-label="Thẻ bài viết">
 							{visibleTags.map((tag) => (
 								<li>
 									<a href={`/tag/${tag.slug}`} class="chip">

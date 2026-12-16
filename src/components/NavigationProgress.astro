@@ -1,0 +1,33 @@
+<div id="navigation-progress" transition:persist aria-hidden="true"></div>
+<script>
+	import NProgress from "nprogress";
+
+	NProgress.configure({
+		parent: "#navigation-progress",
+		showSpinner: false,
+		minimum: 0.12,
+		speed: 160,
+	});
+	document.addEventListener("astro:before-preparation", (event) => {
+		if (event.from.pathname === event.to.pathname && event.from.search === event.to.search) return;
+		NProgress.start();
+		event.signal.addEventListener("abort", () => NProgress.done(), { once: true });
+	});
+	document.addEventListener("astro:page-load", () => NProgress.done());
+	window.addEventListener("pageshow", () => NProgress.done());
+</script>
+<style>
+	#navigation-progress {
+		position: fixed;
+		inset: 0 0 auto;
+		z-index: 9999;
+		pointer-events: none;
+	}
+	#navigation-progress :global(.bar) {
+		height: 3px;
+		background: var(--color-brand);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		#navigation-progress :global(.bar) { transition: none !important; }
+	}
+</style>
