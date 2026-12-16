@@ -8,7 +8,7 @@ import "./newsletter.css";
 const base = "/_emdash/admin/plugins/blog-newsletter/";
 type Audience = {
 	ready: boolean;
-	rows: { email: string; status: string; created_at: string }[];
+	rows: { id: string; email: string; status: string; created_at: string }[];
 };
 async function api<T>(route: string, body: object = {}) {
 	const res = await fetch("/_emdash/api/plugins/blog-newsletter/" + route, {
@@ -21,9 +21,200 @@ async function api<T>(route: string, body: object = {}) {
 		throw Error(json.error?.message || "Không thể kết nối EmDash.");
 	return json.data;
 }
+type Recipient = { id: string; email: string };
+type Entry = {
+	id: number;
+	subscriber: string;
+	email: string;
+	subject: string | null;
+	created_at: string | null;
+	kind: "post" | "manual" | "welcome";
+	state: string;
+};
+function History({
+	recipient,
+	back,
+}: {
+	recipient: Recipient | null;
+	back: () => void;
+}) {
+	const [page, setPage] = useState(0);
+	const [result, set] = useState<{ rows: Entry[]; more: boolean }>();
+	const [error, fail] = useState("");
+	const [busy, lock] = useState(false);
+	useEffect(() => {
+		let active = true;
+		set(undefined);
+		fail("");
+		api<{ rows: Entry[]; more: boolean }>("history", {
+			id: recipient?.id,
+			offset: page * 50,
+		})
+			.then((data) => {
+				if (active) set(data);
+			})
+			.catch((e) => {
+				if (active) fail(e.message);
+			});
+		return () => {
+			active = false;
+		};
+	}, [recipient, page]);
+	async function clear(person: Recipient) {
+		if (
+			!confirm(
+				"Xóa toàn bộ lịch sử gửi của " +
+					person.email +
+					"? Người này vẫn nhận bản tin và hệ thống vẫn ngăn gửi trùng. Không thể hoàn tác.",
+			)
+		)
+			return;
+		lock(true);
+		fail("");
+		try {
+			await api("remove", { id: person.id, action: "history" });
+			set(
+				(old) =>
+					old && {
+						...old,
+						rows: old.rows.filter((r) => r.subscriber !== person.id),
+					},
+			);
+			setPage(0);
+		} catch (e) {
+			fail(String(e));
+		} finally {
+			lock(false);
+		}
+	}
+	return (
+		<div className="panel">
+			<header>
+				<b>{recipient ? recipient.email : "Tất cả người nhận"}</b>
+				<button onClick={back}>← Người đăng ký</button>
+			</header>
+			<p>
+				Giờ Việt Nam · “Đã gửi” nghĩa là dịch vụ gửi thư đã tiếp nhận. Thư vẫn
+				có thể bị trả lại sau đó.
+			</p>
+			{error && <p role="alert">{error}</p>}
+			{!result && !error && <p>Đang tải lịch sử…</p>}
+			{result && (
+				<>
+					<div style={{ overflowX: "auto" }}>
+						<table>
+							<thead>
+								<tr>
+									<th>Người nhận</th>
+									<th>Thư</th>
+									<th>Trạng thái</th>
+									<th>Thời gian</th>
+									<th>Thao tác</th>
+								</tr>
+							</thead>
+							<tbody>
+								{result.rows.map((r) => (
+									<tr key={r.id}>
+										<td>{r.email}</td>
+										<td className="mail-subject">
+											<b>{r.subject || "Không lưu tiêu đề"}</b>
+											<div>
+												{
+													{
+														post: "Bài viết",
+														manual: "Thư soạn tay",
+														welcome: "Xác nhận đăng ký",
+													}[r.kind]
+												}
+											</div>
+										</td>
+										<td>
+											{r.state === "sent" ? (
+												<span className="badge">Đã gửi</span>
+											) : r.state === "failed" ? (
+												<strong className="danger">Gửi lỗi</strong>
+											) : (
+												"Đang xử lý"
+											)}
+										</td>
+										<td>
+											{r.created_at
+												? new Date(
+														r.created_at.replace(" ", "T") + "Z",
+													).toLocaleString("vi-VN", {
+														timeZone: "Asia/Ho_Chi_Minh",
+														dateStyle: "short",
+														timeStyle: "short",
+													})
+												: "Không ghi nhận"}
+										</td>
+										<td>
+											<button
+												disabled={busy}
+												className="danger"
+												onClick={() =>
+													clear({ id: r.subscriber, email: r.email })
+												}
+											>
+												Xóa lịch sử người này
+											</button>
+										</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
+					{!result.rows.length && <p>Chưa có lịch sử gửi.</p>}
+					{(page > 0 || result.more) && (
+						<footer>
+							<button
+								disabled={busy || !page}
+								onClick={() => setPage(page - 1)}
+							>
+								Trang trước
+							</button>
+							Trang {page + 1}
+							<button
+								disabled={busy || !result.more}
+								onClick={() => setPage(page + 1)}
+							>
+								Trang sau
+							</button>
+						</footer>
+					)}
+				</>
+			)}
+		</div>
+	);
+}
 function Page({ compose = false }) {
 	const [data, set] = useState<Audience>();
 	const [error, fail] = useState("");
+	const [history, view] = useState<Recipient | null | undefined>(undefined);
+	const [deleting, lock] = useState(false);
+	async function remove(person: Recipient) {
+		if (
+			!confirm(
+				"Xóa " +
+					person.email +
+					" khỏi danh sách cùng toàn bộ lịch sử gửi? Người này sẽ không nhận bản tin tiếp theo. Không thể hoàn tác.",
+			)
+		)
+			return;
+		lock(true);
+		fail("");
+		try {
+			await api("remove", { id: person.id, action: "subscriber" });
+			set(
+				(old) =>
+					old && { ...old, rows: old.rows.filter((r) => r.id !== person.id) },
+			);
+		} catch (e) {
+			fail(String(e));
+		} finally {
+			lock(false);
+		}
+	}
 	const [query, search] = useState("");
 	const [filter, select] = useState("all");
 	useEffect(() => {
@@ -44,21 +235,35 @@ function Page({ compose = false }) {
 			<header>
 				<div>
 					<small>GÁC NHỎ CỦA TÙNG　 /　 BẢN TIN</small>
-					<h1>{compose ? "Soạn bản tin" : "Người đăng ký"}</h1>
+					<h1>
+						{compose
+							? "Soạn bản tin"
+							: history !== undefined
+								? "Lịch sử gửi email"
+								: "Người đăng ký"}
+					</h1>
 				</div>
-				<a
-					className="primary"
-					href={base + (compose ? "subscribers" : "compose")}
-				>
-					{compose ? "← Danh sách" : "+ Soạn bản tin"}
-				</a>
+				<div className="actions">
+					{!compose && history !== null && (
+						<button onClick={() => view(null)}>Lịch sử gửi email</button>
+					)}
+					<a
+						className="primary"
+						href={base + (compose ? "subscribers" : "compose")}
+					>
+						{compose ? "← Danh sách" : "+ Soạn bản tin"}
+					</a>
+				</div>
 			</header>
+			{error && <p role="alert">{error}</p>}
 			{!ready && (
 				<p role="alert">
 					Chưa kết nối dịch vụ email. Kiểm tra cấu hình Cloudflare Email.
 				</p>
 			)}
-			{compose ? (
+			{history !== undefined ? (
+				<History recipient={history} back={() => view(undefined)} />
+			) : compose ? (
 				<>
 					<Published count={active} ready={ready} />
 					<Compose count={active} ready={ready} />
@@ -99,6 +304,7 @@ function Page({ compose = false }) {
 										<th>Email</th>
 										<th>Trạng thái</th>
 										<th>Đăng ký (giờ Việt Nam)</th>
+										<th>Thao tác</th>
 									</tr>
 								</thead>
 								<tbody>
@@ -125,6 +331,18 @@ function Page({ compose = false }) {
 													dateStyle: "medium",
 													timeStyle: "short",
 												})}
+											</td>
+											<td>
+												<div className="actions">
+													<button onClick={() => view(r)}>Lịch sử</button>
+													<button
+														className="danger"
+														disabled={deleting}
+														onClick={() => remove(r)}
+													>
+														Xóa
+													</button>
+												</div>
 											</td>
 										</tr>
 									))}

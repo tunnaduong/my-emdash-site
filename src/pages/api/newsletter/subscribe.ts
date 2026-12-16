@@ -14,26 +14,34 @@ async function ensureTable(db: D1Database) {
 				token TEXT NOT NULL,
 				created_at TEXT NOT NULL DEFAULT (datetime('now')),
 				unsubscribed_at TEXT
-			)`
+			)`,
 		)
 		.run();
 }
 
-async function sendWelcomeEmail(email: string, token: string) {
+async function sendWelcomeEmail(email: string, token: string, id: string) {
 	const emailBinding = (env as unknown as Record<string, unknown>).EMAIL as
-		| { send?: (msg: unknown) => Promise<unknown> }
-		| undefined;
-	if (!emailBinding?.send) return;
+		{ send?: (msg: unknown) => Promise<unknown> } | undefined;
+	const mail = welcomeMail(token);
+	let state = "failed";
 
 	try {
+		if (!emailBinding?.send) throw Error("Email unavailable");
 		await emailBinding.send({
 			from: { email: "tung@9h30-zzz.blog", name: "Gác nhỏ của Tùng." },
 			to: email,
-			...welcomeMail(token),
+			...mail,
 		});
+		state = "sent";
 	} catch {
-		// Ignore email delivery errors so subscription still succeeds
+		console.warn("Newsletter welcome email failed");
 	}
+	await env.DB.prepare(
+		"INSERT INTO newsletter_history(subscriber,kind,subject,state,created_at) SELECT id,'welcome',?,?,datetime('now') FROM blog_newsletter_subscribers WHERE id=?",
+	)
+		.bind(mail.subject, state, id)
+		.run()
+		.catch(() => console.warn("Could not record welcome email"));
 }
 
 export const POST: APIRoute = async ({ request }) => {
@@ -44,14 +52,17 @@ export const POST: APIRoute = async ({ request }) => {
 
 	const body = await request.json().catch(() => null);
 	const rawEmail =
-		body && typeof body === "object" && "email" in body && typeof body.email === "string"
+		body &&
+		typeof body === "object" &&
+		"email" in body &&
+		typeof body.email === "string"
 			? body.email.trim().toLowerCase()
 			: "";
 
 	if (!rawEmail || rawEmail.length > 254 || !EMAIL_RE.test(rawEmail)) {
 		return Response.json(
 			{ error: "Vui lòng nhập địa chỉ email hợp lệ." },
-			{ status: 400 }
+			{ status: 400 },
 		);
 	}
 
@@ -59,7 +70,9 @@ export const POST: APIRoute = async ({ request }) => {
 	await ensureTable(db);
 
 	const existing = await db
-		.prepare("SELECT id, status, token FROM blog_newsletter_subscribers WHERE email = ?")
+		.prepare(
+			"SELECT id, status, token FROM blog_newsletter_subscribers WHERE email = ?",
+		)
 		.bind(rawEmail)
 		.first<{ id: string; status: string; token: string }>();
 
@@ -74,12 +87,12 @@ export const POST: APIRoute = async ({ request }) => {
 
 		await db
 			.prepare(
-				"UPDATE blog_newsletter_subscribers SET status = 'active', unsubscribed_at = NULL WHERE id = ?"
+				"UPDATE blog_newsletter_subscribers SET status = 'active', unsubscribed_at = NULL WHERE id = ?",
 			)
 			.bind(existing.id)
 			.run();
 
-		await sendWelcomeEmail(rawEmail, existing.token);
+		await sendWelcomeEmail(rawEmail, existing.token, existing.id);
 
 		return Response.json({
 			ok: true,
@@ -92,18 +105,19 @@ export const POST: APIRoute = async ({ request }) => {
 
 	await db
 		.prepare(
-			"INSERT INTO blog_newsletter_subscribers (id, email, status, token) VALUES (?, ?, 'active', ?)"
+			"INSERT INTO blog_newsletter_subscribers (id, email, status, token) VALUES (?, ?, 'active', ?)",
 		)
 		.bind(id, rawEmail, token)
 		.run();
 
-	await sendWelcomeEmail(rawEmail, token);
+	await sendWelcomeEmail(rawEmail, token, id);
 
 	return Response.json(
 		{
 			ok: true,
-			message: "Đăng ký thành công! Bạn sẽ nhận được email khi có bài viết mới.",
+			message:
+				"Đăng ký thành công! Bạn sẽ nhận được email khi có bài viết mới.",
 		},
-		{ status: 201 }
+		{ status: 201 },
 	);
 };

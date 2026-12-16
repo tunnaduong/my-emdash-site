@@ -42,13 +42,17 @@ async function deliver(
 	await DB.prepare(
 		"CREATE TABLE IF NOT EXISTS newsletter_delivery (campaign TEXT, subscriber TEXT, state TEXT, PRIMARY KEY(campaign,subscriber))",
 	).run();
+	const record = (id: string, state: string) =>
+		DB.prepare(
+			"INSERT INTO newsletter_history(subscriber,kind,subject,state,created_at) SELECT id,?,?,?,datetime('now') FROM blog_newsletter_subscribers WHERE id=?",
+		).bind(key.startsWith("sent:") ? "post" : "manual", subject, state, id);
 	let sent = 0,
 		failed = 0,
 		pending = 0;
 	for (const row of await subscribers()) {
 		if (row.status !== "active") continue;
 		const claim = await DB.prepare(
-			"INSERT OR IGNORE INTO newsletter_delivery VALUES (?,?,'sending')",
+			"INSERT OR IGNORE INTO newsletter_delivery SELECT ?,id,'sending' FROM blog_newsletter_subscribers WHERE id=? AND status='active'",
 		)
 			.bind(key, row.id)
 			.run();
@@ -58,7 +62,7 @@ async function deliver(
 			)
 				.bind(key, row.id)
 				.first("state");
-			if (prior !== "sent") pending++;
+			if (prior === "sending") pending++;
 			continue;
 		}
 		try {
@@ -69,19 +73,21 @@ async function deliver(
 			});
 		} catch (err) {
 			ctx.log.error("Newsletter delivery failed", { error: String(err) });
-			await DB.prepare(
-				"DELETE FROM newsletter_delivery WHERE campaign=? AND subscriber=?",
-			)
-				.bind(key, row.id)
-				.run();
+			await DB.batch([
+				DB.prepare(
+					"DELETE FROM newsletter_delivery WHERE campaign=? AND subscriber=?",
+				).bind(key, row.id),
+				record(row.id, "failed"),
+			]);
 			failed++;
 			continue;
 		}
-		await DB.prepare(
-			"UPDATE newsletter_delivery SET state='sent' WHERE campaign=? AND subscriber=?",
-		)
-			.bind(key, row.id)
-			.run();
+		await DB.batch([
+			DB.prepare(
+				"UPDATE newsletter_delivery SET state='sent' WHERE campaign=? AND subscriber=?",
+			).bind(key, row.id),
+			record(row.id, "sent"),
+		]);
 		sent++;
 	}
 	return { sent, failed, pending };
@@ -161,12 +167,73 @@ export function createPlugin() {
 				permission: "plugins:manage",
 				handler: async (ctx) => ({
 					ready: !!ctx.email,
-					rows: (await subscribers()).map(({ email, status, created_at }) => ({
-						email,
-						status,
-						created_at,
-					})),
+					rows: (await subscribers()).map(
+						({ id, email, status, created_at }) => ({
+							id,
+							email,
+							status,
+							created_at,
+						}),
+					),
 				}),
+			},
+			history: {
+				permission: "plugins:manage",
+				handler: async (ctx) => {
+					const {
+						env: { DB },
+					} = await import("cloudflare:workers");
+					const { id, offset = 0 } = ctx.input as {
+						id?: string;
+						offset?: number;
+					};
+					if (
+						!Number.isSafeInteger(offset) ||
+						offset < 0 ||
+						(id !== undefined && typeof id !== "string")
+					)
+						throw Error("Bộ lọc không hợp lệ.");
+					const { results } = await DB.prepare(
+						`SELECT h.id,h.subscriber,s.email,h.kind,h.subject,h.state,h.created_at
+ FROM newsletter_history h JOIN blog_newsletter_subscribers s ON s.id=h.subscriber
+ WHERE (? IS NULL OR h.subscriber=?) ORDER BY h.id DESC LIMIT 51 OFFSET ?`,
+					)
+						.bind(id ?? null, id ?? null, offset)
+						.all();
+					return { rows: results.slice(0, 50), more: results.length > 50 };
+				},
+			},
+			remove: {
+				permission: "plugins:manage",
+				handler: async (ctx) => {
+					const { id, action } = ctx.input as { id: string; action: string };
+					if (
+						ctx.request.method !== "POST" ||
+						typeof id !== "string" ||
+						!id ||
+						!["history", "subscriber"].includes(action)
+					)
+						throw Error("Yêu cầu không hợp lệ.");
+					const {
+						env: { DB },
+					} = await import("cloudflare:workers");
+					const statements = [
+						DB.prepare(
+							"DELETE FROM newsletter_history WHERE subscriber=?",
+						).bind(id),
+					];
+					if (action === "subscriber")
+						statements.push(
+							DB.prepare(
+								"DELETE FROM newsletter_delivery WHERE subscriber=?",
+							).bind(id),
+							DB.prepare(
+								"DELETE FROM blog_newsletter_subscribers WHERE id=?",
+							).bind(id),
+						);
+					await DB.batch(statements);
+					return { ok: true };
+				},
 			},
 			published: {
 				permission: "plugins:manage",

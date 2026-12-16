@@ -184,3 +184,30 @@
 .nl .toolbar input[hidden] {
 	display: none;
 }
+.nl .actions {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	align-items: center;
+}
+.nl td button {
+	padding: 7px 10px;
+	font-size: 13px;
+}
+.nl .danger {
+	color: light-dark(#ad2424, #ff9797);
+}
+.nl button.danger:hover {
+	color: #961919;
+	background: #ffeded;
+}
+.nl .mail-subject {
+	white-space: normal;
+	min-width: 165px;
+	overflow-wrap: anywhere;
+}
+.nl .mail-subject div {
+	font-size: 12px;
+	opacity: 0.7;
+	margin-top: 5px;
+}
