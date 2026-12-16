@@ -17,64 +17,79 @@ export function createPlugin() {
 	},
 	routes: {
 		admin: async () => {
-			const { env } = await import("cloudflare:workers");
-			const db = env.DB;
-			const tableExists = await db
-				.prepare(
-					"SELECT name FROM sqlite_master WHERE type='table' AND name='blog_newsletter_subscribers'"
-				)
-				.first();
+			try {
+				const { env } = await import("cloudflare:workers");
+				const db = env.DB;
+				const tableExists = await db
+					.prepare(
+						"SELECT name FROM sqlite_master WHERE type='table' AND name='blog_newsletter_subscribers'"
+					)
+					.first();
 
-			if (!tableExists) {
+				if (!tableExists) {
+					return {
+						blocks: [
+							{ type: "header", text: "Danh sách người đăng ký email" },
+							{
+								type: "section",
+								text: "Chưa có ai đăng ký nhận tin qua email.",
+							},
+						],
+					};
+				}
+
+				const { results } = await db
+					.prepare(
+						"SELECT email, status, created_at FROM blog_newsletter_subscribers ORDER BY created_at DESC LIMIT 200"
+					)
+					.all<{ email: string; status: string; created_at: string }>();
+
+				const activeCount = results.filter((r) => r.status === "active").length;
+
+				if (!results.length) {
+					return {
+						blocks: [
+							{ type: "header", text: "Danh sách người đăng ký email" },
+							{
+								type: "section",
+								text: "Chưa có ai đăng ký nhận tin qua email.",
+							},
+						],
+					};
+				}
+
+				const listLines = results
+					.map(
+						(r, i) =>
+							`${i + 1}. **${r.email}** — ${r.status === "active" ? "Đang hoạt động" : "Đã huỷ"} (${r.created_at})`
+					)
+					.join("\n");
+
 				return {
 					blocks: [
 						{ type: "header", text: "Danh sách người đăng ký email" },
 						{
 							type: "section",
-							text: "Chưa có ai đăng ký nhận tin qua email.",
+							text: `Tổng số: **${results.length}** người đăng ký (**${activeCount}** đang hoạt động).`,
+						},
+						{ type: "divider" },
+						{
+							type: "section",
+							text: listLines,
 						},
 					],
 				};
-			}
-
-			const { results } = await db
-				.prepare(
-					"SELECT email, status, created_at FROM blog_newsletter_subscribers ORDER BY created_at DESC LIMIT 200"
-				)
-				.all<{ email: string; status: string; created_at: string }>();
-
-			const activeCount = results.filter((r) => r.status === "active").length;
-
-			if (!results.length) {
+			} catch (err) {
 				return {
 					blocks: [
 						{ type: "header", text: "Danh sách người đăng ký email" },
 						{
 							type: "section",
-							text: "Chưa có ai đăng ký nhận tin qua email.",
+							text: `Không thể tải danh sách: ${err instanceof Error ? err.message : String(err)}`,
 						},
 					],
 				};
 			}
-
-			return {
-				blocks: [
-					{ type: "header", text: "Danh sách người đăng ký email" },
-					{
-						type: "section",
-						text: `Tổng số: **${results.length}** người đăng ký (**${activeCount}** đang hoạt động).`,
-					},
-					{
-						type: "table",
-						columns: ["Email", "Trạng thái", "Ngày đăng ký"],
-						rows: results.map((r) => [
-							r.email,
-							r.status === "active" ? "Đang hoạt động" : "Đã huỷ",
-							r.created_at,
-						]),
-					},
-				],
-			};
 		},
 	},
 	hooks: {
