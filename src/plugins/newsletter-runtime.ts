@@ -27,7 +27,7 @@ export function createPlugin() {
 					.first();
 
 				if (!tableExists) {
-					return {
+					return Response.json({
 						blocks: [
 							{ type: "header", text: "Danh sách người đăng ký email" },
 							{
@@ -35,7 +35,7 @@ export function createPlugin() {
 								text: "Chưa có ai đăng ký nhận tin qua email.",
 							},
 						],
-					};
+					});
 				}
 
 				const { results } = await db
@@ -47,7 +47,7 @@ export function createPlugin() {
 				const activeCount = results.filter((r) => r.status === "active").length;
 
 				if (!results.length) {
-					return {
+					return Response.json({
 						blocks: [
 							{ type: "header", text: "Danh sách người đăng ký email" },
 							{
@@ -55,7 +55,7 @@ export function createPlugin() {
 								text: "Chưa có ai đăng ký nhận tin qua email.",
 							},
 						],
-					};
+					});
 				}
 
 				const listLines = results
@@ -65,7 +65,7 @@ export function createPlugin() {
 					)
 					.join("\n");
 
-				return {
+				return Response.json({
 					blocks: [
 						{ type: "header", text: "Danh sách người đăng ký email" },
 						{
@@ -78,9 +78,9 @@ export function createPlugin() {
 							text: listLines,
 						},
 					],
-				};
+				});
 			} catch (err) {
-				return {
+				return Response.json({
 					blocks: [
 						{ type: "header", text: "Danh sách người đăng ký email" },
 						{
@@ -88,7 +88,7 @@ export function createPlugin() {
 							text: `Không thể tải danh sách: ${err instanceof Error ? err.message : String(err)}`,
 						},
 					],
-				};
+				});
 			}
 		},
 	},
