@@ -9,8 +9,9 @@ import {
   EmDashBodyEnd,
 } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
+import { matchInternalMediaKey } from "emdash/media/image-endpoint";
 import LiveSearch from "emdash/ui/search";
-import { Font } from "astro:assets";
+import { Font, getImage } from "astro:assets";
 import { getSiteLocale } from "../utils/locale";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 import "../styles/tokens.css";
@@ -65,6 +66,37 @@ const fullTitle = titleIncludesSiteName ? title : `${title} — ${siteTitle}`;
 const menu = menuResult.data;
 const menuItems = menu?.items ?? [];
 
+// The original EmDash file lives under /_emdash/, which crawlers may skip.
+// Use Astro's public image endpoint for the site fallback, preserving its crop.
+async function getDefaultShareImage() {
+  const media = settingsResult.data.seo?.defaultOgImage;
+  if (!media?.url || !media.width || !media.height) return;
+  if (!matchInternalMediaKey(media.url)) return;
+
+  const siteUrl = settingsResult.data.url;
+  const site = siteUrl && URL.canParse(siteUrl) ? new URL(siteUrl) : Astro.url;
+  const source = new URL(media.url, site);
+  if (source.origin !== site.origin) return;
+
+  const scale = Math.min(1, 1200 / Math.max(media.width, media.height));
+  const width = Math.max(1, Math.round(media.width * scale));
+  const height = Math.max(1, Math.round(media.height * scale));
+  const { src } = await getImage({
+    src: source.href,
+    width,
+    height,
+    format: "jpeg",
+    layout: "none",
+    fit: "cover",
+    position: "center",
+  });
+  if (src === source.href) return;
+  return { url: new URL(src, site).href, width, height };
+}
+
+const defaultShareImage = image ? undefined : await getDefaultShareImage();
+const shareImage = image || defaultShareImage?.url;
+
 // Build public page context for plugin contributions
 // SEO data is passed here and rendered securely by EmDashHead
 const pageCtx = createPublicPageContext({
@@ -75,9 +107,9 @@ const pageCtx = createPublicPageContext({
   pageTitle: pageTitle ?? title,
   description,
   canonical,
-  image,
+  image: shareImage,
   content,
-  seo: { ogImage: image, robots },
+  seo: { ogImage: shareImage, robots },
   articleMeta: { publishedTime, modifiedTime, author },
   siteName: siteTitle,
 });
@@ -119,6 +151,14 @@ const year = new Date().getFullYear();
     <Font cssVariable="--font-mono" />
     <title>{fullTitle}</title>
     <EmDashHead page={pageCtx} />
+    {/* EmDash can override the image on content pages from the entry's SEO panel. */}
+    {defaultShareImage && !content && (
+      <>
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content={String(defaultShareImage.width)} />
+        <meta property="og:image:height" content={String(defaultShareImage.height)} />
+      </>
+    )}
     <link
       rel="alternate"
       type="application/rss+xml"

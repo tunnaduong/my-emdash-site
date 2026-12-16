@@ -63,7 +63,11 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 }));
 ---
 
-<Base title={siteTitle} description={siteTagline}>
+<Base
+	title={siteTitle}
+	description={siteTagline}
+	canonical={new URL("/", settings.url || Astro.url).href}
+>
 	<header class="band intro">
 		<div class="frame home-intro">
 			<div>
