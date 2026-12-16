@@ -16,7 +16,8 @@ export function createPlugin() {
 		],
 	},
 	routes: {
-		admin: async () => {
+		admin: {
+			handler: async () => {
 			try {
 				const { env } = await import("cloudflare:workers");
 				const db = env.DB;
@@ -27,7 +28,7 @@ export function createPlugin() {
 					.first();
 
 				if (!tableExists) {
-					return Response.json({
+					return {
 						blocks: [
 							{ type: "header", text: "Danh sách người đăng ký email" },
 							{
@@ -35,7 +36,7 @@ export function createPlugin() {
 								text: "Chưa có ai đăng ký nhận tin qua email.",
 							},
 						],
-					});
+					};
 				}
 
 				const { results } = await db
@@ -47,7 +48,7 @@ export function createPlugin() {
 				const activeCount = results.filter((r) => r.status === "active").length;
 
 				if (!results.length) {
-					return Response.json({
+					return {
 						blocks: [
 							{ type: "header", text: "Danh sách người đăng ký email" },
 							{
@@ -55,7 +56,7 @@ export function createPlugin() {
 								text: "Chưa có ai đăng ký nhận tin qua email.",
 							},
 						],
-					});
+					};
 				}
 
 				const listLines = results
@@ -65,7 +66,7 @@ export function createPlugin() {
 					)
 					.join("\n");
 
-				return Response.json({
+				return {
 					blocks: [
 						{ type: "header", text: "Danh sách người đăng ký email" },
 						{
@@ -78,9 +79,9 @@ export function createPlugin() {
 							text: listLines,
 						},
 					],
-				});
+				};
 			} catch (err) {
-				return Response.json({
+				return {
 					blocks: [
 						{ type: "header", text: "Danh sách người đăng ký email" },
 						{
@@ -88,8 +89,9 @@ export function createPlugin() {
 							text: `Không thể tải danh sách: ${err instanceof Error ? err.message : String(err)}`,
 						},
 					],
-				});
+				};
 			}
+			},
 		},
 	},
 	hooks: {
