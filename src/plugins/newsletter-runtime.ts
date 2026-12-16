@@ -3,7 +3,7 @@ import {
 	portableTextToProsemirror,
 	type PluginContext,
 } from "emdash";
-import { site, escapeHtml, envelope, renderMail } from "./newsletter-mail";
+import { site, articleBody, envelope, renderMail } from "./newsletter-mail";
 
 async function subscribers() {
 	const {
@@ -134,17 +134,12 @@ async function sendPost(
 	if (src)
 		doc.content?.unshift({ type: "image", attrs: { src, alt: cover?.alt } });
 	const article = renderMail(doc, true);
-	const result = await deliver(ctx, key, title, {
-		text: title + "\n\n" + article.text + "\n\n" + url,
-		html:
-			'<h1 style="font-size:28px;line-height:1.25;letter-spacing:-.7px">' +
-			escapeHtml(title) +
-			"</h1>" +
-			article.html +
-			'<p style="margin-top:32px"><a style="color:#171717" href="' +
-			escapeHtml(url) +
-			'">Xem bài trên blog →</a></p>',
-	});
+	const result = await deliver(
+		ctx,
+		key,
+		title,
+		articleBody(title, article, url, "Xem bài trên blog"),
+	);
 	if (!result.failed && !result.pending) await ctx.kv.set(key, "1");
 	return result;
 }

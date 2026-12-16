@@ -118,3 +118,52 @@ export function envelope(body: { html: string; text: string }, token: string) {
 		text: "Gác nhỏ của Tùng.\n\n" + body.text + "\n\nHủy đăng ký: " + url,
 	};
 }
+
+export function articleBody(
+	title: string,
+	body: { html: string; text: string },
+	url: string,
+	label: string,
+) {
+	return {
+		text: title + "\n\n" + body.text + "\n\n" + url,
+		html: `<h1 style="font-size:28px;line-height:1.25;letter-spacing:-.7px">${escapeHtml(title)}</h1>${body.html}<p style="margin-top:32px"><a style="color:#171717" href="${escapeHtml(url)}">${escapeHtml(label)} →</a></p>`,
+	};
+}
+
+export function welcomeMail(token: string) {
+	const subject = "Bạn đã đăng ký nhận thư thành công!";
+	const paragraphs = [
+		"Chào bạn,",
+		"Cảm ơn bạn đã ghé Gác nhỏ của Tùng và để lại địa chỉ email. Mình rất vui vì từ giờ có thêm bạn đọc những câu chuyện mình viết.",
+		"Mỗi khi có bài mới, mình sẽ gửi trọn bài vào hộp thư của bạn. Trong lúc chờ lá thư tiếp theo, mời bạn ghé đọc vài bài cũ nhé.",
+		"Hẹn gặp lại bạn trong thư tới,",
+		"Tùng",
+	];
+	const body = renderMail(
+		{
+			type: "doc",
+			content: [
+				{
+					type: "image",
+					attrs: {
+						src: "/images/bia/cuoi-nam.webp",
+						alt: "Bên cuốn sổ lúc hoàng hôn",
+					},
+				},
+				...paragraphs.map((text) => ({
+					type: "paragraph",
+					content: [{ type: "text", text }],
+				})),
+			],
+		},
+		true,
+	);
+	return {
+		subject,
+		...envelope(
+			articleBody(subject, body, site + "/posts", "Đọc các bài viết"),
+			token,
+		),
+	};
+}

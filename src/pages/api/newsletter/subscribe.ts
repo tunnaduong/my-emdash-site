@@ -1,4 +1,4 @@
-import { envelope } from "../../../plugins/newsletter-mail";
+import { welcomeMail } from "../../../plugins/newsletter-mail";
 import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
 
@@ -25,13 +25,11 @@ async function sendWelcomeEmail(email: string, token: string) {
 		| undefined;
 	if (!emailBinding?.send) return;
 
-	const welcome = "Cảm ơn bạn đã đăng ký! Từ giờ, mỗi khi có bài mới, mình sẽ gửi toàn bộ bài viết đến hộp thư của bạn.";
 	try {
 		await emailBinding.send({
 			from: { email: "tung@9h30-zzz.blog", name: "Gác nhỏ của Tùng." },
 			to: email,
-			subject: "Chào mừng bạn đến với Gác nhỏ của Tùng.",
-			...envelope({ html: "<p>" + welcome + "</p>", text: welcome }, token),
+			...welcomeMail(token),
 		});
 	} catch {
 		// Ignore email delivery errors so subscription still succeeds
