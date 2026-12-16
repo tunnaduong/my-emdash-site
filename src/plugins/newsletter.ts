@@ -1,7 +1,5 @@
-import { definePlugin } from "emdash/plugin";
-
 export function newsletterPlugin() {
-	return definePlugin({
+	return {
 		id: "blog-newsletter",
 		name: "Blog Newsletter",
 		capabilities: ["content:read", "email:send"],
@@ -154,5 +152,5 @@ export function newsletterPlugin() {
 				await ctx.kv.set(sentKey, "1");
 			},
 		},
-	});
+	};
 }
