@@ -1,4 +1,5 @@
-export default {
+export function createPlugin() {
+	return {
 	id: "blog-newsletter",
 	name: "Blog Newsletter",
 	capabilities: ["content:read", "email:send"],
@@ -162,4 +163,5 @@ export default {
 			await ctx.kv.set(sentKey, "1");
 		},
 	},
-};
+	};
+}
