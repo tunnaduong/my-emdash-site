@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import NewsletterForm from "../components/NewsletterForm.astro";
+---
+
+<Base
+	title="Đăng ký nhận tin"
+	description="Đăng ký nhận thông báo bài viết mới qua email từ Gác nhỏ của Tùng."
+>
+	<section class="band section">
+		<div class="frame">
+			<div class="signup-wrap">
+				<NewsletterForm
+					title="Đăng ký nhận bài viết mới qua email"
+					description="Mỗi khi có bài viết mới, mình sẽ gửi thông báo ngắn gọn đến hộp thư của bạn. Không spam, huỷ đăng ký bất cứ lúc nào."
+				/>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.signup-wrap {
+		padding: 32px 0;
+	}
+</style>
