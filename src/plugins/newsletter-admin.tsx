@@ -202,7 +202,7 @@ function Published({ count, ready }: { count: number; ready: boolean }) {
 				Gửi bài đã đăng
 			</summary>
 			<p>
-				Gửi tiêu đề, mô tả và liên kết bài viết. Các thư gửi từ phiên bản cũ có
+				Gửi toàn bộ nội dung và liên kết bài viết. Các thư gửi từ phiên bản cũ có
 				thể chưa có lịch sử.
 			</p>
 			<header>

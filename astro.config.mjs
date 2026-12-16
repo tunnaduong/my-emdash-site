@@ -41,7 +41,7 @@ export default defineConfig({
 		emdash({
 			plugins: [
 				cloudflareEmail({
-					from: { email: "noreply@9h30-zzz.blog", name: "Gác nhỏ của Tùng." },
+					from: { email: "tung@9h30-zzz.blog", name: "Gác nhỏ của Tùng." },
 					replyTo: "contact@tunnaduong.com",
 				}),
 				newsletterPlugin(),

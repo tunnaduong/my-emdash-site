@@ -26,29 +26,55 @@ const marks: Record<string, string> = {
 	code: "code",
 };
 
-export function renderMail(doc: JSONContent) {
-	if (doc?.type !== "doc" || JSON.stringify(doc).length > 80000)
+export function renderMail(doc: JSONContent, article = false) {
+	if (doc?.type !== "doc" || (!article && JSON.stringify(doc).length > 80000))
 		throw Error("Nội dung không hợp lệ hoặc quá dài.");
 	let text = "";
 	function visit(node: JSONContent, depth = 0): string {
 		if (depth > 24) throw Error("Quá nhiều cấp danh sách.");
+		if (article && node.type === "image") {
+			const src = String(node.attrs?.src || "");
+			if (!src) return "";
+			const url = new URL(src, site);
+			if (!["http:", "https:"].includes(url.protocol)) return "";
+			const caption = String(node.attrs?.caption || "");
+			const alt = String(node.attrs?.alt || "");
+			text += "\n" + (caption || alt) + " " + url.href + "\n";
+			return (
+				'<img style="display:block;width:100%;height:auto;margin:20px 0" src="' +
+				escapeHtml(url.href) +
+				'" alt="' +
+				escapeHtml(alt) +
+				'">' +
+				(caption
+					? '<p style="font-size:14px;color:#666">' +
+						escapeHtml(caption) +
+						"</p>"
+					: "")
+			);
+		}
 		if (node.type === "text") {
 			const raw = node.text ?? "";
 			text += raw;
 			let html = escapeHtml(raw);
 			for (const m of node.marks ?? []) {
 				if (m.type === "link") {
-					const href = new URL(m.attrs?.href);
+					const href = new URL(m.attrs?.href, site);
 					if (!["https:", "http:", "mailto:"].includes(href.protocol))
 						throw Error("Liên kết không hợp lệ.");
-					html = '<a href="' + escapeHtml(href.href) + '">' + html + "</a>";
+					html =
+						'<a style="color:#171717;text-decoration:underline" href="' +
+						escapeHtml(href.href) +
+						'">' +
+						html +
+						"</a>";
 					text += " (" + href.href + ")";
 				} else if (Object.hasOwn(marks, m.type)) {
 					const tag = marks[m.type];
 					html = "<" + tag + ">" + html + "</" + tag + ">";
 				}
 			}
-			return html;
+			return html.replaceAll("\n", "<br>");
 		}
 		if (node.type === "hardBreak" || node.type === "horizontalRule") {
 			text += "\n";
@@ -59,7 +85,16 @@ export function renderMail(doc: JSONContent) {
 		if (node.type === "doc") return inner;
 		if (!node.type || !Object.hasOwn(tags, node.type))
 			throw Error("Định dạng chưa hỗ trợ.");
-		const tag = tags[node.type];
+		const tag =
+			node.type === "heading" && [2, 3, 4, 5, 6].includes(node.attrs?.level)
+				? "h" + node.attrs?.level
+				: tags[node.type];
+		if (tag === "blockquote")
+			return (
+				'<blockquote style="margin:20px 0;border-left:3px solid #171717;padding-left:18px">' +
+				inner +
+				"</blockquote>"
+			);
 		text += "\n";
 		return "<" + tag + ">" + inner + "</" + tag + ">";
 	}
@@ -70,13 +105,16 @@ export function renderMail(doc: JSONContent) {
 export function envelope(body: { html: string; text: string }, token: string) {
 	const url =
 		site + "/newsletter/unsubscribe?token=" + encodeURIComponent(token);
+	const logo =
+		site +
+		"/_emdash/api/media/file/01M9Y4P8NBRBRCBE0B5WS787YF.01M9Y4P8SZC6NXRPTWF8XXH64D.png";
 	return {
-		html:
-			'<div style="max-width:600px;margin:auto;font:16px/1.7 Arial;color:#213331;background:white;padding:24px"><strong style="color:#087565">Gác nhỏ của Tùng.</strong>' +
-			body.html +
-			'<hr><small>Bạn đã đăng ký nhận bản tin · <a href="' +
-			url +
-			'">Hủy đăng ký</a></small></div>',
-		text: body.text + "\n\nHủy đăng ký: " + url,
+		html: `<div lang="vi" style="background:#fafafa;color:#171717;padding:16px 0">
+<div style="max-width:640px;margin:auto;background:#fff;border:1px solid #e5e5e5;font:16px/1.75 Inter,Arial,sans-serif;overflow-wrap:anywhere">
+<div style="padding:22px 24px;border-bottom:1px solid #e5e5e5">
+<a href="${site}" style="font-size:19px;font-weight:700;letter-spacing:-.6px;color:#171717;text-decoration:none"><img src="${logo}" alt="" width="32" height="32" style="vertical-align:middle;margin-right:10px">Gác nhỏ của Tùng.</a></div>
+<div style="padding:12px 24px 24px">${body.html}</div>
+<div style="padding:18px 24px;border-top:1px solid #e5e5e5;font-size:13px;color:#666">Bạn đã đăng ký nhận thư từ Gác nhỏ của Tùng. · <a style="color:#171717" href="${url}">Hủy đăng ký</a></div></div></div>`,
+		text: "Gác nhỏ của Tùng.\n\n" + body.text + "\n\nHủy đăng ký: " + url,
 	};
 }

@@ -1,4 +1,8 @@
-import { definePlugin, type PluginContext } from "emdash";
+import {
+	definePlugin,
+	portableTextToProsemirror,
+	type PluginContext,
+} from "emdash";
 import { site, escapeHtml, envelope, renderMail } from "./newsletter-mail";
 
 async function subscribers() {
@@ -90,23 +94,56 @@ async function sendPost(
 ) {
 	const key = "sent:" + content.id;
 	if (!manual && (await ctx.kv.get(key))) return;
-	const data = content.data as Record<string, unknown>;
+	const data = (content.data ?? {}) as Record<string, unknown>;
 	const title = String(data?.title || "Bài viết mới").replace(/[\r\n]/g, " ");
-	const excerpt = String(data?.excerpt || "");
 	const url = new URL(
 		"/posts/" + encodeURIComponent(String(content.slug)),
 		site,
 	).href;
+	const blocks =
+		typeof data.content === "string" ? JSON.parse(data.content) : data.content;
+	if (!Array.isArray(blocks) || !blocks.length)
+		throw Error("Bài viết chưa có nội dung.");
+	const converted = portableTextToProsemirror(
+		blocks.map((block) => {
+			if (block._type !== "embed") return block;
+			return {
+				_type: "block",
+				style: "normal",
+				markDefs: [{ _type: "link", _key: "media", href: block.url || url }],
+				children: [
+					{
+						_type: "span",
+						marks: ["media"],
+						text:
+							block.provider === "youtube"
+								? "Xem video trên YouTube"
+								: "Xem nội dung nhúng",
+					},
+				],
+			};
+		}),
+	);
+	const doc = converted as Parameters<typeof renderMail>[0];
+	const cover = data.featured_image as
+		{ src?: string; alt?: string; meta?: { storageKey?: string } } | undefined;
+	const src =
+		cover?.src ||
+		(cover?.meta?.storageKey &&
+			"/_emdash/api/media/file/" + cover.meta.storageKey);
+	if (src)
+		doc.content?.unshift({ type: "image", attrs: { src, alt: cover?.alt } });
+	const article = renderMail(doc, true);
 	const result = await deliver(ctx, key, title, {
-		text: title + "\n" + excerpt + "\n" + url,
+		text: title + "\n\n" + article.text + "\n\n" + url,
 		html:
-			"<h1>" +
+			'<h1 style="font-size:28px;line-height:1.25;letter-spacing:-.7px">' +
 			escapeHtml(title) +
-			"</h1><p>" +
-			escapeHtml(excerpt) +
-			'</p><a href="' +
-			url +
-			'">Đọc bài viết →</a>',
+			"</h1>" +
+			article.html +
+			'<p style="margin-top:32px"><a style="color:#171717" href="' +
+			escapeHtml(url) +
+			'">Xem bài trên blog →</a></p>',
 	});
 	if (!result.failed && !result.pending) await ctx.kv.set(key, "1");
 	return result;

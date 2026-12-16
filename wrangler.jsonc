@@ -10,7 +10,7 @@
   "compatibility_date": "2026-02-24",
   "compatibility_flags": ["nodejs_compat"],
   "send_email": [
-    { "name": "EMAIL", "allowed_sender_addresses": ["noreply@9h30-zzz.blog"] }
+    { "name": "EMAIL", "allowed_sender_addresses": ["tung@9h30-zzz.blog"] }
   ],
   "d1_databases": [
     {

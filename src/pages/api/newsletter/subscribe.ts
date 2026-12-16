@@ -1,3 +1,4 @@
+import { envelope } from "../../../plugins/newsletter-mail";
 import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
 
@@ -18,34 +19,26 @@ async function ensureTable(db: D1Database) {
 		.run();
 }
 
-async function sendWelcomeEmail(email: string, origin: string, token: string) {
+async function sendWelcomeEmail(email: string, token: string) {
 	const emailBinding = (env as unknown as Record<string, unknown>).EMAIL as
 		| { send?: (msg: unknown) => Promise<unknown> }
 		| undefined;
 	if (!emailBinding?.send) return;
 
-	const unsubscribeUrl = `${origin}/newsletter/unsubscribe?token=${encodeURIComponent(token)}`;
+	const welcome = "Cảm ơn bạn đã đăng ký! Từ giờ, mỗi khi có bài mới, mình sẽ gửi toàn bộ bài viết đến hộp thư của bạn.";
 	try {
 		await emailBinding.send({
-			from: { email: "noreply@9h30-zzz.blog", name: "Gác nhỏ của Tùng." },
+			from: { email: "tung@9h30-zzz.blog", name: "Gác nhỏ của Tùng." },
 			to: email,
 			subject: "Chào mừng bạn đến với Gác nhỏ của Tùng.",
-			html: `
-				<div style="font-family: sans-serif; max-width: 560px; margin: 0 auto; color: #18181b; line-height: 1.6;">
-					<h2 style="font-size: 20px; margin-bottom: 12px;">Cảm ơn bạn đã đăng ký nhận bài viết mới!</h2>
-					<p>Mỗi khi có bài viết mới trên <strong>Gác nhỏ của Tùng.</strong>, mình sẽ gửi thông báo ngắn gọn đến hộp thư của bạn.</p>
-					<p style="margin-top: 24px; font-size: 13px; color: #71717a;">
-						Nếu bạn không muốn nhận email nữa, bạn có thể <a href="${unsubscribeUrl}" style="color: #18181b;">huỷ đăng ký tại đây</a>.
-					</p>
-				</div>
-			`.trim(),
+			...envelope({ html: "<p>" + welcome + "</p>", text: welcome }, token),
 		});
 	} catch {
 		// Ignore email delivery errors so subscription still succeeds
 	}
 }
 
-export const POST: APIRoute = async ({ request, url }) => {
+export const POST: APIRoute = async ({ request }) => {
 	const contentType = request.headers.get("Content-Type") ?? "";
 	if (!contentType.includes("application/json")) {
 		return Response.json({ error: "Yêu cầu không hợp lệ." }, { status: 400 });
@@ -88,7 +81,7 @@ export const POST: APIRoute = async ({ request, url }) => {
 			.bind(existing.id)
 			.run();
 
-		await sendWelcomeEmail(rawEmail, url.origin, existing.token);
+		await sendWelcomeEmail(rawEmail, existing.token);
 
 		return Response.json({
 			ok: true,
@@ -106,7 +99,7 @@ export const POST: APIRoute = async ({ request, url }) => {
 		.bind(id, rawEmail, token)
 		.run();
 
-	await sendWelcomeEmail(rawEmail, url.origin, token);
+	await sendWelcomeEmail(rawEmail, token);
 
 	return Response.json(
 		{

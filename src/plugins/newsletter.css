@@ -39,11 +39,11 @@
 	text-decoration: none;
 }
 .nl :is(button:hover, button[aria-pressed="true"], .badge, .avatar) {
-	background: #dcf5ed;
-	color: #086451;
+	background: #ededed;
+	color: #171717;
 }
 .nl :is(.primary, .metrics button[aria-pressed="true"]) {
-	background: #096754;
+	background: #171717;
 	color: white;
 }
 .nl button:disabled {
@@ -144,7 +144,7 @@
 	padding-left: 24px;
 }
 .nl .tiptap blockquote {
-	border-left: 3px solid #269980;
+	border-left: 3px solid #737373;
 	padding-left: 16px;
 }
 .nl .tiptap a {
