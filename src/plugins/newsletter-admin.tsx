@@ -25,6 +25,7 @@ type Recipient = { id: string; email: string };
 type Entry = {
 	id: number;
 	subscriber: string;
+	retryable: number;
 	email: string;
 	subject: string | null;
 	created_at: string | null;
@@ -38,6 +39,8 @@ function History({
 	recipient: Recipient | null;
 	back: () => void;
 }) {
+	const [revision, refresh] = useState(0);
+	const [notice, notify] = useState("");
 	const [page, setPage] = useState(0);
 	const [result, set] = useState<{ rows: Entry[]; more: boolean }>();
 	const [error, fail] = useState("");
@@ -59,7 +62,28 @@ function History({
 		return () => {
 			active = false;
 		};
-	}, [recipient, page]);
+	}, [recipient, page, revision]);
+	async function retry(row: Entry) {
+		if (!confirm("Gửi lại thư xác nhận tới " + row.email + "?")) return;
+		lock(true);
+		notify("");
+		try {
+			const result = await api<{ state: string }>("retrywelcome", {
+				id: row.id,
+			});
+			notify(
+				result.state === "sent"
+					? "Dịch vụ đã tiếp nhận thư xác nhận."
+					: "Gửi lại thất bại. Kiểm tra cài đặt SMTP.",
+			);
+			setPage(0);
+			refresh((n) => n + 1);
+		} catch (e) {
+			fail(String(e));
+		} finally {
+			lock(false);
+		}
+	}
 	async function clear(person: Recipient) {
 		if (
 			!confirm(
@@ -97,6 +121,7 @@ function History({
 				Giờ Việt Nam · “Đã gửi” nghĩa là dịch vụ gửi thư đã tiếp nhận. Thư vẫn
 				có thể bị trả lại sau đó.
 			</p>
+			{notice && <p role="status">{notice}</p>}
 			{error && <p role="alert">{error}</p>}
 			{!result && !error && <p>Đang tải lịch sử…</p>}
 			{result && (
@@ -149,6 +174,11 @@ function History({
 												: "Không ghi nhận"}
 										</td>
 										<td>
+											{r.retryable === 1 && (
+												<button disabled={busy} onClick={() => retry(r)}>
+													Gửi lại xác nhận
+												</button>
+											)}
 											<button
 												disabled={busy}
 												className="danger"

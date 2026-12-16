@@ -19,19 +19,19 @@ async function ensureTable(db: D1Database) {
 		.run();
 }
 
-async function sendWelcomeEmail(email: string, token: string, id: string) {
-	const emailBinding = (env as unknown as Record<string, unknown>).EMAIL as
-		{ send?: (msg: unknown) => Promise<unknown> } | undefined;
+async function sendWelcomeEmail(
+	email: string,
+	token: string,
+	id: string,
+	locals: App.Locals,
+) {
+	const pipeline = locals.emdash?.email;
 	const mail = welcomeMail(token);
 	let state = "failed";
 
 	try {
-		if (!emailBinding?.send) throw Error("Email unavailable");
-		await emailBinding.send({
-			from: { email: "tung@9h30-zzz.blog", name: "Gác nhỏ của Tùng." },
-			to: email,
-			...mail,
-		});
+		if (!pipeline?.isAvailable()) throw Error("Email unavailable");
+		await pipeline.send({ to: email, ...mail }, "blog-newsletter");
 		state = "sent";
 	} catch {
 		console.warn("Newsletter welcome email failed");
@@ -44,7 +44,7 @@ async function sendWelcomeEmail(email: string, token: string, id: string) {
 		.catch(() => console.warn("Could not record welcome email"));
 }
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, locals }) => {
 	const contentType = request.headers.get("Content-Type") ?? "";
 	if (!contentType.includes("application/json")) {
 		return Response.json({ error: "Yêu cầu không hợp lệ." }, { status: 400 });
@@ -92,7 +92,7 @@ export const POST: APIRoute = async ({ request }) => {
 			.bind(existing.id)
 			.run();
 
-		await sendWelcomeEmail(rawEmail, existing.token, existing.id);
+		await sendWelcomeEmail(rawEmail, existing.token, existing.id, locals);
 
 		return Response.json({
 			ok: true,
@@ -110,7 +110,7 @@ export const POST: APIRoute = async ({ request }) => {
 		.bind(id, rawEmail, token)
 		.run();
 
-	await sendWelcomeEmail(rawEmail, token, id);
+	await sendWelcomeEmail(rawEmail, token, id, locals);
 
 	return Response.json(
 		{

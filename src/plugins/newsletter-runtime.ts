@@ -3,7 +3,13 @@ import {
 	portableTextToProsemirror,
 	type PluginContext,
 } from "emdash";
-import { site, articleBody, envelope, renderMail } from "./newsletter-mail";
+import {
+	site,
+	welcomeMail,
+	articleBody,
+	envelope,
+	renderMail,
+} from "./newsletter-mail";
 
 async function subscribers() {
 	const {
@@ -194,13 +200,56 @@ export function createPlugin() {
 					)
 						throw Error("Bộ lọc không hợp lệ.");
 					const { results } = await DB.prepare(
-						`SELECT h.id,h.subscriber,s.email,h.kind,h.subject,h.state,h.created_at
+						`SELECT h.id,h.subscriber,s.email,h.kind,h.subject,h.state,h.created_at,
+ (h.kind='welcome' AND h.state='failed' AND s.status='active' AND NOT EXISTS
+ (SELECT 1 FROM newsletter_history n WHERE n.subscriber=h.subscriber AND n.kind='welcome' AND n.id>h.id)) AS retryable
  FROM newsletter_history h JOIN blog_newsletter_subscribers s ON s.id=h.subscriber
  WHERE (? IS NULL OR h.subscriber=?) ORDER BY h.id DESC LIMIT 51 OFFSET ?`,
 					)
 						.bind(id ?? null, id ?? null, offset)
 						.all();
 					return { rows: results.slice(0, 50), more: results.length > 50 };
+				},
+			},
+			retrywelcome: {
+				permission: "plugins:manage",
+				handler: async (ctx) => {
+					const id = (ctx.input as { id: number })?.id;
+					if (
+						ctx.request.method !== "POST" ||
+						!Number.isSafeInteger(id) ||
+						!ctx.email
+					)
+						throw Error("Không thể gửi lại.");
+					const {
+						env: { DB },
+					} = await import("cloudflare:workers");
+					const row = await DB.prepare(
+						`SELECT s.email,s.token FROM blog_newsletter_subscribers s JOIN newsletter_history h ON h.subscriber=s.id WHERE h.id=? AND h.kind='welcome' AND h.state='failed' AND s.status='active'`,
+					)
+						.bind(id)
+						.first<{ email: string; token: string }>();
+					if (!row) throw Error("Không còn thư cần gửi lại.");
+					const mail = welcomeMail(row.token);
+					const claim = await DB.prepare(
+						`INSERT INTO newsletter_history(subscriber,kind,subject,state,created_at)
+ SELECT h.subscriber,'welcome',?,'sending',datetime('now') FROM newsletter_history h
+ JOIN blog_newsletter_subscribers s ON s.id=h.subscriber WHERE h.id=? AND s.status='active' AND s.token=?
+ AND NOT EXISTS(SELECT 1 FROM newsletter_history n WHERE n.subscriber=h.subscriber AND n.kind='welcome' AND n.id>h.id)`,
+					)
+						.bind(mail.subject, id, row.token)
+						.run();
+					if (!claim.meta.changes) throw Error("Thư đã được xử lý.");
+					let state = "sent";
+					try {
+						await ctx.email.send({ to: row.email, ...mail });
+					} catch {
+						state = "failed";
+					}
+					await DB.prepare("UPDATE newsletter_history SET state=? WHERE id=?")
+						.bind(state, claim.meta.last_row_id)
+						.run();
+					return { state };
 				},
 			},
 			remove: {
