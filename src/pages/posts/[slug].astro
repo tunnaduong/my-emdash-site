@@ -13,6 +13,7 @@ import Base from "../../layouts/Base.astro";
 import PostReactions from "../../components/PostReactions.astro";
 import Byline from "../../components/Byline.astro";
 import PostCard from "../../components/PostCard.astro";
+import NewsletterForm from "../../components/NewsletterForm.astro";
 import { formatDate } from "../../utils/locale";
 import { getReadingTime } from "../../utils/reading-time";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
@@ -324,6 +325,12 @@ const hasHeadings = (post.data.content ?? []).some(
 			</section>
 		)
 	}
+
+	<section class="band section" aria-label="Đăng ký nhận bài viết mới">
+		<div class="frame">
+			<NewsletterForm />
+		</div>
+	</section>
 
 	<script>
 		// Build the table of contents from the body's h2/h3 headings
