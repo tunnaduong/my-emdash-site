@@ -1,4 +1,3 @@
-import { env } from "cloudflare:workers";
 import { definePlugin } from "emdash/plugin";
 
 export function newsletterPlugin() {
@@ -17,6 +16,7 @@ export function newsletterPlugin() {
 		},
 		routes: {
 			admin: async () => {
+				const { env } = await import("cloudflare:workers");
 				const db = env.DB;
 				const tableExists = await db
 					.prepare(
@@ -89,6 +89,7 @@ export function newsletterPlugin() {
 					return;
 				}
 
+				const { env } = await import("cloudflare:workers");
 				const db = env.DB;
 				const tableExists = await db
 					.prepare(
