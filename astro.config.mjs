@@ -1,6 +1,7 @@
 import inviteFallback from "./integrations/invite-fallback.mjs";
 import vietnameseWidgets from "./integrations/vi-widgets.mjs";
 import { newsletterPlugin } from "./src/plugins/newsletter";
+import { facebookCards } from "./src/plugins/facebook-cards";
 import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
 import { cloudflareEmail } from "@emdash-cms/cloudflare/plugins";
@@ -45,6 +46,7 @@ export default defineConfig({
 					replyTo: "contact@tunnaduong.com",
 				}),
 				newsletterPlugin(),
+				facebookCards(),
 			],
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
 			storage: r2({ binding: "MEDIA" }),

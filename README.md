@@ -2,6 +2,14 @@
 
 Bản chuyển từ AstroPaper gồm 13 bài đã đăng, 7 thẻ và trang Giới thiệu. Nội dung nằm trong `seed/seed.json` ở định dạng Portable Text. Ba ảnh gốc được phục vụ từ `public/images`. Bản nháp mẫu của AstroPaper được bỏ qua.
 
+## Ảnh Facebook
+
+Mở [Ảnh Facebook trong EmDash](https://9h30-zzz.blog/_emdash/admin/plugins/facebook-cards/create) và chọn một bài đã đăng. Plugin vẽ ảnh PNG 2048 × 2048 trong trình duyệt, dùng logo từ cài đặt blog và chọn tranh nét theo từ khóa. Bạn có thể đổi tranh, dùng ảnh bìa hoặc sửa chữ trên ảnh. Các thay đổi chỉ tồn tại trong lần xem này.
+
+Nhấn **Sao chép ảnh** rồi dán vào Facebook. Sau khi dán ảnh, nhấn **Sao chép lời đăng kèm link** để lấy phần chữ. Dùng **Tải PNG** nếu trình duyệt chặn sao chép ảnh.
+
+Mã plugin nằm trong `src/plugins/facebook-cards/`. Logo dự phòng là `public/images/logo-blog.png`. Chạy `node --test tests/facebook-cards.test.mjs` trên Node 24 để kiểm tra dữ liệu ảnh và lời đăng.
+
 ## Cảm xúc bài viết
 
 Trước khi chạy trên D1 mới, áp dụng `migrations/0001_post_reactions.sql` để tạo bảng `blog_reactions`. Mỗi bài nhận một cảm xúc cho mỗi mã trình duyệt. Cookie `blog-visitor` được tạo sau khi chọn cảm xúc và có thời hạn một năm. Người đọc có thể chọn lại biểu tượng hiện tại để gỡ lượt của mình.

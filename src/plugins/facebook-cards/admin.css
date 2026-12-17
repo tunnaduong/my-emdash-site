@@ -1,0 +1,166 @@
+.fc {
+	--line: color-mix(in srgb, currentColor 17%, transparent);
+	--muted: color-mix(in srgb, currentColor 72%, transparent);
+	--wash: color-mix(in srgb, currentColor 4%, transparent);
+	max-width: 1140px;
+	margin: 0 auto;
+	padding: 12px 0 28px;
+	font-size: 14px;
+	line-height: 1.5;
+	container-type: inline-size;
+}
+.fc .fc-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+.fc header {
+	margin-bottom: 20px;
+}
+.fc h1 {
+	font-size: 28px;
+	font-weight: 700;
+	letter-spacing: -0.035em;
+}
+.fc h2 {
+	font-size: 18px;
+	font-weight: 650;
+	letter-spacing: -0.02em;
+}
+.fc header span {
+	font:
+		12px ui-monospace,
+		monospace;
+	color: var(--muted);
+}
+.fc .fc-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
+	gap: 28px;
+	margin-top: 20px;
+	align-items: start;
+}
+.fc .fc-preview {
+	background: var(--wash);
+	padding: clamp(12px, 2.6cqw, 30px);
+	border: 1px solid var(--line);
+	border-radius: 14px;
+}
+.fc canvas {
+	display: block;
+	width: 100%;
+	height: auto;
+	background: white;
+	box-shadow:
+		0 1px 4px #0001,
+		0 5px 16px #0000000a;
+}
+.fc .fc-controls {
+	display: grid;
+	gap: 15px;
+	min-width: 0;
+}
+.fc label {
+	display: block;
+	font-size: 13px;
+	font-weight: 600;
+	min-width: 0;
+}
+.fc label span,
+.fc p {
+	color: var(--muted);
+	font-weight: 400;
+	font-size: 13px;
+}
+.fc > p {
+	margin-top: 20px;
+}
+.fc :is(input, select, textarea, button) {
+	background-color: transparent;
+	font: inherit;
+	color: inherit;
+	border-radius: 8px;
+	border: 1px solid var(--line);
+	padding: 9px 12px;
+}
+.fc :is(input, select, textarea) {
+	display: block;
+	margin-top: 6px;
+	width: 100%;
+	font-size: 14px;
+	font-weight: 400;
+	text-overflow: ellipsis;
+}
+.fc textarea {
+	resize: vertical;
+}
+.fc :is(input, select, textarea, button, a):focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+.fc button,
+.fc select {
+	cursor: pointer;
+}
+.fc button:hover {
+	background: var(--wash);
+}
+.fc .fc-actions {
+	border-top: 1px solid var(--line);
+	padding-top: 20px;
+}
+.fc .fc-actions button {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	justify-content: center;
+	font-weight: 600;
+	flex: 1 1 auto;
+}
+.fc .fc-actions svg {
+	width: 17px;
+	height: 17px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.7;
+}
+.fc button.fc-primary {
+	background: #191b1e;
+	color: white;
+}
+[data-mode="dark"] .fc button.fc-primary {
+	background: white;
+	color: #191b1e;
+}
+.fc button.fc-primary:hover {
+	opacity: 0.83;
+}
+.fc .fc-actions button:disabled {
+	cursor: default;
+	opacity: 0.5;
+}
+.fc button.fc-link,
+.fc a {
+	font-size: 13px;
+	font-weight: 550;
+	padding: 0;
+	border: 0;
+}
+.fc button.fc-link:hover,
+.fc a:hover {
+	background: none;
+	text-decoration: underline;
+}
+@container (max-width: 760px) {
+	.fc .fc-layout {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 20px;
+	}
+	.fc .fc-preview {
+		width: 100%;
+		max-width: 490px;
+		margin-inline: auto;
+	}
+}
