@@ -426,18 +426,11 @@ function Published({ count, ready }: { count: number; ready: boolean }) {
 			return;
 		lock(true);
 		try {
-			const r = await api<{ sent: number; failed: number; pending: number }>(
-				"sendpost",
-				{ id },
-			);
+			const r = await api<{ queued: number }>("sendpost", { id });
 			report(
-				"Đã gửi thêm " +
-					r.sent +
-					" thư · " +
-					r.failed +
-					" lỗi · " +
-					r.pending +
-					" đang xử lý. Người đã có lịch sử gửi thành công được bỏ qua.",
+				"Đã thêm " +
+					r.queued +
+					" thư vào hàng đợi. Hệ thống xử lý mỗi phút và bỏ qua người đã gửi thành công hoặc đang chờ.",
 			);
 		} catch {
 			report("Không xác nhận được kết quả. Bạn có thể thử lại.");

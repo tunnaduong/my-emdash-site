@@ -58,7 +58,7 @@ async function deliver(
 	for (const row of await subscribers()) {
 		if (row.status !== "active") continue;
 		const claim = await DB.prepare(
-			"INSERT OR IGNORE INTO newsletter_delivery SELECT ?,id,'sending' FROM blog_newsletter_subscribers WHERE id=? AND status='active'",
+			"INSERT OR IGNORE INTO newsletter_delivery(campaign,subscriber,state) SELECT ?,id,'sending' FROM blog_newsletter_subscribers WHERE id=? AND status='active'",
 		)
 			.bind(key, row.id)
 			.run();
@@ -99,13 +99,25 @@ async function deliver(
 	return { sent, failed, pending };
 }
 
-async function sendPost(
-	ctx: PluginContext,
-	content: { id?: unknown; slug?: unknown; data?: unknown },
-	manual: boolean,
-) {
-	const key = "sent:" + content.id;
+async function enqueue(ctx: PluginContext, id: string, manual: boolean) {
+	const key = "sent:" + id;
 	if (!manual && (await ctx.kv.get(key))) return;
+	const {
+		env: { DB },
+	} = await import("cloudflare:workers");
+	const result = await DB.prepare(
+		`INSERT INTO newsletter_delivery(campaign,subscriber,state,due)
+ SELECT ?,id,'queued',unixepoch() FROM blog_newsletter_subscribers WHERE status='active'
+ ON CONFLICT(campaign,subscriber) DO UPDATE SET state='queued',due=unixepoch(),attempts=0
+ WHERE ?=1 AND state IN ('failed','cancelled')`,
+	)
+		.bind(key, manual ? 1 : 0)
+		.run();
+	await ctx.kv.set(key, "1");
+	return { queued: result.meta.changes };
+}
+
+function formatPost(content: { slug?: unknown; data?: unknown }) {
 	const data = (content.data ?? {}) as Record<string, unknown>;
 	const title = String(data?.title || "Bài viết mới").replace(/[\r\n]/g, " ");
 	const url = new URL(
@@ -146,14 +158,91 @@ async function sendPost(
 	if (src)
 		doc.content?.unshift({ type: "image", attrs: { src, alt: cover?.alt } });
 	const article = renderMail(doc, true);
-	const result = await deliver(
-		ctx,
-		key,
-		title,
-		articleBody(title, article, url, "Xem bài trên blog"),
-	);
-	if (!result.failed && !result.pending) await ctx.kv.set(key, "1");
-	return result;
+	return { title, body: articleBody(title, article, url, "Xem bài trên blog") };
+}
+
+// A short batch bounds SMTP connections per tick. A lease survives worker termination.
+async function drain(ctx: PluginContext) {
+	const {
+		env: { DB },
+	} = await import("cloudflare:workers");
+	if (!ctx.email || !ctx.content)
+		throw Error("Newsletter provider unavailable");
+	const { results } = await DB.prepare(
+		`SELECT campaign,subscriber,attempts FROM newsletter_delivery
+ WHERE due<=unixepoch() AND campaign LIKE 'sent:%' ORDER BY due LIMIT 3`,
+	).all<{ campaign: string; subscriber: string; attempts: number }>();
+	for (const { campaign, subscriber, attempts } of results) {
+		const user = await DB.prepare(
+			"SELECT email,token FROM blog_newsletter_subscribers WHERE id=? AND status='active'",
+		)
+			.bind(subscriber)
+			.first<{ email: string; token: string }>();
+		const post = user
+			? await ctx.content.get("posts", campaign.slice(5))
+			: null;
+		if (
+			!user ||
+			!post ||
+			post.status !== "published" ||
+			!post.slug ||
+			attempts >= 4
+		) {
+			await DB.prepare(
+				"UPDATE newsletter_delivery SET state=?,due=NULL WHERE campaign=? AND subscriber=? AND attempts=? AND due<=unixepoch()",
+			)
+				.bind(
+					attempts >= 4 ? "failed" : "cancelled",
+					campaign,
+					subscriber,
+					attempts,
+				)
+				.run();
+			continue;
+		}
+		const claim = await DB.prepare(
+			`UPDATE newsletter_delivery SET state='sending',due=unixepoch()+600,attempts=attempts+1
+ WHERE campaign=? AND subscriber=? AND attempts=? AND due<=unixepoch()
+ AND EXISTS(SELECT 1 FROM blog_newsletter_subscribers WHERE id=? AND status='active' AND token=?)`,
+		)
+			.bind(campaign, subscriber, attempts, subscriber, user.token)
+			.run();
+		if (!claim.meta.changes) continue;
+		let subject = String(post.data.title || post.slug);
+		let state = "sent";
+		try {
+			const mail = formatPost(post);
+			subject = mail.title;
+			await ctx.email.send({
+				to: user.email,
+				subject,
+				...envelope(mail.body, user.token),
+			});
+		} catch {
+			state = "failed";
+			ctx.log.error("Newsletter attempt failed", {
+				campaign,
+				attempt: attempts + 1,
+			});
+		}
+		const retry = state === "failed" && attempts < 3;
+		await DB.batch([
+			DB.prepare(
+				`INSERT INTO newsletter_history(subscriber,kind,subject,state,created_at)
+ SELECT subscriber,'post',?,?,datetime('now') FROM newsletter_delivery WHERE campaign=? AND subscriber=? AND state='sending' AND attempts=?`,
+			).bind(subject, state, campaign, subscriber, attempts + 1),
+			DB.prepare(
+				`UPDATE newsletter_delivery SET state=?,due=unixepoch()+? WHERE campaign=? AND subscriber=? AND state='sending' AND attempts=?`,
+			).bind(
+				retry ? "queued" : state,
+				retry ? 60 * 4 ** attempts : null,
+				campaign,
+				subscriber,
+				attempts + 1,
+			),
+		]);
+	}
+	return { processed: results.length };
 }
 
 export function createPlugin() {
@@ -169,6 +258,13 @@ export function createPlugin() {
 			],
 		},
 		routes: {
+			drain: {
+				permission: "plugins:manage",
+				handler: async (ctx) => {
+					if (ctx.request.method !== "POST") throw Error("POST required");
+					return drain(ctx);
+				},
+			},
 			audience: {
 				permission: "plugins:manage",
 				handler: async (ctx) => ({
@@ -315,7 +411,7 @@ export function createPlugin() {
 					if (!post || post.status !== "published" || !post.slug)
 						throw Error("Bài viết không còn công khai.");
 					// Old versions set a global sent flag even on failure. Manual recovery uses per-recipient receipts.
-					return sendPost(ctx, post, true);
+					return enqueue(ctx, post.id, true);
 				},
 			},
 			broadcast: {
@@ -347,7 +443,7 @@ export function createPlugin() {
 		hooks: {
 			"content:afterPublish": async ({ collection, content }, ctx) => {
 				if (collection !== "posts" || typeof content.id !== "string") return;
-				await sendPost(ctx, content, false);
+				await enqueue(ctx, content.id, false);
 			},
 		},
 	});
