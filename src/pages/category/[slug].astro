@@ -11,7 +11,7 @@ import Pagination from "../../components/Pagination.astro";
 
 const slug = decodeSlug(Astro.params.slug);
 const termsResult = await getTaxonomyTermsWithCacheHint("category", {
-	includeCounts: false,
+	includeCounts: slug === "series",
 });
 const term = slug ? termsResult.data.find((item) => item.slug === slug) : null;
 
@@ -81,7 +81,41 @@ const filteredPosts = posts.map((post) => ({
 	<section class="band section">
 		<div class="frame">
 			{
-				filteredPosts.length > 0 ? (
+				term.slug === "series" ? (
+					term.children.length > 0 ? (
+						<ul class="series-list">
+							{term.children.map((series) => (
+								<li>
+									<a class="series-card" href={`/category/${series.slug}`}>
+										<span class="series-card__title">{series.label}</span>
+										<span class="series-card__count">
+											{series.count ?? 0} bài viết
+											<svg
+												viewBox="0 0 24 24"
+												fill="none"
+												stroke="currentColor"
+												stroke-width="1.75"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+												aria-hidden="true"
+											>
+												<path d="M5 12h14"></path>
+												<path d="m12 5 7 7-7 7"></path>
+											</svg>
+										</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					) : (
+						<div class="empty-state">
+							<h2 class="empty-state__title">Chưa có series nào</h2>
+							<p class="empty-state__text">
+								Tạo các chuyên mục con trong “Series”, rồi gán những bài cùng series vào đó.
+							</p>
+						</div>
+					)
+				) : filteredPosts.length > 0 ? (
 					<>
 						<div class="post-grid">
 							{filteredPosts.map(({ post, tags }) => (
@@ -134,5 +168,56 @@ const filteredPosts = posts.map((post) => ({
 
 	.archive-intro__text {
 		min-width: 0;
+	}
+
+	.series-list {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+		gap: var(--spacing-4);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.series-card {
+		display: flex;
+		min-height: 112px;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: var(--spacing-5);
+		padding: var(--spacing-6);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface);
+		color: var(--color-text);
+		text-decoration: none;
+		transition:
+			border-color 150ms ease,
+			box-shadow 150ms ease,
+			translate 150ms ease;
+	}
+
+	.series-card:hover {
+		border-color: var(--color-border-strong);
+		box-shadow: var(--shadow-card);
+		translate: 0 -2px;
+	}
+
+	.series-card__title {
+		font-size: var(--font-size-lg);
+		font-weight: var(--font-weight-heading);
+	}
+
+	.series-card__count {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-sm);
+	}
+
+	.series-card__count svg {
+		width: 16px;
+		height: 16px;
 	}
 </style>
