@@ -13,6 +13,7 @@ import { Features } from "lightningcss";
 export default defineConfig({
   output: "server",
   redirects: {
+    "/pages/about": "/about",
     "/archives": "/posts",
     "/posts/2": "/posts",
     "/tags/[slug]": "/tag/[slug]",
