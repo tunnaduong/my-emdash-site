@@ -1460,7 +1460,11 @@ const year = new Date().getFullYear();
       /* Footer */
       .site-footer__grid {
         display: grid;
-        grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+        grid-template-columns:
+          minmax(0, 2fr)
+          minmax(0, 1fr)
+          minmax(0, 1.2fr)
+          minmax(0, 1fr);
         gap: var(--spacing-10);
         padding-block: var(--spacing-16) var(--spacing-12);
       }
@@ -1489,7 +1493,7 @@ const year = new Date().getFullYear();
 
       .site-footer__social-links {
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         gap: 4px;
         list-style: none;
       }
