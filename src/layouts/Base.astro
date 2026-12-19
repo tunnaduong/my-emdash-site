@@ -12,6 +12,7 @@ import { createPublicPageContext } from "emdash/page";
 import { matchInternalMediaKey } from "emdash/media/image-endpoint";
 import LiveSearch from "emdash/ui/search";
 import { Font, getImage } from "astro:assets";
+import SocialIcon from "../components/SocialIcon.astro";
 import { getSiteLocale } from "../utils/locale";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 import "../styles/tokens.css";
@@ -77,32 +78,53 @@ function socialProfileUrl(value: string | undefined, base: string, prefix = "") 
 
 const socialProfiles = [
   {
+    id: "x",
     label: "X",
     href: socialProfileUrl(socialSettings?.twitter, "https://x.com/"),
   },
   {
+    id: "github",
     label: "GitHub",
     href: socialProfileUrl(socialSettings?.github, "https://github.com/"),
   },
   {
+    id: "facebook",
     label: "Facebook",
     href: socialProfileUrl(socialSettings?.facebook, "https://www.facebook.com/"),
   },
   {
+    id: "instagram",
     label: "Instagram",
     href: socialProfileUrl(socialSettings?.instagram, "https://www.instagram.com/"),
   },
   {
+    id: "linkedin",
     label: "LinkedIn",
     href: socialProfileUrl(socialSettings?.linkedin, "https://www.linkedin.com/", "in/"),
   },
   {
+    id: "youtube",
     label: "YouTube",
     href: socialSettings?.youtube?.trim().startsWith("@")
       ? socialProfileUrl(socialSettings.youtube, "https://www.youtube.com/")
       : socialProfileUrl(socialSettings?.youtube, "https://www.youtube.com/", "channel/"),
   },
-].filter((profile): profile is { label: string; href: string } => Boolean(profile.href));
+].filter(
+  (profile): profile is { id: string; label: string; href: string } =>
+    Boolean(profile.href),
+);
+
+function isNewsletterLink(url: string) {
+  try {
+    const target = new URL(url, Astro.url);
+    return (
+      target.origin === Astro.url.origin &&
+      target.pathname.replace(TRAILING_SLASH, "") === "/newsletter-signup"
+    );
+  } catch {
+    return false;
+  }
+}
 
 // The original EmDash file lives under /_emdash/, which crawlers may skip.
 // Use Astro's public image endpoint for the site fallback, preserving its crop.
@@ -251,6 +273,7 @@ const year = new Date().getFullYear();
                   <a
                     href={item.url}
                     target={item.target}
+                    data-astro-reload={isNewsletterLink(item.url) || undefined}
                     rel={
                       item.target === "_blank"
                         ? "noopener noreferrer"
@@ -451,15 +474,17 @@ const year = new Date().getFullYear();
           {socialProfiles.length > 0 && (
             <nav class="site-footer__social" aria-label="Mạng xã hội">
               <h3 class="eyebrow">Mạng xã hội</h3>
-              <ul class="site-footer__links">
+              <ul class="site-footer__social-links">
                 {socialProfiles.map((profile) => (
                   <li>
                     <a
                       href={profile.href}
                       target="_blank"
                       rel="me noopener noreferrer"
+                      aria-label={profile.label}
+                      title={profile.label}
                     >
-                      {profile.label}
+                      <SocialIcon name={profile.id} />
                     </a>
                   </li>
                 ))}
@@ -1449,6 +1474,39 @@ const year = new Date().getFullYear();
 
       .site-footer__social {
         margin-top: var(--spacing-8);
+      }
+
+      .site-footer__social-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-2);
+        list-style: none;
+      }
+
+      .site-footer__social-links a {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        border: 1px solid var(--color-border);
+        border-radius: 50%;
+        color: var(--color-text-secondary);
+        text-decoration: none;
+        transition:
+          color 150ms ease,
+          background-color 150ms ease,
+          border-color 150ms ease;
+      }
+
+      .site-footer__social-links a:hover {
+        border-color: var(--color-text);
+        background: var(--color-fill);
+        color: var(--color-text);
+      }
+
+      .site-footer__social-links svg {
+        width: 18px;
+        height: 18px;
       }
 
       .site-footer__links a {
