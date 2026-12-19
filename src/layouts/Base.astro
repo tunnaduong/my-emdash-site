@@ -131,6 +131,12 @@ function isNewsletterLink(url: string) {
   }
 }
 
+function menuItemUrl(url: string, label: string) {
+  return label.trim().toLowerCase() === "series" && url === "/category/series"
+    ? "/series"
+    : url;
+}
+
 // The original EmDash file lives under /_emdash/, which crawlers may skip.
 // Use Astro's public image endpoint for the site fallback, preserving its crop.
 async function getDefaultShareImage() {
@@ -276,15 +282,15 @@ const year = new Date().getFullYear();
               {menuItems.map((item) => (
                 <li>
                   <a
-                    href={item.url}
+                    href={menuItemUrl(item.url, item.label)}
                     target={item.target}
-                    data-astro-reload={isNewsletterLink(item.url) || undefined}
+                    data-astro-reload={isNewsletterLink(menuItemUrl(item.url, item.label)) || undefined}
                     rel={
                       item.target === "_blank"
                         ? "noopener noreferrer"
                         : undefined
                     }
-                    aria-current={navCurrent(item.url)}
+                    aria-current={navCurrent(menuItemUrl(item.url, item.label))}
                   >
                     {item.label}
                   </a>

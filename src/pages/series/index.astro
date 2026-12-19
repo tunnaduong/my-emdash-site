@@ -1,0 +1,115 @@
+---
+import { getTaxonomyTermsWithCacheHint } from "emdash";
+import Base from "../../layouts/Base.astro";
+
+const { data: series, cacheHint } = await getTaxonomyTermsWithCacheHint("series", {
+	includeCounts: true,
+});
+
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+---
+
+<Base title="Series" description="Các series nhiều tập trên Gác nhỏ của Tùng">
+	<header class="band intro">
+		<div class="frame">
+			<p class="eyebrow">Khám phá</p>
+			<h1 class="intro__title">Series</h1>
+			<p class="intro__lead">Các bài viết được chia theo từng series.</p>
+		</div>
+	</header>
+
+	<section class="band section">
+		<div class="frame">
+			{series.length > 0 ? (
+				<ul class="series-list">
+					{series.map((item) => (
+						<li>
+							<a class="series-card" href={`/series/${item.slug}`}>
+								<span class="series-card__title">{item.label}</span>
+								{item.description && <span class="series-card__description">{item.description}</span>}
+								<span class="series-card__count">
+									{item.count ?? 0} bài viết
+									<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.75"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path d="M5 12h14"></path>
+									<path d="m12 5 7 7-7 7"></path>
+								</svg>
+								</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			) : (
+				<div class="empty-state">
+					<h2 class="empty-state__title">Chưa có series nào</h2>
+					<p class="empty-state__text">Các series sẽ xuất hiện ở đây sau khi được tạo trong EmDash.</p>
+				</div>
+			)}
+		</div>
+	</section>
+</Base>
+
+<style>
+	.series-list {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+		gap: var(--spacing-4);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.series-card {
+		display: flex;
+		min-height: 112px;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: var(--spacing-4);
+		padding: var(--spacing-6);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface);
+		color: var(--color-text);
+		text-decoration: none;
+		transition:
+			border-color 150ms ease,
+			box-shadow 150ms ease,
+			translate 150ms ease;
+	}
+
+	.series-card:hover {
+		border-color: var(--color-border-strong);
+		box-shadow: var(--shadow-card);
+		translate: 0 -2px;
+	}
+
+	.series-card__title {
+		font-size: var(--font-size-lg);
+		font-weight: var(--font-weight-heading);
+	}
+
+	.series-card__description {
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-sm);
+	}
+
+	.series-card__count {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-sm);
+	}
+
+	.series-card__count svg {
+		width: 16px;
+		height: 16px;
+	}
+</style>

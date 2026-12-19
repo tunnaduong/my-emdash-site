@@ -1,0 +1,105 @@
+---
+import {
+	getTaxonomyTermsWithCacheHint,
+	getEmDashCollection,
+	getTermsForEntries,
+	decodeSlug,
+} from "emdash";
+import Base from "../../layouts/Base.astro";
+import PostCard from "../../components/PostCard.astro";
+import Pagination from "../../components/Pagination.astro";
+
+const slug = decodeSlug(Astro.params.slug);
+const termsResult = await getTaxonomyTermsWithCacheHint("series", {
+	includeCounts: false,
+});
+const series = slug ? termsResult.data.find((item) => item.slug === slug) : null;
+
+if (!series) return Astro.rewrite("/404");
+
+const cursor = Astro.url.searchParams.get("cursor") || undefined;
+const { entries: posts, cacheHint, nextCursor } = await getEmDashCollection("posts", {
+	where: { series: series.slug },
+	orderBy: { published_at: "desc" },
+	limit: 20,
+	cursor,
+});
+
+if (Astro.cache?.enabled) {
+	Astro.cache.set(termsResult.cacheHint);
+	Astro.cache.set(cacheHint);
+}
+
+const tagsByEntry = await getTermsForEntries(
+	"posts",
+	posts.map((post) => post.data.id),
+	"tag",
+);
+const postsWithTags = posts.map((post) => ({
+	post,
+	tags: tagsByEntry.get(post.data.id) ?? [],
+}));
+---
+
+<Base title={`Series ${series.label}`} description={series.description || `Các bài viết trong series ${series.label}`}>
+	<header class="band intro">
+		<div class="frame archive-intro">
+			<div class="archive-intro__text">
+				<p class="eyebrow"><a href="/series">Series</a></p>
+				<h1 class="intro__title">{series.label}</h1>
+				<p class="intro__lead">{series.description || `Tất cả bài viết trong series ${series.label}.`}</p>
+			</div>
+			<a href="/series" class="arrow-link">Tất cả series</a>
+		</div>
+	</header>
+
+	<section class="band section archive-band">
+		<div class="frame">
+			{posts.length > 0 ? (
+				<>
+					<ol class="archive__list">
+						{postsWithTags.map(({ post, tags }) => (
+							<li><PostCard post={post} tags={tags} variant="row" /></li>
+						))}
+					</ol>
+					<Pagination
+						basePath={`/series/${series.slug}`}
+						cursor={cursor}
+						nextCursor={nextCursor}
+					/>
+				</>
+			) : (
+				<div class="empty-state">
+					<h2 class="empty-state__title">Series này chưa có bài viết</h2>
+					<p class="empty-state__text">Các bài được gán vào series này sẽ xuất hiện ở đây.</p>
+				</div>
+			)}
+		</div>
+	</section>
+</Base>
+
+<style>
+	.archive-intro {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: var(--spacing-5) var(--spacing-10);
+	}
+
+	.archive-intro__text {
+		min-width: 0;
+	}
+
+	.archive-band {
+		padding-block-start: 0;
+	}
+
+	.archive__list {
+		list-style: none;
+	}
+
+	.archive__list > li + li {
+		border-block-start: 1px solid var(--color-border);
+	}
+</style>
