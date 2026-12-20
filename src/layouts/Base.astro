@@ -119,18 +119,6 @@ const socialProfiles = [
     Boolean(profile.href),
 );
 
-function isNewsletterLink(url: string) {
-  try {
-    const target = new URL(url, Astro.url);
-    return (
-      target.origin === Astro.url.origin &&
-      target.pathname.replace(TRAILING_SLASH, "") === "/newsletter-signup"
-    );
-  } catch {
-    return false;
-  }
-}
-
 function menuItemUrl(url: string, label: string) {
   return label.trim().toLowerCase() === "series" && url === "/category/series"
     ? "/series"
@@ -284,8 +272,6 @@ const year = new Date().getFullYear();
                   <a
                     href={menuItemUrl(item.url, item.label)}
                     target={item.target}
-                    data-astro-reload={isNewsletterLink(menuItemUrl(item.url, item.label)) || undefined}
-                    data-navigation-progress={isNewsletterLink(menuItemUrl(item.url, item.label)) || undefined}
                     rel={
                       item.target === "_blank"
                         ? "noopener noreferrer"
@@ -468,8 +454,6 @@ const year = new Date().getFullYear();
             <li>
               <a
                 href="/newsletter-signup"
-                data-astro-reload
-                data-navigation-progress
               >
                 <svg
                   viewBox="0 0 24 24"
