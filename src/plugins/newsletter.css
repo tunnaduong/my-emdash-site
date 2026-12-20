@@ -1,213 +1,207 @@
-.nl {
-	--line: color-mix(in srgb, currentColor 14%, transparent);
+.nl-stack {
+	display: grid;
+	gap: 20px;
 	max-width: 1120px;
-	margin: auto;
-	padding: 16px 0;
-	font-size: 14px;
+	margin-inline: auto;
+	padding: 16px 0 32px;
 }
-.nl :is(header, footer, .toolbar) {
+
+.nl-header,
+.nl-actions,
+.nl-pagination,
+.nl-footer,
+.nl-toolbar {
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
-	gap: 12px;
+	gap: 10px;
 }
-.nl header {
+
+.nl-header {
 	justify-content: space-between;
 }
-.nl small {
-	font-size: 11px;
-	letter-spacing: 0.12em;
-	font-weight: 700;
-	opacity: 0.7;
+
+.nl-header h1,
+.nl-header h2,
+.nl-compose-header h2 {
+	margin: 0;
 }
-.nl h1 {
-	font-size: 30px;
-	font-weight: 700;
-	letter-spacing: -0.035em;
-	margin: 5px 0;
-}
-.nl :is(button, input, .primary) {
-	padding: 10px 15px;
-	border: 1px solid var(--line);
-	border-radius: 9px;
-	background: transparent;
-	color: inherit;
-}
-.nl :is(button, .primary) {
-	cursor: pointer;
-	font-weight: 550;
-	text-decoration: none;
-}
-.nl :is(button:hover, button[aria-pressed="true"], .badge, .avatar) {
-	background: #ededed;
-	color: #171717;
-}
-.nl :is(.primary, .metrics button[aria-pressed="true"]) {
-	background: #171717;
-	color: white;
-}
-.nl button:disabled {
-	opacity: 0.5;
-	cursor: default;
-}
-.nl .metrics {
+
+.nl-header > div:first-child {
 	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 14px;
-	margin: 26px 0;
+	gap: 6px;
 }
-.nl .metrics button {
-	text-align: left;
-	padding: 22px;
-	border-radius: 15px;
+
+.nl-metrics {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
 }
-.nl strong {
-	font-weight: 700;
+
+.nl-metric {
+	display: grid;
+	justify-items: start;
+	align-content: start;
+	gap: 12px;
+	padding: 20px;
 }
-.nl .metrics strong {
+
+.nl-metric p {
+	margin: 0;
+}
+
+.nl-card {
+	min-width: 0;
+}
+
+.nl-card-header {
+	padding: 20px;
+}
+
+.nl-card-header h2 {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.nl-search {
+	width: min(100%, 320px);
+}
+
+.nl-table-scroll {
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.nl-table-scroll table {
+	min-width: 720px;
+}
+
+.nl-table-scroll td.mail-subject {
+	min-width: 180px;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.nl-table-scroll td.mail-subject > * {
 	display: block;
-	font-size: 34px;
-	margin-top: 12px;
 }
-.nl .panel {
-	border: 1px solid var(--line);
-	border-radius: 16px;
-	overflow: hidden;
-	margin-top: 22px;
+
+.nl-table-scroll td.mail-subject > :last-child {
+	margin-top: 4px;
 }
-.nl :is(.panel header, footer, .panel > p) {
-	padding: 20px 24px;
+
+.nl-pagination {
+	justify-content: flex-end;
+	padding: 16px 20px;
 }
-.nl table {
+
+.nl-published-actions {
+	align-items: end;
+}
+
+.nl-published-actions > :first-child {
+	flex: 1 1 300px;
+}
+
+.nl-compose-header {
+	padding: 20px;
+}
+
+.nl-subject {
 	width: 100%;
-	text-align: left;
-	white-space: nowrap;
-	border-collapse: collapse;
+	font-size: 22px;
 }
-.nl :is(th, td, footer, .toolbar) {
-	padding: 16px 24px;
-	border-top: 1px solid var(--line);
+
+.nl-toolbar {
+	padding: 12px 16px;
+	border-block: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 }
-.nl :is(th, .toolbar) {
-	background: color-mix(in srgb, currentColor 4%, transparent);
-	font-size: 13px;
+
+.nl-toolbar input[hidden] {
+	display: none;
 }
-.nl .badge,
-.nl .avatar {
-	display: inline-block;
-	padding: 5px 11px;
-	font-size: 12px;
-	border-radius: 20px;
-	font-weight: 600;
-}
-.nl .avatar {
-	margin-right: 12px;
-}
-.nl .subject {
-	width: 100%;
-	font-size: 24px;
-	font-weight: 650;
-	padding: 20px 24px;
-	border-width: 1px 0 0;
-	border-radius: 0;
-}
-.nl .toolbar {
-	gap: 5px;
-	padding: 10px 16px;
-}
-.nl .toolbar button {
-	padding: 6px 10px;
-	border-color: transparent;
-}
-.nl :is(.tiptap, iframe) {
+
+.nl-compose .tiptap,
+.nl-compose iframe {
+	display: block;
 	width: 100%;
 	min-height: 380px;
-	padding: 26px;
-	font-size: 17px;
-	line-height: 1.75;
+	padding: 24px;
+	font-size: 16px;
+	line-height: 1.7;
 	outline: none;
 }
-.nl iframe {
-	background: white;
-	height: 50vh;
+
+.nl-compose iframe {
+	min-height: 50vh;
+	border: 0;
 }
-.nl .tiptap h2 {
-	font-weight: 700;
+
+.nl-compose .tiptap h2 {
 	font-size: 1.5em;
+	font-weight: 700;
 }
-.nl .tiptap ul {
+
+.nl-compose .tiptap ul {
 	list-style: disc;
 	padding-left: 24px;
 }
-.nl .tiptap ol {
+
+.nl-compose .tiptap ol {
 	list-style: decimal;
 	padding-left: 24px;
 }
-.nl .tiptap blockquote {
-	border-left: 3px solid #737373;
+
+.nl-compose .tiptap blockquote {
+	border-left: 3px solid currentColor;
 	padding-left: 16px;
 }
-.nl .tiptap a {
+
+.nl-compose .tiptap a {
 	text-decoration: underline;
 }
-.nl .tiptap p {
+
+.nl-compose .tiptap p {
 	margin: 0 0 0.8em;
 }
-.nl footer span {
-	margin-right: auto;
-}
-@media (max-width: 650px) {
-	.nl .metrics {
-		gap: 5px;
-	}
-	.nl .metrics button {
-		padding: 10px;
-		font-size: 12px;
-	}
-	.nl .metrics strong {
-		font-size: 24px;
-	}
-	.nl input {
-		max-width: 100%;
-	}
-}
-.nl .tiptap img {
+
+.nl-compose .tiptap img {
 	display: block;
 	max-width: 100%;
 	height: auto;
 	margin: 20px auto;
 }
-.nl .tiptap img.ProseMirror-selectednode {
+
+.nl-compose .tiptap img.ProseMirror-selectednode {
 	outline: 2px solid currentColor;
 	outline-offset: 3px;
 }
-.nl .toolbar input[hidden] {
-	display: none;
+
+.nl-footer {
+	justify-content: space-between;
+	padding: 16px 20px;
+	border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 }
-.nl .actions {
-	display: flex;
-	gap: 8px;
-	flex-wrap: wrap;
-	align-items: center;
+
+.nl-footer > :first-child {
+	flex: 1 1 300px;
 }
-.nl td button {
-	padding: 7px 10px;
-	font-size: 13px;
-}
-.nl .danger {
-	color: light-dark(#ad2424, #ff9797);
-}
-.nl button.danger:hover {
-	color: #961919;
-	background: #ffeded;
-}
-.nl .mail-subject {
-	white-space: normal;
-	min-width: 165px;
-	overflow-wrap: anywhere;
-}
-.nl .mail-subject div {
-	font-size: 12px;
-	opacity: 0.7;
-	margin-top: 5px;
+
+@media (max-width: 760px) {
+	.nl-stack {
+		padding-inline: 12px;
+	}
+
+	.nl-metrics {
+		grid-template-columns: 1fr;
+	}
+
+	.nl-card-header {
+		align-items: stretch;
+	}
+
+	.nl-search {
+		width: 100%;
+	}
 }

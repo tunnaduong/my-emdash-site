@@ -1,4 +1,17 @@
 import React, { useEffect, useRef, useState } from "react";
+import {
+	Badge,
+	Banner,
+	Button,
+	Collapsible,
+	Empty,
+	Input,
+	LayerCard,
+	LinkButton,
+	Select,
+	Table,
+	Text,
+} from "@cloudflare/kumo";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import Image from "@tiptap/extension-image";
 import StarterKit from "@tiptap/starter-kit";
@@ -112,38 +125,38 @@ function History({
 		}
 	}
 	return (
-		<div className="panel">
-			<header>
-				<b>{recipient ? recipient.email : "Tất cả người nhận"}</b>
-				<button onClick={back}>← Người đăng ký</button>
-			</header>
-			<p>
+		<div className="nl-stack">
+			<div className="nl-header">
+				<Text variant="heading" as="h2">{recipient ? recipient.email : "Tất cả người nhận"}</Text>
+				<Button variant="secondary" onClick={back}>← Người đăng ký</Button>
+			</div>
+			<Text variant="secondary">
 				Giờ Việt Nam · “Đã gửi” nghĩa là dịch vụ gửi thư đã tiếp nhận. Thư vẫn
 				có thể bị trả lại sau đó.
-			</p>
-			{notice && <p role="status">{notice}</p>}
-			{error && <p role="alert">{error}</p>}
-			{!result && !error && <p>Đang tải lịch sử…</p>}
+			</Text>
+			{notice && <Banner variant="default">{notice}</Banner>}
+			{error && <Banner variant="error">{error}</Banner>}
+			{!result && !error && <Text variant="secondary">Đang tải lịch sử…</Text>}
 			{result && (
 				<>
-					<div style={{ overflowX: "auto" }}>
-						<table>
-							<thead>
-								<tr>
-									<th>Người nhận</th>
-									<th>Thư</th>
-									<th>Trạng thái</th>
-									<th>Thời gian</th>
-									<th>Thao tác</th>
-								</tr>
-							</thead>
-							<tbody>
+					<div className="nl-table-scroll">
+						<Table>
+							<Table.Header>
+								<Table.Row>
+									<Table.Head>Người nhận</Table.Head>
+									<Table.Head>Thư</Table.Head>
+									<Table.Head>Trạng thái</Table.Head>
+									<Table.Head>Thời gian</Table.Head>
+									<Table.Head>Thao tác</Table.Head>
+								</Table.Row>
+							</Table.Header>
+							<Table.Body>
 								{result.rows.map((r) => (
-									<tr key={r.id}>
-										<td>{r.email}</td>
-										<td className="mail-subject">
+									<Table.Row key={r.id}>
+										<Table.Cell>{r.email}</Table.Cell>
+										<Table.Cell className="mail-subject">
 											<b>{r.subject || "Không lưu tiêu đề"}</b>
-											<div>
+											<Text variant="secondary" size="sm">
 												{
 													{
 														post: "Bài viết",
@@ -151,18 +164,18 @@ function History({
 														welcome: "Xác nhận đăng ký",
 													}[r.kind]
 												}
-											</div>
-										</td>
-										<td>
+											</Text>
+										</Table.Cell>
+										<Table.Cell>
 											{r.state === "sent" ? (
-												<span className="badge">Đã gửi</span>
+												<Badge variant="success">Đã gửi</Badge>
 											) : r.state === "failed" ? (
-												<strong className="danger">Gửi lỗi</strong>
+												<Badge variant="error">Gửi lỗi</Badge>
 											) : (
-												"Đang xử lý"
+												<Badge variant="info">Đang xử lý</Badge>
 											)}
-										</td>
-										<td>
+										</Table.Cell>
+										<Table.Cell>
 											{r.created_at
 												? new Date(
 														r.created_at.replace(" ", "T") + "Z",
@@ -172,45 +185,39 @@ function History({
 														timeStyle: "short",
 													})
 												: "Không ghi nhận"}
-										</td>
-										<td>
+										</Table.Cell>
+										<Table.Cell>
 											{r.retryable === 1 && (
-												<button disabled={busy} onClick={() => retry(r)}>
+												<Button size="sm" loading={busy} onClick={() => retry(r)}>
 													Gửi lại xác nhận
-												</button>
+												</Button>
 											)}
-											<button
-												disabled={busy}
-												className="danger"
+												<Button
+												variant="secondary-destructive"
+												loading={busy}
 												onClick={() =>
 													clear({ id: r.subscriber, email: r.email })
 												}
 											>
 												Xóa lịch sử người này
-											</button>
-										</td>
-									</tr>
+											</Button>
+										</Table.Cell>
+									</Table.Row>
 								))}
-							</tbody>
-						</table>
+							</Table.Body>
+						</Table>
 					</div>
-					{!result.rows.length && <p>Chưa có lịch sử gửi.</p>}
+					{!result.rows.length && <Empty title="Chưa có lịch sử gửi" description="Các thư gửi sẽ xuất hiện ở đây." />}
 					{(page > 0 || result.more) && (
-						<footer>
-							<button
-								disabled={busy || !page}
-								onClick={() => setPage(page - 1)}
-							>
+						<div className="nl-pagination">
+							<Button variant="secondary" disabled={busy || !page} onClick={() => setPage(page - 1)}>
 								Trang trước
-							</button>
-							Trang {page + 1}
-							<button
-								disabled={busy || !result.more}
-								onClick={() => setPage(page + 1)}
-							>
+							</Button>
+							<Text variant="secondary">Trang {page + 1}</Text>
+							<Button variant="secondary" disabled={busy || !result.more} onClick={() => setPage(page + 1)}>
 								Trang sau
-							</button>
-						</footer>
+							</Button>
+						</div>
 					)}
 				</>
 			)}
@@ -252,7 +259,7 @@ function Page({ compose = false }) {
 			.then(set)
 			.catch((e) => fail(e.message));
 	}, []);
-	if (!data) return <p role="status">{error || "Đang tải danh sách…"}</p>;
+	if (!data) return error ? <Banner variant="error">{error}</Banner> : <Text variant="secondary">Đang tải danh sách…</Text>;
 	const { rows, ready } = data;
 	const active = rows.filter((r) => r.status === "active").length;
 	const list = rows.filter(
@@ -261,35 +268,35 @@ function Page({ compose = false }) {
 			r.email.toLowerCase().includes(query.trim().toLowerCase()),
 	);
 	return (
-		<section className="nl">
-			<header>
+		<section className="nl-stack">
+			<div className="nl-header">
 				<div>
-					<small>GÁC NHỎ CỦA TÙNG　 /　 BẢN TIN</small>
-					<h1>
+					<Text variant="secondary" size="xs" bold>GÁC NHỎ CỦA TÙNG　/　BẢN TIN</Text>
+					<Text variant="heading" as="h1" size="lg">
 						{compose
 							? "Soạn bản tin"
 							: history !== undefined
 								? "Lịch sử gửi email"
 								: "Người đăng ký"}
-					</h1>
+					</Text>
 				</div>
-				<div className="actions">
+				<div className="nl-actions">
 					{!compose && history !== null && (
-						<button onClick={() => view(null)}>Lịch sử gửi email</button>
+						<Button variant="secondary" onClick={() => view(null)}>Lịch sử gửi email</Button>
 					)}
-					<a
-						className="primary"
+					<LinkButton
+						variant="primary"
 						href={base + (compose ? "subscribers" : "compose")}
 					>
 						{compose ? "← Danh sách" : "+ Soạn bản tin"}
-					</a>
+					</LinkButton>
 				</div>
-			</header>
-			{error && <p role="alert">{error}</p>}
+			</div>
+			{error && <Banner variant="error">{error}</Banner>}
 			{!ready && (
-				<p role="alert">
+				<Banner variant="alert">
 					Chưa kết nối dịch vụ email. Kiểm tra cấu hình Cloudflare Email.
-				</p>
+				</Banner>
 			)}
 			{history !== undefined ? (
 				<History recipient={history} back={() => view(undefined)} />
@@ -300,60 +307,62 @@ function Page({ compose = false }) {
 				</>
 			) : (
 				<>
-					<div className="metrics">
+					<div className="nl-metrics">
 						{[
 							["all", "Tổng đăng ký", rows.length],
 							["active", "Đang nhận tin", active],
 							["unsubscribed", "Đã hủy", rows.length - active],
 						].map(([id, label, n]) => (
-							<button
-								key={id}
-								aria-pressed={filter === id}
-								onClick={() => select(String(id))}
-							>
-								{label}
-								<strong>{n}</strong>
-							</button>
+							<LayerCard key={id} className="nl-metric">
+								<Text variant="secondary" size="sm">{label}</Text>
+								<Text variant="heading" as="p" size="lg">{n}</Text>
+								<Button
+									variant={filter === id ? "primary" : "ghost"}
+									size="sm"
+									aria-pressed={filter === id}
+									onClick={() => select(String(id))}
+								>
+									{filter === id ? "Đang xem" : "Xem danh sách"}
+								</Button>
+							</LayerCard>
 						))}
 					</div>
-					<div className="panel">
-						<header>
-							<b>Danh sách · {list.length}</b>
-							<input
+					<LayerCard className="nl-card">
+						<div className="nl-header nl-card-header">
+							<Text variant="heading" as="h2">Danh sách người đăng ký <Badge variant="secondary">{list.length}</Badge></Text>
+							<Input
 								type="search"
 								placeholder="Tìm theo email…"
 								aria-label="Tìm theo email"
+								className="nl-search"
 								value={query}
 								onChange={(e) => search(e.target.value)}
 							/>
-						</header>
-						<div style={{ overflowX: "auto" }}>
-							<table>
-								<thead>
-									<tr>
-										<th>Email</th>
-										<th>Trạng thái</th>
-										<th>Đăng ký (giờ Việt Nam)</th>
-										<th>Thao tác</th>
-									</tr>
-								</thead>
-								<tbody>
+						</div>
+						<div className="nl-table-scroll">
+							<Table>
+								<Table.Header>
+									<Table.Row>
+										<Table.Head>Email</Table.Head>
+										<Table.Head>Trạng thái</Table.Head>
+										<Table.Head>Đăng ký (giờ Việt Nam)</Table.Head>
+										<Table.Head>Thao tác</Table.Head>
+									</Table.Row>
+								</Table.Header>
+								<Table.Body>
 									{list.map((r) => (
-										<tr key={r.email}>
-											<td>
-												<span className="avatar">
-													{r.email[0].toUpperCase()}
-												</span>
+										<Table.Row key={r.email}>
+											<Table.Cell>
 												{r.email}
-											</td>
-											<td>
+											</Table.Cell>
+											<Table.Cell>
 												{r.status === "active" ? (
-													<span className="badge">● Đang nhận tin</span>
+													<Badge variant="success">Đang nhận tin</Badge>
 												) : (
-													"Đã hủy"
+													<Badge variant="outline">Đã hủy</Badge>
 												)}
-											</td>
-											<td>
+											</Table.Cell>
+											<Table.Cell>
 												{new Date(
 													r.created_at.replace(" ", "T") + "Z",
 												).toLocaleString("vi-VN", {
@@ -361,26 +370,26 @@ function Page({ compose = false }) {
 													dateStyle: "medium",
 													timeStyle: "short",
 												})}
-											</td>
-											<td>
-												<div className="actions">
-													<button onClick={() => view(r)}>Lịch sử</button>
-													<button
-														className="danger"
-														disabled={deleting}
+											</Table.Cell>
+											<Table.Cell>
+												<div className="nl-actions">
+													<Button variant="secondary" size="sm" onClick={() => view(r)}>Lịch sử</Button>
+													<Button
+														variant="secondary-destructive"
+														loading={deleting}
 														onClick={() => remove(r)}
 													>
 														Xóa
-													</button>
+													</Button>
 												</div>
-											</td>
-										</tr>
+											</Table.Cell>
+										</Table.Row>
 									))}
-								</tbody>
-							</table>
+								</Table.Body>
+							</Table>
 						</div>
-						{!list.length && <p>Không có người đăng ký phù hợp.</p>}
-					</div>
+						{!list.length && <Empty title="Không tìm thấy người đăng ký" description="Hãy đổi trạng thái hoặc từ khóa tìm kiếm." />}
+					</LayerCard>
 				</>
 			)}
 		</section>
@@ -439,56 +448,34 @@ function Published({ count, ready }: { count: number; ready: boolean }) {
 		}
 	}
 	return (
-		<details className="panel" style={{ padding: 20 }}>
-			<summary style={{ cursor: "pointer", fontWeight: 650 }}>
-				Gửi bài đã đăng
-			</summary>
-			<p>
-				Gửi toàn bộ nội dung và liên kết bài viết. Các thư gửi từ phiên bản cũ
-				có thể chưa có lịch sử.
-			</p>
-			<header>
-				<select
-					aria-label="Chọn bài viết"
-					style={{ maxWidth: "100%", flex: 1, padding: 10 }}
-					disabled={busy}
-					value={id}
-					onChange={(e) => {
-						select(e.target.value);
-						report("");
-					}}
-				>
-					<option value="">Chọn bài viết…</option>
-					{items.map((p) => (
-						<option key={p.id} value={p.id}>
-							{p.title}
-						</option>
-					))}
-				</select>
-				{cursor && (
-					<button disabled={busy} onClick={() => load(cursor)}>
-						Tải thêm
-					</button>
-				)}
-				{post && (
-					<a
-						href={"/posts/" + encodeURIComponent(post.slug)}
-						target="_blank"
-						rel="noopener"
-					>
-						Xem bài ↗
-					</a>
-				)}
-				<button
-					className="primary"
-					disabled={!ready || !count || !post || busy}
-					onClick={send}
-				>
-					{busy ? "Đang xử lý…" : "Gửi bài này"}
-				</button>
-			</header>
-			<span role="status">{message}</span>
-		</details>
+			<LayerCard className="nl-card">
+				<Collapsible.Root>
+					<Collapsible.DefaultTrigger>Gửi bài đã đăng</Collapsible.DefaultTrigger>
+					<Collapsible.DefaultPanel>
+						<div className="nl-stack">
+							<Text variant="secondary">Gửi toàn bộ nội dung và liên kết bài viết. Các thư gửi từ phiên bản cũ có thể chưa có lịch sử.</Text>
+							<div className="nl-actions nl-published-actions">
+								<Select
+									label="Chọn bài viết"
+									disabled={busy}
+									placeholder="Chọn bài viết…"
+									value={id || undefined}
+									onValueChange={(value) => {
+										select(String(value ?? ""));
+										report("");
+									}}
+								>
+									{items.map((p) => <Select.Option key={p.id} value={p.id}>{p.title}</Select.Option>)}
+								</Select>
+								{cursor && <Button variant="secondary" disabled={busy} onClick={() => load(cursor)}>Tải thêm</Button>}
+								{post && <LinkButton variant="outline" href={"/posts/" + encodeURIComponent(post.slug)} external>Xem bài</LinkButton>}
+								<Button variant="primary" loading={busy} disabled={!ready || !count || !post} onClick={send}>Gửi bài này</Button>
+							</div>
+							{message && <Banner variant="default" role="status">{message}</Banner>}
+						</div>
+					</Collapsible.DefaultPanel>
+				</Collapsible.Root>
+			</LayerCard>
 	);
 }
 const imageTypes = ["image/png", "image/jpeg", "image/webp", "image/gif"];
@@ -654,13 +641,16 @@ function Compose({ count, ready }: { count: number; ready: boolean }) {
 		}
 	}
 	return (
-		<div className="panel">
-			<header>
-				<b>Tới · {count} người đang nhận tin</b>
-				<span>Gác nhỏ của Tùng.</span>
-			</header>
-			<input
-				className="subject"
+		<LayerCard className="nl-card nl-compose">
+			<div className="nl-header nl-compose-header">
+				<div>
+					<Text variant="heading" as="h2">Soạn bản tin</Text>
+					<Text variant="secondary" size="sm">Gửi tới {count} người đang nhận tin</Text>
+				</div>
+				<Badge variant="secondary">Gác nhỏ của Tùng.</Badge>
+			</div>
+			<Input
+				className="nl-subject"
 				aria-label="Tiêu đề thư"
 				placeholder="Tiêu đề thư"
 				maxLength={180}
@@ -672,7 +662,7 @@ function Compose({ count, ready }: { count: number; ready: boolean }) {
 				<iframe title="Xem trước bản tin" sandbox="" srcDoc={preview} />
 			) : (
 				<>
-					<div className="toolbar">
+					<div className="nl-toolbar">
 						<input
 							hidden
 							ref={picker}
@@ -686,22 +676,24 @@ function Compose({ count, ready }: { count: number; ready: boolean }) {
 								void insertImages(files);
 							}}
 						/>
-						<button
+						<Button
+							variant="secondary"
 							disabled={uploading}
 							onClick={() => picker.current?.click()}
 							title="Chọn ảnh từ máy hoặc dán trực tiếp vào thư"
 						>
 							Chèn ảnh
-						</button>
+						</Button>
 						{commands.map(([label, type, run]) => (
-							<button
+							<Button
 								key={type}
+								variant={editor.isActive(type) ? "secondary" : "ghost"}
 								disabled={uploading}
 								aria-pressed={editor.isActive(type)}
 								onClick={run}
 							>
 								{label}
-							</button>
+							</Button>
 						))}
 					</div>
 					<div
@@ -719,18 +711,19 @@ function Compose({ count, ready }: { count: number; ready: boolean }) {
 					</div>
 				</>
 			)}
-			<footer>
-				<span role="status">
+				<div className="nl-footer">
+					<Text variant={message ? "body" : "secondary"} size="sm" role="status">
 					{message ||
 						"Dán ảnh bằng ⌘V hoặc Ctrl+V. Ảnh được lưu vào thư viện EmDash."}
-				</span>
+					</Text>
 				{done ? (
-					<a className="primary" href={base + "compose"}>
+						<LinkButton variant="primary" href={base + "compose"}>
 						Soạn thư mới
-					</a>
+						</LinkButton>
 				) : preview ? (
 					<>
-						<button
+							<Button
+								variant="secondary"
 							disabled={busy}
 							onClick={() => {
 								show("");
@@ -739,10 +732,11 @@ function Compose({ count, ready }: { count: number; ready: boolean }) {
 							}}
 						>
 							Sửa thành thư mới
-						</button>
-						<button
-							className="primary"
-							disabled={!count || !ready || busy}
+							</Button>
+							<Button
+								variant="primary"
+								loading={busy}
+								disabled={!count || !ready}
 							onClick={send}
 						>
 							{busy
@@ -750,11 +744,11 @@ function Compose({ count, ready }: { count: number; ready: boolean }) {
 								: message
 									? "Thử lại người chưa nhận"
 									: "Gửi bản tin"}
-						</button>
+							</Button>
 					</>
 				) : (
-					<button
-						className="primary"
+						<Button
+							variant="primary"
 						disabled={uploading || !subject.trim() || editor.isEmpty}
 						onClick={() => {
 							try {
@@ -766,10 +760,10 @@ function Compose({ count, ready }: { count: number; ready: boolean }) {
 						}}
 					>
 						Xem trước →
-					</button>
+						</Button>
 				)}
-			</footer>
-		</div>
+			</div>
+		</LayerCard>
 	);
 }
 export const pages = {

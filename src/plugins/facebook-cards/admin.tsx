@@ -1,4 +1,16 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+	Badge,
+	Banner,
+	Button,
+	Empty,
+	Input,
+	InputArea,
+	LayerCard,
+	LinkButton,
+	Select,
+	Text,
+} from "@cloudflare/kumo";
 import { caption, type Article } from "./article";
 import { themes, suggestTheme, type Theme } from "./scenes";
 import { prepareFonts, renderCard, SIZE } from "./render";
@@ -128,11 +140,12 @@ function Editor({ source, logo }: CardSource) {
 					aria-label={"Ảnh Facebook cho bài " + draft.title}
 				/>
 			</div>
-			<div className="fc-controls">
-				<div className="fc-row">
-					<h2>Nội dung ảnh</h2>
-					<button
-						className="fc-link"
+			<LayerCard className="fc-controls">
+				<div className="fc-heading">
+					<Text variant="heading" as="h2">Nội dung ảnh</Text>
+					<Button
+						variant="ghost"
+						size="sm"
 						onClick={() => {
 							setDraft(source);
 							choose("auto");
@@ -140,89 +153,70 @@ function Editor({ source, logo }: CardSource) {
 						}}
 					>
 						Đặt lại
-					</button>
+					</Button>
 				</div>
-				<label>
-					Minh họa
-					<select
-						value={choice}
-						onChange={(event) => {
-							setCoverError(false);
-							choose(event.target.value as Choice);
-						}}
-					>
-						<option value="auto">Tự động · {themes[auto]}</option>
-						{source.cover && <option value="cover">Ảnh bìa bài viết</option>}
-						<optgroup label="Tranh nét">
-							{Object.entries(themes).map(([value, label]) => (
-								<option key={value} value={value}>
-									{label}
-								</option>
-							))}
-						</optgroup>
-					</select>
-				</label>
-				{waiting && <p role="status">Đang tải ảnh bìa…</p>}
+				<Select
+					label="Minh họa"
+					value={choice}
+					onValueChange={(value) => {
+						setCoverError(false);
+						choose(value as Choice);
+					}}
+				>
+					<Select.Option value="auto">Tự động · {themes[auto]}</Select.Option>
+					{source.cover && <Select.Option value="cover">Ảnh bìa bài viết</Select.Option>}
+					<Select.Group>
+						<Select.GroupLabel>Tranh nét</Select.GroupLabel>
+						{Object.entries(themes).map(([value, label]) => <Select.Option key={value} value={value}>{label}</Select.Option>)}
+					</Select.Group>
+				</Select>
+				{waiting && <Text variant="secondary" role="status">Đang tải ảnh bìa…</Text>}
 				{choice === "cover" && coverError && (
-					<p role="alert">Không đọc được ảnh bìa. Đang dùng tranh tự động.</p>
+					<Banner variant="alert">Không đọc được ảnh bìa. Đang dùng tranh tự động.</Banner>
 				)}
-				<label>
-					Tiêu đề
-					<textarea
-						rows={2}
-						value={draft.title}
-						onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-					/>
-				</label>
-				<label>
-					Mô tả
-					<textarea
-						rows={3}
-						value={draft.excerpt}
-						onChange={(e) => setDraft({ ...draft, excerpt: e.target.value })}
-					/>
-				</label>
+				<InputArea
+					label="Tiêu đề"
+					rows={2}
+					value={draft.title}
+					onChange={(e) => setDraft({ ...draft, title: e.target.value })}
+				/>
+				<InputArea
+					label="Mô tả"
+					rows={3}
+					value={draft.excerpt}
+					onChange={(e) => setDraft({ ...draft, excerpt: e.target.value })}
+				/>
 				{clipped && (
-					<p role="status">Chữ trên ảnh đã được rút gọn. Bạn có thể sửa lại trước khi sao chép.</p>
+					<Banner variant="alert" role="status">Chữ trên ảnh đã được rút gọn. Bạn có thể sửa lại trước khi sao chép.</Banner>
 				)}
-				<label>
-					Thẻ <span>· Tối đa 4 thẻ, cách nhau bằng dấu phẩy</span>
-					<input
-						value={draft.tags}
-						onChange={(e) => setDraft({ ...draft, tags: e.target.value })}
-					/>
-				</label>
-				<div className="fc-row fc-actions">
-					<button
-						className="fc-primary"
+				<Input
+					label="Thẻ"
+					description="Tối đa 4 thẻ, cách nhau bằng dấu phẩy"
+					value={draft.tags}
+					onChange={(e) => setDraft({ ...draft, tags: e.target.value })}
+				/>
+				<div className="fc-actions">
+					<Button
+						variant="primary"
 						disabled={waiting || !draft.title.trim()}
 						onClick={copyImage}
 					>
-						<svg viewBox="0 0 24 24" aria-hidden="true">
-							<rect x="8" y="8" width="13" height="13" rx="2" />
-							<path d="M16 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1" />
-						</svg>
 						Sao chép ảnh
-					</button>
-					<button disabled={waiting || !draft.title.trim()} onClick={download}>
-						<svg viewBox="0 0 24 24" aria-hidden="true">
-							<path d="M12 3v12m-5-5 5 5 5-5M3 16v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3" />
-						</svg>
+					</Button>
+					<Button variant="secondary" disabled={waiting || !draft.title.trim()} onClick={download}>
 						Tải PNG
-					</button>
+					</Button>
 				</div>
-				<div className="fc-row">
-					<button className="fc-link" onClick={copyCaption}>
+				<div className="fc-links">
+					<Button variant="ghost" size="sm" onClick={copyCaption}>
 						Sao chép lời đăng kèm link
-					</button>
-					<a href={source.url} target="_blank" rel="noreferrer">
-						Xem bài ↗
-					</a>
+					</Button>
+					<LinkButton variant="outline" href={source.url} external>Xem bài</LinkButton>
 				</div>
-				<p role="status">
+				<Text variant={notice ? "body" : "secondary"} role="status">
 					{notice || "Chỉnh sửa ở đây chỉ áp dụng cho ảnh và lời đăng. Bài gốc được giữ nguyên."}
-				</p>
-			</div>
+				</Text>
+			</LayerCard>
 		</div>
 	);
 }
@@ -279,34 +273,37 @@ function FacebookCards() {
 
 	return (
 		<section className="fc" lang="vi">
-			<header className="fc-row">
-				<h1>Ảnh Facebook</h1>
-				<span>PNG · 2048 × 2048 px</span>
-			</header>
+			<div className="fc-heading">
+				<div>
+					<Text variant="heading" as="h1" size="lg">Ảnh Facebook</Text>
+					<Text variant="secondary">Tạo ảnh chia sẻ từ bài viết đã đăng.</Text>
+				</div>
+				<Badge variant="outline">PNG · 2048 × 2048 px</Badge>
+			</div>
 			{!!posts?.length && (
-				<label>
-					Bài đã đăng
-					<select
+				<LayerCard className="fc-post-picker">
+					<Select
+						label="Bài đã đăng"
 						value={id}
-						onChange={(e) => {
+						onValueChange={(value) => {
 							fail("");
 							setCard(undefined);
-							select(e.target.value);
+							select(String(value ?? ""));
 						}}
 					>
 						{posts.map((post) => (
-							<option key={post.id} value={post.id}>
+							<Select.Option key={post.id} value={post.id}>
 								{post.title}
-							</option>
+							</Select.Option>
 						))}
-					</select>
-				</label>
+					</Select>
+				</LayerCard>
 			)}
 			{error ? (
-				<p role="alert">
-					{error}{" "}
-					<button
-						className="fc-link"
+				<Banner variant="error" role="alert">
+					{error} {" "}
+					<Button
+						variant="secondary"
 						onClick={() => {
 							fail("");
 							setPosts(undefined);
@@ -315,14 +312,14 @@ function FacebookCards() {
 						}}
 					>
 						Thử lại
-					</button>
-				</p>
+					</Button>
+				</Banner>
 			) : posts?.length === 0 ? (
-				<p>Chưa có bài nào được đăng.</p>
+				<Empty title="Chưa có bài nào được đăng" description="Đăng bài trước rồi quay lại để tạo ảnh chia sẻ." />
 			) : card ? (
 				<Editor key={id} {...card} />
 			) : (
-				<p role="status">Đang tải bài viết…</p>
+				<Text variant="secondary" role="status">Đang tải bài viết…</Text>
 			)}
 		</section>
 	);
