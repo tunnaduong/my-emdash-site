@@ -285,6 +285,7 @@ const year = new Date().getFullYear();
                     href={menuItemUrl(item.url, item.label)}
                     target={item.target}
                     data-astro-reload={isNewsletterLink(menuItemUrl(item.url, item.label)) || undefined}
+                    data-navigation-progress={isNewsletterLink(menuItemUrl(item.url, item.label)) || undefined}
                     rel={
                       item.target === "_blank"
                         ? "noopener noreferrer"
@@ -465,7 +466,11 @@ const year = new Date().getFullYear();
               </a>
             </li>
             <li>
-              <a href="/newsletter-signup" data-astro-reload>
+              <a
+                href="/newsletter-signup"
+                data-astro-reload
+                data-navigation-progress
+              >
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
