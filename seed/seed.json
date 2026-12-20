@@ -165,7 +165,7 @@
 				{
 					"type": "custom",
 					"label": "Giới thiệu",
-					"url": "/pages/about"
+					"url": "/about"
 				},
 				{
 					"type": "custom",
